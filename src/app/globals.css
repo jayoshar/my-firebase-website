@@ -4,24 +4,24 @@
 
 @layer base {
   :root {
-    --background: 0 0% 4%;
+    --background: 0 0% 7%;
     --foreground: 0 0% 96%;
-    --card: 0 0% 6%;
+    --card: 0 0% 9%;
     --card-foreground: 0 0% 96%;
-    --popover: 0 0% 4%;
+    --popover: 0 0% 7%;
     --popover-foreground: 0 0% 96%;
     --primary: 217 91% 60%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 0 0% 10%;
+    --secondary: 0 0% 12%;
     --secondary-foreground: 0 0% 96%;
-    --muted: 0 0% 12%;
+    --muted: 0 0% 15%;
     --muted-foreground: 0 0% 60%;
-    --accent: 217 91% 60%;
+    --accent: 142 71% 45%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 15%;
-    --input: 0 0% 15%;
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
     --ring: 217 91% 60%;
     --radius: 12px;
   }
@@ -29,14 +29,14 @@
 
 @layer base {
   * {
-    @apply border-border;
+    @apply border-border outline-none;
   }
   body {
-    @apply bg-background text-foreground font-body antialiased selection:bg-primary/20;
-    background-image: 
-      linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px);
-    background-size: 40px 40px;
+    @apply bg-background text-foreground font-body antialiased;
+    background-color: #111111;
+  }
+  html {
+    @apply scroll-smooth;
   }
 }
 
@@ -44,14 +44,15 @@
   @apply font-headline tracking-tight;
 }
 
-.font-technical {
-  @apply font-mono uppercase tracking-widest text-[10px];
+.luxury-card {
+  @apply bg-card/60 backdrop-blur-md border border-white/5 rounded-xl transition-all duration-300 hover:border-primary/30 hover:-translate-y-1 hover:shadow-2xl hover:shadow-primary/5;
 }
 
-.luxury-glass {
-  @apply bg-card/40 backdrop-blur-xl border border-white/5 rounded-xl transition-all duration-300;
+.typing-cursor::after {
+  content: '|';
+  @apply animate-pulse ml-1 text-primary;
 }
 
-.metric-tag {
-  @apply font-mono text-[10px] font-bold text-primary border border-primary/20 bg-primary/5 px-2 py-0.5 rounded-sm uppercase tracking-tighter;
+.nav-link {
+  @apply text-[11px] font-mono tracking-[0.2em] uppercase text-white/50 hover:text-primary transition-colors cursor-pointer;
 }

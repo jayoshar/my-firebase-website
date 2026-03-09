@@ -1,29 +1,44 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Link from "next/link";
 
 export function Navbar() {
+  const navLinks = [
+    { name: "Home", href: "#home" },
+    { name: "Identity", href: "#identity" },
+    { name: "Analyses", href: "#analyses" },
+    { name: "Stack", href: "#stack" },
+    { name: "Legal", href: "#legal" },
+  ];
+
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/60 backdrop-blur-xl border-b border-white/5 h-20 flex items-center">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-[#111111]/80 backdrop-blur-lg border-b border-white/5 h-20 flex items-center">
       <div className="container mx-auto px-6 max-w-[1200px] flex items-center justify-between">
         <motion.div 
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
-          className="font-heading text-sm font-bold tracking-[0.3em] cursor-pointer"
+          className="font-poppins text-lg font-black tracking-[0.2em] text-white"
         >
           J. SHARMA
         </motion.div>
         
-        <div className="flex items-center gap-12">
-          <div className="hidden md:flex gap-12 text-[10px] font-mono font-medium tracking-[0.2em] uppercase">
-            <a href="#work" className="hover:text-primary transition-colors py-2">Selected Output</a>
-            <a href="#skills" className="hover:text-primary transition-colors py-2">Foundation</a>
-            <a href="#contact" className="text-primary py-2 font-bold">Contact</a>
+        <div className="flex items-center gap-10">
+          <div className="hidden md:flex gap-8">
+            {navLinks.map((link) => (
+              <a 
+                key={link.name}
+                href={link.href}
+                className="nav-link"
+              >
+                {link.name}
+              </a>
+            ))}
           </div>
 
-          <div className="flex items-center gap-3">
-            <div className="h-1.5 w-1.5 rounded-full bg-green-500 animate-pulse" />
-            <span className="font-technical text-[8px] text-white/40 hidden sm:block">SYSTEM_ONLINE</span>
+          <div className="flex items-center gap-2 px-3 py-1 rounded-full border border-primary/20 bg-primary/5">
+            <div className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
+            <span className="font-mono text-[9px] text-primary tracking-widest">LIVE</span>
           </div>
         </div>
       </div>
