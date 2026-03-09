@@ -4,26 +4,26 @@
 
 @layer base {
   :root {
-    --background: 0 0% 3%;
+    --background: 0 0% 2%;
     --foreground: 0 0% 98%;
-    --card: 0 0% 7%;
+    --card: 0 0% 5%;
     --card-foreground: 0 0% 98%;
     --popover: 0 0% 3%;
     --popover-foreground: 0 0% 98%;
-    --primary: 210 100% 50%;
+    --primary: 215 100% 50%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 0 0% 15%;
+    --secondary: 0 0% 10%;
     --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 12%;
-    --muted-foreground: 0 0% 60%;
-    --accent: 25 100% 50%;
+    --muted: 0 0% 8%;
+    --muted-foreground: 0 0% 50%;
+    --accent: 35 100% 55%; /* Refined Gold/Champagne */
     --accent-foreground: 0 0% 3%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 15%;
-    --input: 0 0% 15%;
-    --ring: 210 100% 50%;
-    --radius: 0.5rem;
+    --border: 0 0% 12%;
+    --input: 0 0% 12%;
+    --ring: 35 100% 55%;
+    --radius: 0.75rem;
   }
 }
 
@@ -32,23 +32,23 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground font-body selection:bg-primary/30 selection:text-white antialiased;
+    @apply bg-background text-foreground font-body selection:bg-accent/30 selection:text-white antialiased;
   }
 }
 
 @layer components {
   .apple-glass {
-    @apply bg-black/40 backdrop-blur-2xl border border-white/10 rounded-2xl shadow-xl;
+    @apply bg-black/30 backdrop-blur-3xl border border-white/10 rounded-3xl shadow-2xl;
   }
-  .cmf-border {
-    @apply border border-white/5 bg-white/[0.02] hover:bg-white/[0.05] transition-all duration-300;
+  .luxury-card {
+    @apply bg-gradient-to-br from-white/[0.03] to-transparent backdrop-blur-md border border-white/5 rounded-3xl transition-all duration-500 hover:border-accent/20;
   }
   .tech-label {
-    @apply font-code text-[10px] uppercase tracking-[0.2em] text-muted-foreground;
+    @apply font-code text-[9px] uppercase tracking-[0.3em] text-muted-foreground font-medium;
   }
   .dot-grid {
-    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-    background-size: 24px 24px;
+    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 32px 32px;
   }
 }
 
@@ -57,7 +57,7 @@
   inset: 0;
   z-index: 9999;
   pointer-events: none;
-  opacity: 0.03;
+  opacity: 0.04;
   background-image: url('https://grainy-gradients.vercel.app/noise.svg');
 }
 
@@ -67,5 +67,9 @@
 }
 
 .animated-dot-grid {
-  animation: slow-scroll 60s linear infinite;
+  animation: slow-scroll 120s linear infinite;
+}
+
+.luxury-text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-b from-white via-white to-white/30;
 }
