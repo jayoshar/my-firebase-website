@@ -1,35 +1,28 @@
-
 {
   "placeholderImages": [
     {
-      "id": "profile",
-      "description": "Professional Data Scientist portrait",
-      "imageUrl": "https://picsum.photos/seed/data-pro/600/600",
-      "imageHint": "professional man portrait"
+      "id": "portrait",
+      "description": "High-end editorial portrait of Jay Sharma",
+      "imageUrl": "https://picsum.photos/seed/jay-portrait/800/1000",
+      "imageHint": "fashion man portrait"
     },
     {
-      "id": "project-sales",
-      "description": "Sales Forecasting Dashboard",
-      "imageUrl": "https://picsum.photos/seed/sales-viz/800/600",
-      "imageHint": "data dashboard"
+      "id": "case-1",
+      "description": "Healthcare Logistics Optimization",
+      "imageUrl": "https://picsum.photos/seed/data-viz-1/800/600",
+      "imageHint": "abstract data"
     },
     {
-      "id": "project-churn",
-      "description": "Customer Churn Analysis",
-      "imageUrl": "https://picsum.photos/seed/churn-analysis/800/600",
-      "imageHint": "analytical chart"
+      "id": "case-2",
+      "description": "Retail Sentiment Engine",
+      "imageUrl": "https://picsum.photos/seed/data-viz-2/800/600",
+      "imageHint": "clean dashboard"
     },
     {
-      "id": "project-retail",
-      "description": "Retail Inventory Management",
-      "imageUrl": "https://picsum.photos/seed/retail-data/800/600",
-      "imageHint": "retail analytics"
-    },
-    {
-      "id": "project-stock",
-      "description": "Stock Market Prediction Engine",
-      "imageUrl": "https://picsum.photos/seed/stock-market/800/600",
-      "imageHint": "stock charts"
+      "id": "case-3",
+      "description": "Fintech Fraud Detection",
+      "imageUrl": "https://picsum.photos/seed/data-viz-3/800/600",
+      "imageHint": "minimalist graph"
     }
   ]
 }
