@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -20,60 +19,76 @@ export function InteractiveDemo() {
   const [chartType, setChartType] = useState<'bar' | 'area'>('bar');
 
   return (
-    <section id="demo" className="py-32 bg-foreground/5">
-      <div className="container mx-auto px-6">
+    <section id="demo" className="py-32 bg-foreground/5 relative overflow-hidden">
+      {/* Background Grid Lines */}
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#8881_1px,transparent_1px),linear-gradient(to_bottom,#8881_1px,transparent_1px)] bg-[size:60px_60px] opacity-[0.03] pointer-events-none" />
+      
+      <div className="container mx-auto px-6 relative z-10">
         <div className="grid lg:grid-cols-12 gap-20 items-center">
           <div className="lg:col-span-5 space-y-10">
             <div className="space-y-6">
               <div className="flex items-center gap-3 text-primary">
                 <Activity className="h-4 w-4" />
-                <span className="text-[10px] font-heading font-bold tracking-[0.3em]">INTERACTIVE MODULE</span>
+                <span className="text-[10px] font-heading font-bold tracking-[0.3em]">DYNAMIC ANALYTICS</span>
               </div>
-              <h2 className="text-5xl md:text-6xl font-heading font-bold tracking-tighter">DATA <br /><span className="text-primary">DYNAMICS</span></h2>
-              <p className="text-muted-foreground font-light leading-relaxed text-lg">
-                High-fidelity volatility modeling. This dashboard demonstrates the bridge between raw telemetry and real-time strategic awareness.
+              <h2 className="text-5xl md:text-7xl font-heading font-bold tracking-tighter leading-[0.9]">
+                DATA <br /><span className="text-primary italic">DYNAMICS</span>
+              </h2>
+              <p className="text-muted-foreground font-light leading-relaxed text-lg max-w-sm">
+                High-fidelity volatility modeling. This dashboard demonstrates the bridge between raw telemetry and strategic awareness.
               </p>
             </div>
             
-            <div className="flex gap-4 p-1 bg-background luxury-glass w-fit">
+            <div className="flex gap-4 p-1 bg-background luxury-glass w-fit border border-foreground/5 shadow-xl">
               <Button 
                 onClick={() => setChartType('bar')}
                 variant={chartType === 'bar' ? 'default' : 'ghost'}
-                className="rounded-none h-10 px-8 font-heading text-[10px] tracking-[0.2em]"
+                className="rounded-none h-12 px-8 font-heading text-[10px] tracking-[0.2em] transition-all duration-300"
               >
                 DISTRIBUTION
               </Button>
               <Button 
                 onClick={() => setChartType('area')}
                 variant={chartType === 'area' ? 'default' : 'ghost'}
-                className="rounded-none h-10 px-8 font-heading text-[10px] tracking-[0.2em]"
+                className="rounded-none h-12 px-8 font-heading text-[10px] tracking-[0.2em] transition-all duration-300"
               >
                 TRENDLINE
               </Button>
             </div>
           </div>
 
-          <div className="lg:col-span-7 luxury-glass p-12 h-[500px] relative overflow-hidden group">
+          <div className="lg:col-span-7 luxury-glass p-12 h-[500px] relative overflow-hidden group border border-foreground/10 bg-background/40 shadow-2xl backdrop-blur-3xl">
             {/* Chart Grid Lines Overlay */}
-            <div className="absolute inset-0 bg-[linear-gradient(to_right,#8881_1px,transparent_1px),linear-gradient(to_bottom,#8881_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none" />
+            <div className="absolute inset-0 bg-[linear-gradient(to_right,#8881_1px,transparent_1px),linear-gradient(to_bottom,#8881_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none opacity-20" />
             
             <AnimatePresence mode="wait">
               {chartType === 'bar' ? (
                 <motion.div
                   key="bar"
-                  initial={{ opacity: 0, scale: 0.98 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 1.02 }}
+                  initial={{ opacity: 0, scale: 0.98, y: 10 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 1.02, y: -10 }}
+                  transition={{ duration: 0.5, ease: "easeOut" }}
                   className="w-full h-full"
                 >
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={DATA}>
                       <CartesianGrid vertical={false} strokeDasharray="3 3" stroke="rgba(136, 136, 136, 0.1)" />
-                      <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{fontSize: 10, fill: 'currentColor', opacity: 0.5}} dy={10} />
+                      <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{fontSize: 10, fill: 'currentColor', opacity: 0.4}} dy={15} />
                       <YAxis hide />
                       <Tooltip 
-                        contentStyle={{backgroundColor: 'hsl(var(--background))', borderRadius: '0', border: '1px solid hsl(var(--foreground)/0.1)', fontSize: '10px'}}
                         cursor={{fill: 'currentColor', opacity: 0.05}}
+                        content={({ active, payload }) => {
+                          if (active && payload && payload.length) {
+                            return (
+                              <div className="bg-background border border-foreground/10 p-4 shadow-2xl rounded-none font-heading text-[10px]">
+                                <p className="text-primary mb-1 tracking-widest">{payload[0].payload.name}</p>
+                                <p className="text-2xl font-black tracking-tighter">{payload[0].value}</p>
+                              </div>
+                            );
+                          }
+                          return null;
+                        }}
                       />
                       <Bar dataKey="value" radius={[0, 0, 0, 0]} barSize={40}>
                         {DATA.map((entry, index) => (
@@ -86,17 +101,30 @@ export function InteractiveDemo() {
               ) : (
                 <motion.div
                   key="area"
-                  initial={{ opacity: 0, scale: 0.98 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 1.02 }}
+                  initial={{ opacity: 0, scale: 0.98, y: 10 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 1.02, y: -10 }}
+                  transition={{ duration: 0.5, ease: "easeOut" }}
                   className="w-full h-full"
                 >
                   <ResponsiveContainer width="100%" height="100%">
                     <AreaChart data={DATA}>
                       <CartesianGrid vertical={false} strokeDasharray="3 3" stroke="rgba(136, 136, 136, 0.1)" />
-                      <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{fontSize: 10, fill: 'currentColor', opacity: 0.5}} dy={10} />
+                      <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{fontSize: 10, fill: 'currentColor', opacity: 0.4}} dy={15} />
                       <YAxis hide />
-                      <Tooltip contentStyle={{backgroundColor: 'hsl(var(--background))', borderRadius: '0', border: '1px solid hsl(var(--foreground)/0.1)', fontSize: '10px'}} />
+                      <Tooltip 
+                        content={({ active, payload }) => {
+                          if (active && payload && payload.length) {
+                            return (
+                              <div className="bg-background border border-foreground/10 p-4 shadow-2xl rounded-none font-heading text-[10px]">
+                                <p className="text-primary mb-1 tracking-widest">{payload[0].payload.name}</p>
+                                <p className="text-2xl font-black tracking-tighter">{payload[0].value}</p>
+                              </div>
+                            );
+                          }
+                          return null;
+                        }}
+                      />
                       <Area 
                         type="monotone" 
                         dataKey="trend" 

@@ -18,13 +18,18 @@ export default function Home() {
   return (
     <main className="relative min-h-screen bg-background overflow-x-hidden">
       <Navbar />
+      
+      {/* Hero section at the definitive starting point */}
       <Hero />
-      <CaseStudies />
-      <AircraftDesegmentation />
-      <InteractiveDemo />
-      <AboutContact />
+      
+      <div className="relative z-10 space-y-0">
+        <CaseStudies />
+        <AircraftDesegmentation />
+        <InteractiveDemo />
+        <AboutContact />
+      </div>
 
-      <footer className="py-20 border-t border-foreground/5 bg-background">
+      <footer className="py-20 border-t border-foreground/5 bg-background relative z-10">
         <div className="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
           <div className="font-heading text-xs font-bold tracking-[0.3em]">
             J. SHARMA
