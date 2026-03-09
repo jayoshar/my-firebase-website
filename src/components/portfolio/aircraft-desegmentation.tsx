@@ -1,4 +1,3 @@
-
 "use client";
 
 import { motion } from "framer-motion";
@@ -35,52 +34,59 @@ export function AircraftDesegmentation() {
           />
 
           {/* Technical Diagram Container */}
-          <div className="relative w-full h-full max-w-4xl">
-            {/* Fighter Jet SVG (Simplified Silhouette for Desegmentation) */}
-            <motion.svg
-              viewBox="0 0 100 100"
-              className="w-full h-full opacity-20 fill-none stroke-accent/40 stroke-[0.2]"
-              initial={{ pathLength: 0 }}
-              whileInView={{ pathLength: 1 }}
-              transition={{ duration: 3, ease: "easeInOut" }}
+          <div className="relative w-full h-full max-w-4xl perspective-[1000px]">
+            <motion.div 
+              className="relative w-full h-full transform-style-3d"
+              initial={{ rotateY: -10, rotateX: 5 }}
+              animate={{ rotateY: 10, rotateX: -5 }}
+              transition={{ duration: 10, repeat: Infinity, repeatType: "reverse", ease: "easeInOut" }}
             >
-              {/* Main Body */}
-              <path d="M50 10 L60 40 L90 60 L85 85 L50 80 L15 85 L10 60 L40 40 Z" />
-              {/* Wings */}
-              <path d="M40 40 L10 60 L15 70 M60 40 L90 60 L85 70" />
-              {/* Tail */}
-              <path d="M40 80 L35 90 L50 85 L65 90 L60 80" />
-              {/* Grid Lines */}
-              <path d="M0 50 L100 50 M50 0 L50 100" strokeWidth="0.05" strokeDasharray="1 1" />
-            </motion.svg>
-
-            {/* Exploded System Nodes */}
-            {SYSTEM_NODES.map((node, idx) => (
-              <motion.div
-                key={node.id}
-                initial={{ opacity: 0, scale: 0.8 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.2 }}
-                style={{ top: node.pos.top, left: node.pos.left }}
-                className="absolute group z-30"
+              {/* Fighter Jet SVG (Simplified Silhouette for Desegmentation) */}
+              <motion.svg
+                viewBox="0 0 100 100"
+                className="w-full h-full opacity-20 fill-none stroke-accent/40 stroke-[0.2]"
+                initial={{ pathLength: 0 }}
+                whileInView={{ pathLength: 1 }}
+                transition={{ duration: 3, ease: "easeInOut" }}
               >
-                {/* Connector Line */}
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 border-accent/20 border-dashed border rounded-full pointer-events-none group-hover:scale-110 transition-transform duration-700" />
-                
-                <div className="relative flex items-center">
-                  <div className="h-10 w-10 rounded-lg bg-black border border-accent/30 flex items-center justify-center text-accent shadow-xl group-hover:bg-accent group-hover:text-black transition-all duration-500 cursor-crosshair">
-                    <node.icon className="h-5 w-5" />
-                  </div>
+                {/* Main Body */}
+                <path d="M50 10 L60 40 L90 60 L85 85 L50 80 L15 85 L10 60 L40 40 Z" />
+                {/* Wings */}
+                <path d="M40 40 L10 60 L15 70 M60 40 L90 60 L85 70" />
+                {/* Tail */}
+                <path d="M40 80 L35 90 L50 85 L65 90 L60 80" />
+                {/* Grid Lines */}
+                <path d="M0 50 L100 50 M50 0 L50 100" strokeWidth="0.05" strokeDasharray="1 1" />
+              </motion.svg>
+
+              {/* Exploded System Nodes */}
+              {SYSTEM_NODES.map((node, idx) => (
+                <motion.div
+                  key={node.id}
+                  initial={{ opacity: 0, scale: 0.8, z: -50 }}
+                  whileInView={{ opacity: 1, scale: 1, z: 50 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: idx * 0.2 }}
+                  style={{ top: node.pos.top, left: node.pos.left }}
+                  className="absolute group z-30"
+                >
+                  {/* Connector Line */}
+                  <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 border-accent/20 border-dashed border rounded-full pointer-events-none group-hover:scale-110 transition-transform duration-700" />
                   
-                  {/* Label & Description Popover */}
-                  <div className="ml-4 opacity-0 group-hover:opacity-100 transition-all duration-500 translate-x-4 group-hover:translate-x-0 w-64 bg-black/90 backdrop-blur-xl border border-white/10 p-4 rounded-xl shadow-2xl">
-                    <div className="tech-label text-accent mb-2">{node.label}</div>
-                    <p className="text-[11px] text-muted-foreground leading-relaxed">{node.desc}</p>
+                  <div className="relative flex items-center">
+                    <div className="h-10 w-10 rounded-lg bg-black border border-accent/30 flex items-center justify-center text-accent shadow-xl group-hover:bg-accent group-hover:text-black transition-all duration-500 cursor-crosshair">
+                      <node.icon className="h-5 w-5" />
+                    </div>
+                    
+                    {/* Label & Description Popover */}
+                    <div className="ml-4 opacity-0 group-hover:opacity-100 transition-all duration-500 translate-x-4 group-hover:translate-x-0 w-64 bg-black/90 backdrop-blur-xl border border-white/10 p-4 rounded-xl shadow-2xl">
+                      <div className="tech-label text-accent mb-2">{node.label}</div>
+                      <p className="text-[11px] text-muted-foreground leading-relaxed">{node.desc}</p>
+                    </div>
                   </div>
-                </div>
-              </motion.div>
-            ))}
+                </motion.div>
+              ))}
+            </motion.div>
           </div>
 
           {/* Background Technical Text */}

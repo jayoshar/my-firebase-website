@@ -1,10 +1,9 @@
-
 "use client";
 
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { User, Layers, Database, Code } from "lucide-react";
+import { User, ShieldCheck, Database, Award } from "lucide-react";
 
 const TIMELINE = [
   { year: "2020", title: "M.Sc. Data Science", desc: "Specialized in Artificial Intelligence and Big Data Analytics at a top-tier research institution." },
@@ -44,15 +43,15 @@ export function AboutStory() {
             </motion.div>
 
             <div className="grid grid-cols-2 gap-8 pt-8">
-              <div className="space-y-3">
-                <div className="h-px w-12 bg-accent/50" />
+              <div className="space-y-4 p-8 luxury-card bg-white/[0.02]">
+                <ShieldCheck className="h-6 w-6 text-accent mb-2" />
                 <h4 className="tech-label text-white">Core Philosophy</h4>
-                <p className="text-sm text-muted-foreground">Minimalist structures with maximalist insight potential.</p>
+                <p className="text-sm text-muted-foreground font-light">Minimalist structures with maximalist insight potential.</p>
               </div>
-              <div className="space-y-3">
-                <div className="h-px w-12 bg-accent/50" />
+              <div className="space-y-4 p-8 luxury-card bg-white/[0.02]">
+                <Award className="h-6 w-6 text-accent mb-2" />
                 <h4 className="tech-label text-white">Strategic Aim</h4>
-                <p className="text-sm text-muted-foreground">Eliminating data entropy through architectural rigor.</p>
+                <p className="text-sm text-muted-foreground font-light">Eliminating data entropy through architectural rigor.</p>
               </div>
             </div>
           </div>
@@ -89,12 +88,9 @@ export function AboutStory() {
                </div>
             </div>
 
-            {/* Background Structural Orbs */}
-            <div className="absolute -top-20 -right-20 w-80 h-80 bg-primary/10 rounded-full blur-[120px]" />
-            <div className="absolute -bottom-20 -left-20 w-80 h-80 bg-accent/10 rounded-full blur-[120px]" />
-            
-            {/* Timeline Vertical */}
-            <div className="mt-20 space-y-12 pl-12 relative border-l border-white/5">
+            {/* Timeline Overlay */}
+            <div className="mt-12 space-y-8 pl-8 relative">
+                <div className="absolute left-0 top-0 bottom-0 w-px bg-white/5" />
                 {TIMELINE.map((item, idx) => (
                   <motion.div
                     key={item.year}
@@ -102,12 +98,12 @@ export function AboutStory() {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: idx * 0.1 }}
-                    className="relative"
+                    className="relative pl-8"
                   >
-                    <div className="absolute -left-[53px] top-1 h-2.5 w-2.5 rounded-full bg-accent shadow-[0_0_10px_#fbbf24] z-10" />
-                    <span className="tech-label text-accent mb-2 block">{item.year}</span>
-                    <h4 className="text-2xl font-bold text-white mb-2">{item.title}</h4>
-                    <p className="text-muted-foreground text-base font-light max-w-md">{item.desc}</p>
+                    <div className="absolute left-[-4.5px] top-1.5 h-2 w-2 rounded-full bg-accent shadow-[0_0_8px_#fbbf24] z-10" />
+                    <span className="tech-label text-accent mb-1 block">{item.year}</span>
+                    <h4 className="text-xl font-bold text-white">{item.title}</h4>
+                    <p className="text-muted-foreground text-sm font-light max-w-sm">{item.desc}</p>
                   </motion.div>
                 ))}
             </div>
