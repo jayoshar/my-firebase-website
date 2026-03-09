@@ -1,4 +1,3 @@
-
 "use client";
 
 import { motion } from "framer-motion";
@@ -9,76 +8,64 @@ import {
 import { Database, Code, LineChart, PieChart as PieIcon, Cpu, Calculator } from "lucide-react";
 
 const SKILLS = [
-  { name: "Python", icon: Code, level: 90, color: "#4f7cff", type: "bar", data: [{ v: 40 }, { v: 70 }, { v: 90 }] },
-  { name: "SQL", icon: Database, level: 95, color: "#7c4dff", type: "area", data: [{ v: 30 }, { v: 60 }, { v: 95 }] },
-  { name: "ML Models", icon: Cpu, level: 85, color: "#2df3ff", type: "pie", data: [{ name: "A", value: 85 }, { name: "B", value: 15 }] },
-  { name: "Statistics", icon: Calculator, level: 80, color: "#4f7cff", type: "bar", data: [{ v: 50 }, { v: 60 }, { v: 80 }] },
-  { name: "Viz Tooling", icon: LineChart, level: 92, color: "#7c4dff", type: "area", data: [{ v: 20 }, { v: 55 }, { v: 92 }] },
-  { name: "Excel", icon: PieIcon, level: 88, color: "#2df3ff", type: "pie", data: [{ name: "A", value: 88 }, { name: "B", value: 12 }] },
+  { name: "Python", icon: Code, level: 90, color: "#2563eb", type: "bar", data: [{ v: 40 }, { v: 70 }, { v: 90 }] },
+  { name: "SQL", icon: Database, level: 95, color: "#3b82f6", type: "area", data: [{ v: 30 }, { v: 60 }, { v: 95 }] },
+  { name: "ML Models", icon: Cpu, level: 85, color: "#f97316", type: "pie", data: [{ name: "A", value: 85 }, { name: "B", value: 15 }] },
+  { name: "Statistics", icon: Calculator, level: 80, color: "#2563eb", type: "bar", data: [{ v: 50 }, { v: 60 }, { v: 80 }] },
+  { name: "Viz Tooling", icon: LineChart, level: 92, color: "#3b82f6", type: "area", data: [{ v: 20 }, { v: 55 }, { v: 92 }] },
+  { name: "Automation", icon: Zap, level: 88, color: "#f97316", type: "pie", data: [{ name: "A", value: 88 }, { name: "B", value: 12 }] },
 ];
+
+import { Zap } from "lucide-react";
 
 export function SkillsDashboard() {
   return (
-    <section id="skills" className="py-24 px-6 relative">
-      <div className="container mx-auto">
-        <div className="text-center mb-16">
-          <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-4xl lg:text-5xl font-headline font-bold mb-4"
-          >
-            The Analytical <span className="text-primary">Engine</span>
-          </motion.h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            A comprehensive suite of tools and methodologies leveraged to transform raw data into strategic intelligence.
-          </p>
+    <section id="skills" className="py-32 px-6 relative">
+      <div className="container mx-auto max-w-6xl">
+        <div className="mb-20 space-y-4">
+          <div className="tech-label">Capabilities Dashboard</div>
+          <h2 className="text-4xl md:text-6xl font-headline font-bold tracking-tighter">
+            THE <span className="text-muted-foreground">ENGINE</span>
+          </h2>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-1">
           {SKILLS.map((skill, idx) => (
             <motion.div
               key={skill.name}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
-              transition={{ delay: idx * 0.1 }}
-              whileHover={{ y: -5 }}
-              className="glass-card p-6 group hover:border-primary/50 transition-all cursor-default"
+              transition={{ delay: idx * 0.05 }}
+              className="cmf-border p-10 group"
             >
-              <div className="flex justify-between items-center mb-6">
-                <div className="p-3 rounded-xl bg-white/5 border border-white/10 group-hover:scale-110 transition-transform">
-                  <skill.icon className="h-6 w-6 text-primary" />
+              <div className="flex justify-between items-start mb-12">
+                <div className="space-y-1">
+                  <skill.icon className="h-5 w-5 text-primary mb-4" />
+                  <h3 className="text-sm font-bold uppercase tracking-widest">{skill.name}</h3>
                 </div>
-                <span className="text-2xl font-bold text-foreground/80">{skill.level}%</span>
+                <span className="font-code text-xs text-muted-foreground">{skill.level}%</span>
               </div>
-              
-              <h3 className="text-xl font-headline font-semibold mb-4">{skill.name}</h3>
 
-              <div className="h-32 w-full opacity-60 group-hover:opacity-100 transition-opacity">
+              <div className="h-24 w-full grayscale group-hover:grayscale-0 transition-all duration-500 opacity-50 group-hover:opacity-100">
                 <ResponsiveContainer width="100%" height="100%">
                   {skill.type === 'bar' ? (
                     <BarChart data={skill.data}>
-                      <Bar dataKey="v" fill={skill.color} radius={[4, 4, 0, 0]} />
+                      <Bar dataKey="v" fill={skill.color} radius={0} />
                     </BarChart>
                   ) : skill.type === 'area' ? (
                     <AreaChart data={skill.data}>
-                      <defs>
-                        <linearGradient id={`grad-${idx}`} x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="5%" stopColor={skill.color} stopOpacity={0.3}/>
-                          <stop offset="95%" stopColor={skill.color} stopOpacity={0}/>
-                        </linearGradient>
-                      </defs>
-                      <Area type="monotone" dataKey="v" stroke={skill.color} fillOpacity={1} fill={`url(#grad-${idx})`} />
+                      <Area type="monotone" dataKey="v" stroke={skill.color} fill={skill.color} fillOpacity={0.2} strokeWidth={2} />
                     </AreaChart>
                   ) : (
                     <PieChart>
                       <Pie
                         data={skill.data}
-                        innerRadius={30}
-                        outerRadius={45}
-                        paddingAngle={5}
+                        innerRadius={25}
+                        outerRadius={35}
+                        paddingAngle={0}
                         dataKey="value"
+                        stroke="none"
                       >
                         <Cell fill={skill.color} />
                         <Cell fill="rgba(255,255,255,0.05)" />

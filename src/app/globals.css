@@ -4,26 +4,26 @@
 
 @layer base {
   :root {
-    --background: 222 47% 7%;
-    --foreground: 210 40% 98%;
-    --card: 222 47% 10%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222 47% 7%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 225 100% 66%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 255 100% 65%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 222 47% 15%;
-    --muted-foreground: 215 20% 65%;
-    --accent: 184 100% 59%;
-    --accent-foreground: 222 47% 7%;
+    --background: 0 0% 3%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 7%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 3%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 210 100% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 60%;
+    --accent: 25 100% 50%;
+    --accent-foreground: 0 0% 3%;
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 222 47% 15%;
-    --input: 222 47% 15%;
-    --ring: 225 100% 66%;
-    --radius: 1rem;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
+    --ring: 210 100% 50%;
+    --radius: 0.5rem;
   }
 }
 
@@ -32,45 +32,40 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground font-body selection:bg-primary/30 selection:text-white overflow-x-hidden;
+    @apply bg-background text-foreground font-body selection:bg-primary/30 selection:text-white antialiased;
   }
 }
 
 @layer components {
-  .glass-card {
-    @apply bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl;
+  .apple-glass {
+    @apply bg-black/40 backdrop-blur-2xl border border-white/10 rounded-2xl shadow-xl;
   }
-  .glass-input {
-    @apply bg-white/5 backdrop-blur-md border border-white/10 focus:border-primary/50 transition-all outline-none;
+  .cmf-border {
+    @apply border border-white/5 bg-white/[0.02] hover:bg-white/[0.05] transition-all duration-300;
   }
-  .glow-text {
-    text-shadow: 0 0 15px rgba(79, 124, 255, 0.5);
+  .tech-label {
+    @apply font-code text-[10px] uppercase tracking-[0.2em] text-muted-foreground;
   }
-  .cyan-glow {
-    filter: drop-shadow(0 0 8px rgba(45, 243, 255, 0.4));
+  .dot-grid {
+    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 24px 24px;
   }
 }
 
-.mesh-gradient {
-  background-color: #0b0f1a;
-  background-image: 
-    radial-gradient(at 0% 0%, hsla(225, 100%, 66%, 0.15) 0, transparent 50%),
-    radial-gradient(at 50% 0%, hsla(255, 100%, 65%, 0.1) 0, transparent 50%),
-    radial-gradient(at 100% 0%, hsla(184, 100%, 59%, 0.15) 0, transparent 50%);
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url('https://grainy-gradients.vercel.app/noise.svg');
 }
 
-.animated-grid {
-  background-size: 50px 50px;
-  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+@keyframes slow-scroll {
+  from { background-position: 0 0; }
+  to { background-position: 0 1000px; }
 }
 
-@keyframes float {
-  0% { transform: translateY(0px); }
-  50% { transform: translateY(-20px); }
-  100% { transform: translateY(0px); }
-}
-
-.float {
-  animation: float 6s ease-in-out infinite;
+.animated-dot-grid {
+  animation: slow-scroll 60s linear infinite;
 }
