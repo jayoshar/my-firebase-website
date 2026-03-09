@@ -1,34 +1,33 @@
+
 "use client";
 
 import { motion } from "framer-motion";
 
 export function BackgroundEffects() {
   return (
-    <div className="fixed inset-0 -z-10 overflow-hidden bg-[#050505]">
-      {/* Precision Dot Grid */}
-      <div className="absolute inset-0 dot-grid animated-dot-grid opacity-20" />
-      
-      {/* Luxury Ambience Orbs */}
+    <div className="fixed inset-0 -z-10 overflow-hidden bg-black">
+      {/* Dynamic Gradients */}
       <motion.div
         animate={{
-          scale: [1, 1.05, 1],
-          opacity: [0.03, 0.05, 0.03],
+          scale: [1, 1.2, 1],
+          opacity: [0.1, 0.2, 0.1],
         }}
         transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute -top-[10%] -left-[10%] w-[100vw] h-[100vw] bg-accent/5 rounded-full blur-[200px]"
+        className="absolute -top-[20%] -left-[10%] w-[80vw] h-[80vw] bg-primary rounded-full blur-[150px]"
       />
       
       <motion.div
         animate={{
           scale: [1, 1.1, 1],
-          opacity: [0.02, 0.04, 0.02],
+          opacity: [0.1, 0.15, 0.1],
         }}
-        transition={{ duration: 20, repeat: Infinity, ease: "easeInOut", delay: 3 }}
-        className="absolute -bottom-[10%] -right-[10%] w-[80vw] h-[80vw] bg-primary/5 rounded-full blur-[180px]"
+        transition={{ duration: 20, repeat: Infinity, ease: "easeInOut", delay: 2 }}
+        className="absolute -bottom-[20%] -right-[10%] w-[70vw] h-[70vw] bg-blue-600 rounded-full blur-[150px]"
       />
 
-      {/* Subtle Structural Grain */}
-      <div className="absolute inset-0 pointer-events-none opacity-[0.02] mix-blend-overlay bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />
+      {/* Grid Pattern */}
+      <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.03] pointer-events-none" />
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
     </div>
   );
 }

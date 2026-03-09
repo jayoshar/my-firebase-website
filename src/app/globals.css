@@ -1,29 +1,30 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --background: 0 0% 2%;
+    --background: 240 10% 4%;
     --foreground: 0 0% 98%;
-    --card: 0 0% 4%;
+    --card: 240 10% 6%;
     --card-foreground: 0 0% 98%;
-    --popover: 0 0% 3%;
+    --popover: 240 10% 5%;
     --popover-foreground: 0 0% 98%;
-    --primary: 215 100% 50%;
+    --primary: 262 83% 58%; /* Modern Violet */
     --primary-foreground: 0 0% 100%;
-    --secondary: 0 0% 10%;
+    --secondary: 240 5% 15%;
     --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 8%;
-    --muted-foreground: 0 0% 50%;
-    --accent: 35 100% 55%; /* Champagne Gold */
-    --accent-foreground: 0 0% 3%;
+    --muted: 240 5% 12%;
+    --muted-foreground: 240 5% 65%;
+    --accent: 262 83% 58%;
+    --accent-foreground: 0 0% 100%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 12%;
-    --input: 0 0% 12%;
-    --ring: 35 100% 55%;
-    --radius: 1rem;
+    --border: 240 5% 15%;
+    --input: 240 5% 15%;
+    --ring: 262 83% 58%;
+    --radius: 1.5rem;
   }
 }
 
@@ -32,48 +33,13 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground font-body selection:bg-accent/30 selection:text-white antialiased;
+    @apply bg-background text-foreground font-body antialiased selection:bg-primary/30;
   }
-}
-
-@layer components {
-  .apple-glass {
-    @apply bg-black/40 backdrop-blur-3xl border border-white/10 rounded-[2rem] shadow-2xl;
+  html {
+    @apply scroll-smooth;
   }
-  .luxury-card {
-    @apply bg-gradient-to-br from-white/[0.04] to-transparent backdrop-blur-md border border-white/5 rounded-[2rem] transition-all duration-700 hover:border-accent/30 hover:shadow-[0_0_40px_rgba(251,191,36,0.05)];
-  }
-  .tech-label {
-    @apply font-code text-[10px] uppercase tracking-[0.4em] text-muted-foreground font-medium;
-  }
-  .dot-grid {
-    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-    background-size: 40px 40px;
-  }
-}
-
-.noise-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  pointer-events: none;
-  opacity: 0.03;
-  background-image: url('https://grainy-gradients.vercel.app/noise.svg');
-}
-
-@keyframes slow-scroll {
-  from { background-position: 0 0; }
-  to { background-position: 0 1000px; }
-}
-
-.animated-dot-grid {
-  animation: slow-scroll 180s linear infinite;
 }
 
 .luxury-text-gradient {
-  @apply bg-clip-text text-transparent bg-gradient-to-b from-white via-white to-white/40;
-}
-
-.hero-gradient {
-  background: radial-gradient(circle at 50% 50%, rgba(251, 191, 36, 0.08) 0%, transparent 70%);
+  @apply bg-clip-text text-transparent bg-gradient-to-br from-white via-white to-white/40;
 }
