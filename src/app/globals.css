@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    --background: 40 10% 98%; /* Soft warm light gray */
+    --background: 40 10% 98%; /* Warm light gray / Apple-like cream */
     --foreground: 0 0% 10%; /* Deep charcoal */
     --card: 40 10% 96%;
     --card-foreground: 0 0% 10%;
@@ -15,7 +15,7 @@
     --secondary: 40 5% 92%;
     --secondary-foreground: 0 0% 10%;
     --muted: 40 5% 90%;
-    --muted-foreground: 0 0% 40%;
+    --muted-foreground: 40 5% 40%;
     --accent: 22 100% 50%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 84.2% 60.2%;
@@ -23,11 +23,11 @@
     --border: 0 0% 85%;
     --input: 0 0% 85%;
     --ring: 22 100% 50%;
-    --radius: 0rem;
+    --radius: 0.5rem;
   }
 
   .dark {
-    --background: 0 0% 5%; /* Deepest Charcoal */
+    --background: 0 0% 5%; /* Deepest Charcoal / Space Gray */
     --foreground: 40 10% 98%;
     --card: 0 0% 8%;
     --card-foreground: 40 10% 98%;

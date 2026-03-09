@@ -9,16 +9,14 @@ import { AircraftDesegmentation } from "@/components/portfolio/aircraft-desegmen
 import { useEffect, useState } from "react";
 
 export default function Home() {
-  const [mounted, setMounted] = useState(false);
+  const [year, setYear] = useState<number | null>(null);
 
   useEffect(() => {
-    setMounted(true);
+    setYear(new Date().getFullYear());
   }, []);
 
-  if (!mounted) return null;
-
   return (
-    <main className="relative min-h-screen bg-background">
+    <main className="relative min-h-screen bg-background overflow-x-hidden">
       <Navbar />
       <Hero />
       <CaseStudies />
@@ -26,17 +24,17 @@ export default function Home() {
       <InteractiveDemo />
       <AboutContact />
 
-      <footer className="py-20 border-t border-black/5 bg-background">
+      <footer className="py-20 border-t border-foreground/5 bg-background">
         <div className="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
           <div className="font-heading text-xs font-bold tracking-[0.3em]">
             J. SHARMA
           </div>
           <div className="text-[10px] font-heading font-medium tracking-[0.1em] text-muted-foreground">
-            © {new Date().getFullYear()} JAY SHARMA. ALL RIGHTS RESERVED.
+            © {year ?? "..."} JAY SHARMA. ALL RIGHTS RESERVED.
           </div>
           <div className="flex gap-8 text-[10px] font-heading font-medium tracking-[0.1em] text-muted-foreground uppercase">
-            <a href="#" className="hover:text-primary">Legal</a>
-            <a href="#" className="hover:text-primary">Privacy</a>
+            <a href="#" className="hover:text-primary transition-colors">Legal</a>
+            <a href="#" className="hover:text-primary transition-colors">Privacy</a>
           </div>
         </div>
       </footer>
