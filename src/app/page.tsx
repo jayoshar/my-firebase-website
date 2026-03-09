@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Navbar } from "@/components/portfolio/navbar";
@@ -5,6 +6,7 @@ import { Hero } from "@/components/portfolio/hero";
 import { CaseStudies } from "@/components/portfolio/case-studies";
 import { InteractiveDemo } from "@/components/portfolio/interactive-demo";
 import { AboutContact } from "@/components/portfolio/about-contact";
+import { AircraftDesegmentation } from "@/components/portfolio/aircraft-desegmentation";
 
 export default function Home() {
   return (
@@ -12,6 +14,7 @@ export default function Home() {
       <Navbar />
       <Hero />
       <CaseStudies />
+      <AircraftDesegmentation />
       <InteractiveDemo />
       <AboutContact />
 
