@@ -1,94 +1,54 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { ArrowDownRight } from "lucide-react";
+import { ArrowRight, FileText } from "lucide-react";
 
 export function Hero() {
-  const portrait = PlaceHolderImages.find(img => img.id === 'profile')?.imageUrl ?? null;
-
   return (
-    <section className="relative min-h-screen flex items-center pt-32 pb-16 overflow-hidden bg-background">
-      {/* Background Decor */}
-      <div className="absolute top-0 right-0 w-1/3 h-full bg-primary/5 -z-10" />
-      <div className="absolute -bottom-20 -left-20 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px] -z-10" />
-      
-      <div className="section-container grid lg:grid-cols-12 items-center gap-12 relative">
-        <div className="lg:col-span-8 relative z-20">
+    <section className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+      <div className="container mx-auto px-6 max-w-[1200px] relative z-10">
+        <div className="max-w-4xl mx-auto text-center space-y-12">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="space-y-12"
+            transition={{ duration: 0.8 }}
+            className="space-y-6"
           >
-            <div className="space-y-4">
-              <motion.div 
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.2 }}
-                className="flex items-center gap-3 text-primary"
-              >
-                <div className="h-px w-10 bg-primary" />
-                <span className="text-[10px] font-heading font-bold tracking-[0.5em] uppercase">Identity Profile // 2026</span>
-              </motion.div>
-              
-              <h1 className="text-6xl md:text-[10rem] font-heading font-black leading-[0.85] text-foreground tracking-tighter relative">
-                <span className="relative z-10">JAY</span> <br />
-                <span className="text-primary italic relative z-30">SHARMA</span>
-              </h1>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/20 bg-primary/5">
+              <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
+              <span className="font-technical text-primary">Status: Open for Collaboration</span>
             </div>
             
-            <div className="flex flex-col md:flex-row gap-8 items-start md:items-center">
-              <p className="text-lg md:text-xl font-light tracking-tight text-muted-foreground max-w-md border-l-2 border-primary/30 pl-8 py-2">
-                Data Analyst — Turning complexity into clarity through rigorous statistical modeling and editorial precision.
-              </p>
+            <h1 className="text-7xl md:text-[10rem] font-heading font-black leading-[0.85] tracking-tighter">
+              JAY <span className="text-primary">SHARMA</span>
+            </h1>
+            
+            <p className="text-xl md:text-2xl font-light text-muted-foreground tracking-tight max-w-2xl mx-auto leading-relaxed">
+              Data Analyst — Turning complexity into clarity through <span className="text-foreground font-medium">rigorous statistical modeling</span> and <span className="text-foreground font-medium">editorial precision</span>.
+            </p>
+          </motion.div>
 
-              <div className="flex gap-4">
-                <Button size="lg" className="shadow-2xl">
-                  EXPLORE WORK
-                </Button>
-                <Button variant="outline" size="icon" className="group" aria-label="Explore more">
-                  <ArrowDownRight className="h-5 w-5 transition-transform group-hover:rotate-45" />
-                </Button>
-              </div>
-            </div>
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="flex flex-col sm:flex-row gap-4 justify-center"
+          >
+            <Button size="lg" className="h-14 px-10 text-sm font-bold tracking-widest group">
+              EXPLORE ANALYSES
+              <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Button>
+            <Button variant="outline" size="lg" className="h-14 px-10 text-sm font-bold tracking-widest group border-white/10 hover:bg-white/5">
+              VIEW RESUME
+              <FileText className="ml-2 h-4 w-4 transition-transform group-hover:-translate-y-0.5" />
+            </Button>
           </motion.div>
         </div>
-
-        <motion.div
-          initial={{ opacity: 0, x: 50, scale: 0.95 }}
-          animate={{ opacity: 1, x: 0, scale: 1 }}
-          transition={{ duration: 1.2, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-4 relative aspect-[2/3] w-full z-10 lg:-ml-24"
-        >
-          {/* Decorative Framing */}
-          <div className="absolute -top-6 -right-6 w-full h-full border border-primary/20 rounded-[12px] -z-10" />
-          <div className="absolute -bottom-6 -left-6 w-full h-full border border-foreground/5 rounded-[12px] -z-10" />
-          
-          <div className="relative h-full w-full luxury-glass p-1 group overflow-hidden">
-            <div className="relative h-full w-full grayscale group-hover:grayscale-0 transition-all duration-1000 overflow-hidden bg-muted shadow-2xl rounded-[10px]">
-              {portrait && (
-                <Image 
-                  src={portrait} 
-                  alt="Jay Sharma Editorial Portrait" 
-                  fill 
-                  priority
-                  className="object-cover transition-transform duration-1000 group-hover:scale-105"
-                  data-ai-hint="fashion man suit red background"
-                />
-              )}
-              <div className="absolute inset-0 bg-gradient-to-t from-background/40 to-transparent pointer-events-none" />
-            </div>
-          </div>
-
-          <div className="absolute top-12 -right-16 rotate-90 hidden xl:flex items-center gap-4">
-            <span className="font-heading text-[8px] tracking-[0.6em] text-muted-foreground/40 whitespace-nowrap">REF_A72_DATA_ARCHITECT</span>
-            <div className="h-px w-20 bg-foreground/10" />
-          </div>
-        </motion.div>
       </div>
+
+      {/* Background elements */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[120px] -z-10" />
     </section>
   );
 }

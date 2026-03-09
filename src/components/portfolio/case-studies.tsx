@@ -1,93 +1,88 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Image from "next/image";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { ArrowRight, Box } from "lucide-react";
+import { ArrowUpRight, BarChart3, Database, TrendingUp } from "lucide-react";
 
 const PROJECTS = [
   {
-    id: 1,
-    title: "HEALTHCARE LOGISTICS",
-    outcome: "Reduced delivery latency by 18% using Bayesian predictive modeling.",
+    id: "001",
+    title: "Healthcare Logistics",
     metric: "18% Efficiency Gain",
-    image: PlaceHolderImages.find(img => img.id === 'case-1')?.imageUrl ?? null
+    desc: "Reduced delivery latency by 18% using Bayesian predictive modeling.",
+    tech: ["Python", "PyMC3", "SQL"],
+    icon: BarChart3
   },
   {
-    id: 2,
-    title: "RETAIL SENTIMENT",
-    outcome: "Mapped consumer behavior patterns for a $2B turnover luxury retailer.",
+    id: "002",
+    title: "Luxury Retail Behavior",
     metric: "94% Model Accuracy",
-    image: PlaceHolderImages.find(img => img.id === 'case-2')?.imageUrl ?? null
+    desc: "Mapped consumer behavior patterns for a $2B turnover luxury retailer.",
+    tech: ["SQL", "Tableau", "Pandas"],
+    icon: Database
   },
   {
-    id: 3,
-    title: "FRAUD DETECTION",
-    outcome: "Implemented real-time anomaly detection for cross-border fintech transactions.",
-    metric: "0.2% False Positive Rate",
-    image: PlaceHolderImages.find(img => img.id === 'case-3')?.imageUrl ?? null
+    id: "003",
+    title: "Data Dynamics",
+    metric: "Real-time Telemetry",
+    desc: "High-fidelity volatility modeling. A dashboard bridging raw telemetry and strategic awareness.",
+    tech: ["Next.js", "D3.js", "Python"],
+    icon: TrendingUp
   }
 ];
 
 export function CaseStudies() {
   return (
     <section id="work" className="py-32 relative">
-      <div className="section-container">
-        <div className="flex flex-col md:flex-row justify-between items-baseline mb-20 gap-8">
+      <div className="container mx-auto px-6 max-w-[1200px]">
+        <div className="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
           <div className="space-y-4">
-            <div className="flex items-center gap-3 text-primary">
-              <Box className="h-4 w-4" />
-              <span className="text-[10px] font-heading font-bold tracking-[0.3em]">SELECTED ANALYSES</span>
-            </div>
-            <h2 className="text-4xl md:text-7xl font-heading font-bold text-foreground tracking-tighter">
-              Strategic <span className="text-primary italic">Output</span>
+            <p className="font-technical text-primary">Strategic Output</p>
+            <h2 className="text-5xl md:text-7xl font-heading font-black tracking-tighter uppercase leading-none">
+              Selected <br />Analyses: <span className="text-primary">Tangible Value</span>
             </h2>
           </div>
-          <p className="text-xs font-heading tracking-[0.1em] text-muted-foreground max-w-xs leading-relaxed opacity-60">
-            A COLLECTION OF RIGOROUS ANALYTICAL FRAMEWORKS COMMUNICATING TANGIBLE VALUE.
+          <p className="text-muted-foreground text-sm max-w-[300px] leading-relaxed font-light">
+            A COLLECTION OF RIGOROUS ANALYTICAL FRAMEWORKS COMMUNICATING CLEAR STRATEGIC VALUE.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid lg:grid-cols-3 gap-8">
           {PROJECTS.map((project, idx) => (
             <motion.div
               key={project.id}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: idx * 0.15 }}
-              className="group relative p-8 luxury-glass bg-background hover:bg-primary/[0.02] transition-all duration-500"
+              transition={{ delay: idx * 0.1 }}
+              className="luxury-glass p-8 group hover:border-primary/30"
             >
-              <div className="relative aspect-[4/3] mb-8 overflow-hidden rounded-[8px] bg-muted shadow-inner">
-                {project.image ? (
-                  <Image 
-                    src={project.image} 
-                    alt={project.title} 
-                    fill 
-                    className="object-cover grayscale group-hover:grayscale-0 transition-all duration-700 scale-105 group-hover:scale-100"
-                    data-ai-hint="clean sophisticated data visualization"
-                  />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center text-[10px] font-heading opacity-20">NO_IMG_ASSET</div>
-                )}
-              </div>
-              
-              <div className="space-y-6">
-                <div className="space-y-2">
-                  <div className="text-[8px] font-heading font-bold text-primary/60">PROJECT_00{idx + 1}</div>
-                  <h3 className="text-xl font-heading font-bold">{project.title}</h3>
-                </div>
-                <p className="text-muted-foreground text-sm leading-relaxed font-light min-h-[3rem]">{project.outcome}</p>
-                
-                <div className="pt-6 border-t border-foreground/5 flex items-center justify-between">
-                  <div className="space-y-1">
-                    <p className="text-[8px] font-heading font-bold text-muted-foreground">OUTCOME_METRIC</p>
-                    <span className="text-sm font-heading font-black text-primary">{project.metric}</span>
+              <div className="space-y-8">
+                <div className="flex justify-between items-start">
+                  <div className="h-12 w-12 rounded-lg bg-white/5 flex items-center justify-center text-primary border border-white/5 group-hover:bg-primary group-hover:text-white transition-colors">
+                    <project.icon className="h-6 w-6" />
                   </div>
-                  <button className="h-10 w-10 luxury-glass flex items-center justify-center group-hover:bg-primary group-hover:text-background transition-all duration-300" aria-label="View Project">
-                    <ArrowRight className="h-4 w-4" />
-                  </button>
+                  <span className="font-technical text-white/20">Project_{project.id}</span>
                 </div>
+
+                <div className="space-y-4">
+                  <div className="metric-tag w-fit">{project.metric}</div>
+                  <h3 className="text-2xl font-heading font-bold">{project.title}</h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed font-light">
+                    {project.desc}
+                  </p>
+                </div>
+
+                <div className="pt-8 border-t border-white/5 flex flex-wrap gap-2">
+                  {project.tech.map(t => (
+                    <span key={t} className="text-[9px] font-mono px-2 py-1 bg-white/5 text-white/40 rounded border border-white/5 uppercase">
+                      [{t}]
+                    </span>
+                  ))}
+                </div>
+
+                <button className="flex items-center gap-2 text-[10px] font-technical text-primary opacity-0 group-hover:opacity-100 transition-all translate-y-2 group-hover:translate-y-0">
+                  VIEW CASE STUDY <ArrowUpRight className="h-3 w-3" />
+                </button>
               </div>
             </motion.div>
           ))}
