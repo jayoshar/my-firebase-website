@@ -32,7 +32,7 @@ export function AboutContact() {
           
           {/* Content Column */}
           <div className="lg:col-span-5 space-y-20">
-            <div className="space-y-10">
+            <div className="space-y-12">
               <motion.div
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
@@ -43,10 +43,18 @@ export function AboutContact() {
                 <span className="text-[10px] font-heading font-bold tracking-[0.5em] uppercase">The Foundation</span>
               </motion.div>
               
-              <div className="space-y-6">
-                <h2 className="text-6xl md:text-8xl font-heading font-black tracking-tighter leading-[0.85]">
+              <div className="space-y-8">
+                <h2 className="text-7xl md:text-[9rem] font-heading font-black tracking-tighter leading-[0.8] uppercase select-none">
                   ANALYTICAL <br />
-                  <span className="text-primary italic">PRECISION.</span>
+                  <span className="text-primary italic relative">
+                    PRECISION.
+                    <motion.span 
+                      initial={{ width: 0 }}
+                      whileInView={{ width: "100%" }}
+                      viewport={{ once: true }}
+                      className="absolute -bottom-2 left-0 h-1 md:h-2 bg-primary/20 -z-10"
+                    />
+                  </span>
                 </h2>
                 
                 <p className="text-xl font-light leading-relaxed text-white/50 max-w-md border-l border-white/10 pl-8">
@@ -57,14 +65,14 @@ export function AboutContact() {
 
             {/* Matrix Section */}
             <div className="grid grid-cols-2 gap-12 pt-12 border-t border-white/5">
-              <div className="space-y-6">
+              <div className="space-y-8">
                 <div className="flex items-center gap-2">
                   <Globe className="h-3 w-3 text-primary" />
                   <p className="text-[10px] font-heading font-bold text-primary tracking-[0.3em] uppercase">Core Stack</p>
                 </div>
-                <ul className="space-y-4">
+                <ul className="space-y-5">
                   {STACK.map((item) => (
-                    <li key={item} className="text-xs font-light text-white/40 flex items-center gap-3 group cursor-default">
+                    <li key={item} className="text-[11px] font-light text-white/40 flex items-center gap-3 group cursor-default">
                       <div className="h-[1px] w-3 bg-white/10 group-hover:w-6 group-hover:bg-primary transition-all duration-300" />
                       <span className="group-hover:text-white transition-colors">{item}</span>
                     </li>
@@ -72,14 +80,14 @@ export function AboutContact() {
                 </ul>
               </div>
               
-              <div className="space-y-6">
+              <div className="space-y-8">
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="h-3 w-3 text-primary" />
                   <p className="text-[10px] font-heading font-bold text-primary tracking-[0.3em] uppercase">Strategy</p>
                 </div>
-                <ul className="space-y-4">
+                <ul className="space-y-5">
                   {STRATEGY.map((item) => (
-                    <li key={item} className="text-xs font-light text-white/40 flex items-center gap-3 group cursor-default">
+                    <li key={item} className="text-[11px] font-light text-white/40 flex items-center gap-3 group cursor-default">
                       <div className="h-[1px] w-3 bg-white/10 group-hover:w-6 group-hover:bg-primary transition-all duration-300" />
                       <span className="group-hover:text-white transition-colors">{item}</span>
                     </li>
@@ -101,7 +109,7 @@ export function AboutContact() {
                   className="flex items-center gap-3 text-white/20 hover:text-primary transition-all group"
                 >
                   <social.icon className="h-4 w-4" />
-                  <span className="text-[9px] font-heading font-bold tracking-[0.2em] opacity-0 group-hover:opacity-100 transition-opacity">{social.label}</span>
+                  <span className="text-[9px] font-heading font-bold tracking-[0.2em] opacity-0 group-hover:opacity-100 transition-opacity uppercase">{social.label}</span>
                 </a>
               ))}
             </div>
