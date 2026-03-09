@@ -32,9 +32,10 @@
     @apply border-border outline-none;
   }
   body {
-    @apply bg-background text-foreground font-body antialiased;
+    @apply bg-background text-foreground antialiased;
     background-color: #050505;
     cursor: none;
+    font-family: 'Inter', sans-serif;
   }
   html {
     @apply scroll-smooth;
@@ -50,14 +51,6 @@
 .luxury-glass {
   @apply bg-card/40 backdrop-blur-2xl border border-white/10 rounded-[12px] transition-all duration-500 hover:border-primary/30;
   box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5);
-}
-
-.perspective-3d {
-  perspective: 1500px;
-}
-
-.transform-style-3d {
-  transform-style: preserve-3d;
 }
 
 /* Typing Cursor Effect */

@@ -1,8 +1,7 @@
-
 "use client";
 
-import { useRef, useState, ReactNode } from "react";
-import { motion } from "framer-motion";
+import { useRef, ReactNode } from "react";
+import { motion, useSpring, useMotionValue } from "framer-motion";
 import { Haptics } from "@/lib/haptics";
 
 interface MagneticButtonProps {
@@ -13,7 +12,15 @@ interface MagneticButtonProps {
 
 export function MagneticButton({ children, className, onClick }: MagneticButtonProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [position, setPosition] = useState({ x: 0, y: 0 });
+  
+  // Use Motion Values for high-performance fixed-path tracking
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+
+  // Standardized spring physics for uniformity
+  const springConfig = { damping: 20, stiffness: 150, mass: 0.5 };
+  const springX = useSpring(x, springConfig);
+  const springY = useSpring(y, springConfig);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!ref.current) return;
@@ -21,13 +28,19 @@ export function MagneticButton({ children, className, onClick }: MagneticButtonP
     const { left, top, width, height } = ref.current.getBoundingClientRect();
     const centerX = left + width / 2;
     const centerY = top + height / 2;
-    const x = (clientX - centerX) * 0.4;
-    const y = (clientY - centerY) * 0.4;
-    setPosition({ x, y });
+    
+    // Constrain movement to a maximum radius of 12px to prevent collision and maintain fixed path
+    const MAX_PULL = 12;
+    const diffX = (clientX - centerX) * 0.2;
+    const diffY = (clientY - centerY) * 0.2;
+    
+    x.set(Math.max(-MAX_PULL, Math.min(MAX_PULL, diffX)));
+    y.set(Math.max(-MAX_PULL, Math.min(MAX_PULL, diffY)));
   };
 
   const handleMouseLeave = () => {
-    setPosition({ x: 0, y: 0 });
+    x.set(0);
+    y.set(0);
   };
 
   const handleClick = () => {
@@ -42,8 +55,7 @@ export function MagneticButton({ children, className, onClick }: MagneticButtonP
       onMouseLeave={handleMouseLeave}
       onClick={handleClick}
       onMouseEnter={() => Haptics.lightTap()}
-      animate={{ x: position.x, y: position.y }}
-      transition={{ type: "spring", stiffness: 150, damping: 15, mass: 0.1 }}
+      style={{ x: springX, y: springY }}
       className={className}
     >
       {children}

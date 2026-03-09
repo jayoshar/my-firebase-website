@@ -13,11 +13,11 @@ export function AboutContact() {
           <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[size:20px_20px] bg-[linear-gradient(to_right,#fff_1px,transparent_1px),linear-gradient(to_bottom,#fff_1px,transparent_1px)]" />
           
           <div className="space-y-6 relative z-10">
-            <p className="font-technical text-primary">Initiate Transmission</p>
-            <h2 className="text-4xl md:text-6xl font-heading font-black tracking-tighter uppercase leading-[0.9]">
+            <p className="font-mono text-[10px] text-primary tracking-[0.4em] uppercase">Initiate Transmission</p>
+            <h2 className="text-4xl md:text-6xl font-headline font-black tracking-tighter uppercase leading-[0.9] text-white">
               Ready to turn your <br />complexity into clarity?
             </h2>
-            <p className="text-muted-foreground text-lg font-light tracking-tight max-w-xl mx-auto">
+            <p className="text-white/60 text-lg font-light tracking-tight max-w-xl mx-auto">
               I am currently accepting new analytical projects and strategic collaborations. Let's build something rigorously precise.
             </p>
           </div>
@@ -41,7 +41,7 @@ export function AboutContact() {
                   className="flex items-center gap-3 text-white/40 hover:text-primary transition-all group"
                 >
                   <link.icon className="h-5 w-5" />
-                  <span className="font-technical opacity-0 group-hover:opacity-100 transition-opacity">
+                  <span className="font-mono text-[10px] opacity-0 group-hover:opacity-100 transition-opacity">
                     {link.label}
                   </span>
                 </a>

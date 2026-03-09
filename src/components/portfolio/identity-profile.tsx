@@ -17,9 +17,9 @@ export function IdentityProfile() {
             <p className="font-mono text-[10px] text-primary tracking-[0.5em] uppercase">
               IDENTITY PROFILE // 2026
             </p>
-            <h2 className="text-6xl md:text-[10rem] font-headline font-black tracking-tighter leading-[0.8] max-w-6xl text-white">
+            <h2 className="text-6xl md:text-[11rem] font-headline font-black tracking-tighter leading-[0.8] max-w-6xl text-white">
               ANALYTICAL <br />
-              <span className="text-primary italic">PRECISION</span>.
+              <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary via-white to-primary italic">PRECISION</span>.
             </h2>
           </motion.div>
 
@@ -30,9 +30,9 @@ export function IdentityProfile() {
             transition={{ delay: 0.3, duration: 1, ease: [0.22, 1, 0.36, 1] }}
             className="max-w-4xl"
           >
-            <p className="text-2xl md:text-5xl font-light text-white/70 leading-[1.1] tracking-tight">
-              Turning <span className="text-white font-medium italic underline decoration-primary/30 underline-offset-8">complexity</span> into 
-              <span className="text-primary font-medium italic underline decoration-white/30 underline-offset-8 ml-3">clarity</span> through 
+            <p className="text-2xl md:text-5xl font-light text-white leading-[1.1] tracking-tight">
+              Turning <span className="text-white font-medium italic underline decoration-primary/50 underline-offset-[12px]">complexity</span> into 
+              <span className="text-primary font-medium italic underline decoration-white/50 underline-offset-[12px] ml-3">clarity</span> through 
               rigorous statistical modeling and editorial precision.
             </p>
           </motion.div>
