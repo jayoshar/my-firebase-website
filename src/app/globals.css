@@ -39,6 +39,7 @@
   }
   html {
     @apply scroll-smooth;
+    scroll-padding-top: 6rem; /* Standardizing for 24px/96px fixed navbar */
   }
 }
 
@@ -80,4 +81,9 @@
 ::selection {
   background: hsl(var(--primary));
   color: white;
+}
+
+/* Fixed Path Button Constraint */
+.fixed-path-button {
+  @apply transition-transform duration-300 ease-out;
 }

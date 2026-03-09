@@ -38,7 +38,7 @@ export function Hero() {
   }, [text, isDeleting, loopNum, typingSpeed]);
 
   return (
-    <section id="home" className="relative h-screen flex items-center justify-center overflow-hidden bg-[#050505]">
+    <section id="home" className="relative h-screen flex items-center justify-center overflow-hidden bg-[#050505] scroll-mt-0">
       <div className="container mx-auto px-6 max-w-[1200px] relative z-10 text-center space-y-12">
         <motion.div
           initial={{ opacity: 0, y: 50 }}
@@ -57,12 +57,12 @@ export function Hero() {
           </div>
         </motion.div>
 
-        <div className="flex flex-col items-center gap-24 pt-12">
+        <div className="flex flex-col items-center gap-16 pt-12">
           <motion.div 
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="flex flex-col sm:flex-row gap-12 justify-center"
+            className="flex flex-col sm:flex-row gap-8 justify-center"
           >
             <MagneticButton className="w-full sm:w-64">
               <a 
@@ -84,12 +84,16 @@ export function Hero() {
           </motion.div>
 
           <motion.div 
-            animate={{ y: [0, 15, 0] }}
-            transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1, y: [0, 15, 0] }}
+            transition={{ 
+              opacity: { delay: 1, duration: 1 },
+              y: { duration: 3, repeat: Infinity, ease: "easeInOut" }
+            }}
             className="text-white/20 flex flex-col items-center gap-4"
           >
             <span className="text-[10px] font-mono tracking-[0.5em] uppercase opacity-50">Scroll</span>
-            <div className="w-[1px] h-16 bg-gradient-to-b from-white/30 to-transparent" />
+            <div className="w-[1px] h-12 bg-gradient-to-b from-white/30 to-transparent" />
           </motion.div>
         </div>
       </div>
