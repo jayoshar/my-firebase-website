@@ -32,32 +32,34 @@
     @apply border-border outline-none;
   }
   body {
-    @apply bg-background text-foreground antialiased;
+    @apply bg-background text-foreground antialiased selection:bg-primary selection:text-white;
     background-color: #050505;
     cursor: none;
     font-family: 'Inter', sans-serif;
   }
   html {
     @apply scroll-smooth;
-    scroll-padding-top: 6rem; /* Standardizing for 24px/96px fixed navbar */
+    scroll-padding-top: 6rem; /* Matches 96px header height */
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-headline tracking-tighter;
   }
 }
 
-/* Custom Cursor */
-.custom-cursor {
-  @apply fixed top-0 left-0 w-8 h-8 rounded-full border border-primary/50 pointer-events-none z-[9999] hidden lg:block mix-blend-difference transition-transform duration-200 ease-out;
-}
-
-/* Elite Glassmorphism */
+/* Elite Glassmorphism - Standardized */
 .luxury-glass {
-  @apply bg-card/40 backdrop-blur-2xl border border-white/10 rounded-[12px] transition-all duration-500 hover:border-primary/30;
-  box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5);
+  @apply bg-card/40 backdrop-blur-2xl border border-white/5 rounded-[12px] transition-all duration-500 hover:border-primary/20;
 }
 
 /* Typing Cursor Effect */
 .typing-cursor::after {
   content: '|';
   @apply animate-pulse ml-1 text-primary font-bold;
+}
+
+/* Section Container - Standardized */
+.section-container {
+  @apply container mx-auto px-6 max-w-[1200px];
 }
 
 /* Custom Scrollbar */
@@ -76,14 +78,4 @@
 
 ::-webkit-scrollbar-thumb:hover {
   background: hsl(var(--primary));
-}
-
-::selection {
-  background: hsl(var(--primary));
-  color: white;
-}
-
-/* Fixed Path Button Constraint */
-.fixed-path-button {
-  @apply transition-transform duration-300 ease-out;
 }

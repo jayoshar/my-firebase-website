@@ -11,11 +11,11 @@ const SKILLS = [
 export function CoreStack() {
   return (
     <section id="stack" className="py-32 bg-[#111111]">
-      <div className="container mx-auto px-6 max-w-[1200px]">
+      <div className="section-container">
         <div className="flex flex-col md:flex-row gap-20 items-start">
           <div className="md:w-1/3 space-y-6">
             <p className="font-mono text-[10px] text-white/30 tracking-[0.4em] uppercase">Core Foundation</p>
-            <h2 className="text-4xl font-poppins font-black tracking-tighter leading-none text-white">
+            <h2 className="text-4xl font-black tracking-tighter leading-none text-white">
               THE FOUNDATION: <br /><span className="text-primary italic">ANALYTICAL PRECISION</span>
             </h2>
           </div>
@@ -24,7 +24,7 @@ export function CoreStack() {
             {SKILLS.map((skill, idx) => (
               <motion.div
                 key={skill.category}
-                initial={{ opacity: 0, x: 20 }}
+                initial={{ opacity: 0, x: 24 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.1 }}
@@ -33,11 +33,11 @@ export function CoreStack() {
                 <h4 className="font-mono text-[9px] text-white/20 tracking-[0.3em] uppercase mb-6 group-hover:text-primary transition-colors">
                   {skill.category}
                 </h4>
-                <div className="flex flex-wrap gap-4">
+                <div className="flex flex-wrap gap-x-8 gap-y-4">
                   {skill.items.map(item => (
                     <span 
                       key={item}
-                      className="text-lg md:text-2xl font-poppins font-bold text-white/40 hover:text-white transition-colors cursor-default"
+                      className="text-lg md:text-2xl font-bold text-white/40 hover:text-white transition-colors cursor-default"
                     >
                       {item}
                     </span>

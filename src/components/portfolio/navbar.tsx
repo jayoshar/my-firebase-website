@@ -18,10 +18,10 @@ export function Navbar() {
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-[#050505]/80 backdrop-blur-2xl border-b border-white/5 h-24 flex items-center">
-      <div className="container mx-auto px-6 max-w-[1200px] flex items-center justify-between">
+      <div className="section-container flex items-center justify-between">
         <motion.a 
           href="#home"
-          initial={{ opacity: 0, x: -30 }}
+          initial={{ opacity: 0, x: -24 }}
           animate={{ opacity: 1, x: 0 }}
           className="font-headline text-xl font-black tracking-[0.3em] text-white hover:text-primary transition-colors cursor-pointer"
           onClick={handleLinkClick}
@@ -35,7 +35,7 @@ export function Navbar() {
               <a 
                 key={link.name}
                 href={link.href}
-                className="nav-link text-[12px] font-mono tracking-[0.3em] uppercase opacity-50 hover:opacity-100 hover:text-primary transition-all"
+                className="text-[12px] font-mono tracking-[0.3em] uppercase opacity-50 hover:opacity-100 hover:text-primary transition-all"
                 onClick={handleLinkClick}
               >
                 {link.name}

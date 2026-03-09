@@ -5,10 +5,10 @@ import { motion } from "framer-motion";
 export function IdentityProfile() {
   return (
     <section id="identity" className="py-48 bg-[#050505] relative overflow-hidden border-y border-white/5">
-      <div className="container mx-auto px-6 max-w-[1200px]">
+      <div className="section-container">
         <div className="flex flex-col gap-16">
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
+            initial={{ opacity: 0, x: -48 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
@@ -17,14 +17,14 @@ export function IdentityProfile() {
             <p className="font-mono text-[10px] text-primary tracking-[0.5em] uppercase">
               IDENTITY PROFILE // 2026
             </p>
-            <h2 className="text-6xl md:text-[11rem] font-headline font-black tracking-tighter leading-[0.8] max-w-6xl text-white">
+            <h2 className="text-6xl md:text-[11rem] font-black tracking-tighter leading-[0.8] max-w-6xl text-white">
               ANALYTICAL <br />
               <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary via-white to-primary italic">PRECISION</span>.
             </h2>
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 50 }}
+            initial={{ opacity: 0, y: 32 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.3, duration: 1, ease: [0.22, 1, 0.36, 1] }}
@@ -39,8 +39,7 @@ export function IdentityProfile() {
         </div>
       </div>
 
-      {/* Background Decorative Element */}
-      <div className="absolute -right-20 top-1/2 -translate-y-1/2 text-[20rem] font-black text-white/[0.02] select-none pointer-events-none font-headline">
+      <div className="absolute -right-20 top-1/2 -translate-y-1/2 text-[20rem] font-black text-white/[0.02] select-none pointer-events-none">
         STRAT
       </div>
     </section>
