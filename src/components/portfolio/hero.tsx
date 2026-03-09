@@ -58,7 +58,6 @@ export function Hero() {
           </motion.div>
         </div>
 
-        {/* Profile visual overlaps headline slightly to create depth */}
         <motion.div
           initial={{ opacity: 0, x: 50, scale: 0.95 }}
           animate={{ opacity: 1, x: 0, scale: 1 }}
@@ -77,16 +76,14 @@ export function Hero() {
                   alt="Jay Sharma Editorial Portrait" 
                   fill 
                   priority
-                  className="object-cover transition-transform duration-[2000ms] group-hover:scale-105"
+                  className="object-cover transition-transform duration-1000 group-hover:scale-105"
                   data-ai-hint="fashion man suit red background"
                 />
               )}
-              {/* Image Overlay Texture */}
               <div className="absolute inset-0 bg-gradient-to-t from-background/40 to-transparent pointer-events-none" />
             </div>
           </div>
 
-          {/* Industrial Metadata Labels */}
           <div className="absolute top-12 -right-16 rotate-90 hidden md:flex items-center gap-4">
             <span className="font-heading text-[8px] tracking-[0.6em] text-muted-foreground/40 whitespace-nowrap">REF_A72_DATA_ARCHITECT</span>
             <div className="h-px w-20 bg-foreground/10" />

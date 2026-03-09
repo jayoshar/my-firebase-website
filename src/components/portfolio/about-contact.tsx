@@ -1,3 +1,4 @@
+
 "use client";
 
 import { motion } from "framer-motion";
@@ -28,7 +29,7 @@ export function AboutContact() {
       <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-primary/10 rounded-full blur-[120px] pointer-events-none" />
       
       <div className="container mx-auto px-6 relative z-10">
-        <div className="grid lg:grid-cols-12 gap-16 lg:gap-24 items-start">
+        <div className="grid lg:grid-cols-12 gap-24 items-start">
           
           {/* Content Column */}
           <div className="lg:col-span-5 space-y-20">
