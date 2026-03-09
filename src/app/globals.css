@@ -30,7 +30,7 @@
     --border: 0 0% 14%;
     --input: 0 0% 14%;
     --ring: 217 91% 60%;
-    --radius: 8px; /* Standardized radius for buttons/inputs */
+    --radius: 8px;
   }
 
   body {
@@ -42,22 +42,20 @@
 
   html {
     @apply scroll-smooth;
-    scroll-padding-top: 6rem; /* Matches header height */
+    scroll-padding-top: 5rem;
   }
 }
 
 @layer components {
-  /* Elite Glassmorphism - Standardized */
+  /* Elite Glassmorphism */
   .luxury-glass {
     @apply bg-card/40 backdrop-blur-2xl border border-white/10 rounded-[12px] transition-all duration-500 hover:border-primary/30;
   }
 
-  /* Section Container - Standardized Max Width */
   .section-container {
     @apply container mx-auto px-6 max-w-[1200px];
   }
 
-  /* Typography Hierarchy */
   .h1-hero {
     @apply text-6xl md:text-8xl lg:text-9xl font-black tracking-tighter leading-[0.85] uppercase;
   }
@@ -65,15 +63,53 @@
   .h2-section {
     @apply text-4xl md:text-6xl lg:text-7xl font-black tracking-tighter leading-none uppercase;
   }
+
+  /* Custom Scroll Indicator Styles */
+  .mouse-icon {
+    width: 26px;
+    height: 42px;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-radius: 24px;
+    position: relative;
+    @apply transition-colors duration-300;
+  }
+
+  .mouse-icon:hover {
+    @apply border-primary/60;
+  }
+
+  .mouse-wheel {
+    width: 2px;
+    height: 6px;
+    background: hsl(var(--primary));
+    border-radius: 1px;
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: mouse-wheel-move 1.5s infinite;
+  }
 }
 
-/* Typing Cursor Effect */
+@keyframes mouse-wheel-move {
+  0% { opacity: 1; transform: translateX(-50%) translateY(0); }
+  100% { opacity: 0; transform: translateX(-50%) translateY(15px); }
+}
+
+@keyframes bounce-subtle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
+}
+
+.chevron-bounce {
+  animation: bounce-subtle 2s infinite ease-in-out;
+}
+
 .typing-cursor::after {
   content: '|';
   @apply animate-pulse ml-1 text-primary font-bold;
 }
 
-/* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
 }

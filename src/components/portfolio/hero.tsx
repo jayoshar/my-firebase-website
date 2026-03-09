@@ -5,6 +5,7 @@ import { MagneticButton } from "./magnetic-button";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Haptics } from "@/lib/haptics";
+import { ChevronDown } from "lucide-react";
 
 export function Hero() {
   const [text, setText] = useState("");
@@ -97,18 +98,26 @@ export function Hero() {
         </motion.div>
       </div>
 
-      {/* Bulletproof Scroll Indicator - Forced to bottom */}
-      <motion.div 
+      {/* Elite Scroll Indicator - Redesigned & Functional */}
+      <motion.div
         initial={{ opacity: 0 }}
-        animate={{ opacity: 1, y: [0, 10, 0] }}
-        transition={{ 
-          opacity: { delay: 1.2, duration: 1 },
-          y: { duration: 2, repeat: Infinity, ease: "easeInOut" }
-        }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 text-white/20 flex flex-col items-center gap-3"
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.5, duration: 1 }}
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20"
       >
-        <span className="text-[9px] font-mono tracking-[0.5em] uppercase opacity-40">Scroll</span>
-        <div className="w-[1px] h-10 bg-gradient-to-b from-white/30 to-transparent" />
+        <a 
+          href="#analyses" 
+          className="flex flex-col items-center gap-3 group haptic-click"
+          onClick={() => Haptics.lightTap()}
+        >
+          <span className="text-[10px] font-mono tracking-[0.3em] uppercase text-white/40 group-hover:text-primary transition-colors duration-300">
+            Discover
+          </span>
+          <div className="mouse-icon">
+            <div className="mouse-wheel" />
+          </div>
+          <ChevronDown className="h-4 w-4 text-white/20 group-hover:text-primary transition-colors duration-300 chevron-bounce" />
+        </a>
       </motion.div>
     </section>
   );
