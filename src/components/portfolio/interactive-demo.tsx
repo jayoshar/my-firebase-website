@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -49,16 +50,6 @@ export function InteractiveDemo() {
               >
                 TRENDLINE
               </Button>
-            </div>
-
-            <div className="p-8 luxury-glass space-y-4">
-              <div className="flex justify-between items-center">
-                <p className="text-[10px] font-heading font-bold text-primary">PROVENANCE_ID</p>
-                <div className="h-2 w-2 rounded-full bg-green-500 animate-pulse" />
-              </div>
-              <p className="text-xs font-light text-muted-foreground italic leading-relaxed">
-                Aggregated S&P Synthetic Index. <br />Timestamp: {new Date().toLocaleDateString()} // UTC
-              </p>
             </div>
           </div>
 
