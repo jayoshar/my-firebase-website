@@ -13,11 +13,11 @@ interface MagneticButtonProps {
 export function MagneticButton({ children, className, onClick }: MagneticButtonProps) {
   const ref = useRef<HTMLDivElement>(null);
   
-  // Use Motion Values for high-performance fixed-path tracking
+  // High-performance motion values for path tracking
   const x = useMotionValue(0);
   const y = useMotionValue(0);
 
-  // Standardized spring physics for uniformity
+  // Standardized spring physics to maintain uniformity and prevent erratic movement
   const springConfig = { damping: 20, stiffness: 150, mass: 0.5 };
   const springX = useSpring(x, springConfig);
   const springY = useSpring(y, springConfig);
@@ -29,10 +29,10 @@ export function MagneticButton({ children, className, onClick }: MagneticButtonP
     const centerX = left + width / 2;
     const centerY = top + height / 2;
     
-    // Constrain movement to a maximum radius of 12px to prevent collision and maintain fixed path
+    // Constrain pull to a strict 12px radius to ensure a fixed path and zero collision
     const MAX_PULL = 12;
-    const diffX = (clientX - centerX) * 0.2;
-    const diffY = (clientY - centerY) * 0.2;
+    const diffX = (clientX - centerX) * 0.15;
+    const diffY = (clientY - centerY) * 0.15;
     
     x.set(Math.max(-MAX_PULL, Math.min(MAX_PULL, diffX)));
     y.set(Math.max(-MAX_PULL, Math.min(MAX_PULL, diffY)));

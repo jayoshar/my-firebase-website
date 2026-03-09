@@ -57,40 +57,42 @@ export function Hero() {
           </div>
         </motion.div>
 
-        <motion.div 
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-col sm:flex-row gap-12 justify-center pt-12"
-        >
-          <MagneticButton className="w-full sm:w-64">
-            <a 
-              href="#analyses" 
-              className="h-16 w-full flex items-center justify-center text-[12px] font-bold tracking-[0.3em] uppercase rounded-[8px] bg-primary text-white shadow-[0_0_30px_rgba(59,130,246,0.3)] hover:shadow-[0_0_50px_rgba(59,130,246,0.5)] transition-all duration-500"
-            >
-              Explore Work
-            </a>
-          </MagneticButton>
-          
-          <MagneticButton className="w-full sm:w-64">
-            <a 
-              href="#identity" 
-              className="h-16 w-full flex items-center justify-center text-[12px] font-bold tracking-[0.3em] uppercase rounded-[8px] border border-white/20 bg-white/5 backdrop-blur-md hover:bg-white/10 transition-all duration-500"
-            >
-              Identity Profile
-            </a>
-          </MagneticButton>
-        </motion.div>
-      </div>
+        <div className="flex flex-col items-center gap-24 pt-12">
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-col sm:flex-row gap-12 justify-center"
+          >
+            <MagneticButton className="w-full sm:w-64">
+              <a 
+                href="#analyses" 
+                className="h-16 w-full flex items-center justify-center text-[12px] font-bold tracking-[0.3em] uppercase rounded-[8px] bg-primary text-white shadow-[0_0_30px_rgba(59,130,246,0.3)] hover:shadow-[0_0_50px_rgba(59,130,246,0.5)] transition-all duration-500"
+              >
+                Explore Work
+              </a>
+            </MagneticButton>
+            
+            <MagneticButton className="w-full sm:w-64">
+              <a 
+                href="#identity" 
+                className="h-16 w-full flex items-center justify-center text-[12px] font-bold tracking-[0.3em] uppercase rounded-[8px] border border-white/20 bg-white/5 backdrop-blur-md hover:bg-white/10 transition-all duration-500"
+              >
+                Identity Profile
+              </a>
+            </MagneticButton>
+          </motion.div>
 
-      <motion.div 
-        animate={{ y: [0, 15, 0] }}
-        transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute bottom-12 left-1/2 -translate-x-1/2 text-white/20 flex flex-col items-center gap-4"
-      >
-        <span className="text-[10px] font-mono tracking-[0.5em] uppercase opacity-50">Scroll</span>
-        <div className="w-[1px] h-16 bg-gradient-to-b from-white/30 to-transparent" />
-      </motion.div>
+          <motion.div 
+            animate={{ y: [0, 15, 0] }}
+            transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+            className="text-white/20 flex flex-col items-center gap-4"
+          >
+            <span className="text-[10px] font-mono tracking-[0.5em] uppercase opacity-50">Scroll</span>
+            <div className="w-[1px] h-16 bg-gradient-to-b from-white/30 to-transparent" />
+          </motion.div>
+        </div>
+      </div>
     </section>
   );
 }
