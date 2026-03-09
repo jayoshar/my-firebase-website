@@ -4,17 +4,17 @@
 
 @layer base {
   :root {
-    --background: 40 10% 98%; /* Near-white soft warm gray */
+    --background: 40 10% 98%; /* Soft warm light gray */
     --foreground: 0 0% 10%; /* Deep charcoal */
     --card: 40 10% 96%;
     --card-foreground: 0 0% 10%;
     --popover: 40 10% 98%;
     --popover-foreground: 0 0% 10%;
-    --primary: 22 100% 50%; /* Warm Orange Signature Accent */
+    --primary: 22 100% 50%; /* Signature Warm Orange */
     --primary-foreground: 0 0% 100%;
-    --secondary: 40 5% 90%;
+    --secondary: 40 5% 92%;
     --secondary-foreground: 0 0% 10%;
-    --muted: 40 5% 92%;
+    --muted: 40 5% 90%;
     --muted-foreground: 0 0% 40%;
     --accent: 22 100% 50%;
     --accent-foreground: 0 0% 100%;
@@ -23,7 +23,29 @@
     --border: 0 0% 85%;
     --input: 0 0% 85%;
     --ring: 22 100% 50%;
-    --radius: 0rem; /* Sharp, editorial corners */
+    --radius: 0rem;
+  }
+
+  .dark {
+    --background: 0 0% 5%; /* Deepest Charcoal */
+    --foreground: 40 10% 98%;
+    --card: 0 0% 8%;
+    --card-foreground: 40 10% 98%;
+    --popover: 0 0% 5%;
+    --popover-foreground: 40 10% 98%;
+    --primary: 22 100% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 40 10% 98%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 60%;
+    --accent: 22 100% 55%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
+    --ring: 22 100% 55%;
   }
 }
 
@@ -32,7 +54,7 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground font-body antialiased selection:bg-primary/20;
+    @apply bg-background text-foreground font-body antialiased selection:bg-primary/20 transition-colors duration-500;
   }
   html {
     @apply scroll-smooth;
@@ -43,12 +65,32 @@
   @apply font-headline uppercase tracking-[0.2em];
 }
 
-.editorial-grid {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: 1.5rem;
+.luxury-glass {
+  @apply bg-background/40 backdrop-blur-xl border border-foreground/5 shadow-2xl;
 }
 
-.staggered-reveal > * {
-  @apply opacity-0 translate-y-4;
+.grain-overlay {
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: transparent url('https://grainy-gradients.vercel.app/noise.svg') repeat;
+  opacity: 0.04;
+  pointer-events: none;
+  z-index: 9999;
+  animation: grain 8s steps(10) infinite;
+}
+
+@keyframes grain {
+  0%, 100% { transform:translate(0, 0) }
+  10% { transform:translate(-5%, -10%) }
+  20% { transform:translate(-15%, 5%) }
+  30% { transform:translate(7%, -25%) }
+  40% { transform:translate(-5%, 25%) }
+  50% { transform:translate(-15%, 10%) }
+  60% { transform:translate(15%, 0%) }
+  70% { transform:translate(0%, 15%) }
+  80% { transform:translate(3%, 35%) }
+  90% { transform:translate(-10%, 10%) }
 }
