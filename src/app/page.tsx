@@ -1,4 +1,3 @@
-
 "use client";
 
 import { Navbar } from "@/components/portfolio/navbar";
@@ -7,8 +6,17 @@ import { CaseStudies } from "@/components/portfolio/case-studies";
 import { InteractiveDemo } from "@/components/portfolio/interactive-demo";
 import { AboutContact } from "@/components/portfolio/about-contact";
 import { AircraftDesegmentation } from "@/components/portfolio/aircraft-desegmentation";
+import { useEffect, useState } from "react";
 
 export default function Home() {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!mounted) return null;
+
   return (
     <main className="relative min-h-screen bg-background">
       <Navbar />
