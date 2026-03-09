@@ -1,10 +1,11 @@
+
 {
   "placeholderImages": [
     {
       "id": "profile",
-      "description": "High-end editorial portrait of Jay Sharma",
-      "imageUrl": "https://picsum.photos/seed/jay-portrait/800/1000",
-      "imageHint": "fashion man portrait"
+      "description": "High-fashion editorial portrait of Jay Sharma against a bold red backdrop",
+      "imageUrl": "https://picsum.photos/seed/jay-fashion-red/800/1200",
+      "imageHint": "fashion man suit red background"
     },
     {
       "id": "case-1",

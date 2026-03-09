@@ -1,3 +1,4 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -10,19 +11,19 @@
     --card-foreground: 0 0% 10%;
     --popover: 40 10% 98%;
     --popover-foreground: 0 0% 10%;
-    --primary: 22 100% 50%; /* Signature Warm Orange */
+    --primary: 15 90% 48%; /* Sophisticated Deep Red-Orange to match profile image */
     --primary-foreground: 0 0% 100%;
     --secondary: 40 5% 92%;
     --secondary-foreground: 0 0% 10%;
     --muted: 40 5% 90%;
     --muted-foreground: 40 5% 40%;
-    --accent: 22 100% 50%;
+    --accent: 15 90% 48%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
     --border: 0 0% 85%;
     --input: 0 0% 85%;
-    --ring: 22 100% 50%;
+    --ring: 15 90% 48%;
     --radius: 0.5rem;
   }
 
@@ -33,19 +34,19 @@
     --card-foreground: 40 10% 98%;
     --popover: 0 0% 5%;
     --popover-foreground: 40 10% 98%;
-    --primary: 22 100% 55%;
+    --primary: 15 90% 55%;
     --primary-foreground: 0 0% 100%;
     --secondary: 0 0% 12%;
     --secondary-foreground: 40 10% 98%;
     --muted: 0 0% 15%;
     --muted-foreground: 0 0% 60%;
-    --accent: 22 100% 55%;
+    --accent: 15 90% 55%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
     --border: 0 0% 15%;
     --input: 0 0% 15%;
-    --ring: 22 100% 55%;
+    --ring: 15 90% 55%;
   }
 }
 
