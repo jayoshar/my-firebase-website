@@ -4,24 +4,24 @@
 
 @layer base {
   :root {
-    --background: 0 0% 7%;
+    --background: 0 0% 2%;
     --foreground: 0 0% 96%;
-    --card: 0 0% 9%;
+    --card: 0 0% 4%;
     --card-foreground: 0 0% 96%;
-    --popover: 0 0% 7%;
+    --popover: 0 0% 2%;
     --popover-foreground: 0 0% 96%;
     --primary: 217 91% 60%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 0 0% 12%;
+    --secondary: 0 0% 7%;
     --secondary-foreground: 0 0% 96%;
-    --muted: 0 0% 15%;
+    --muted: 0 0% 10%;
     --muted-foreground: 0 0% 60%;
-    --accent: 142 71% 45%;
+    --accent: 217 91% 60%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 18%;
-    --input: 0 0% 18%;
+    --border: 0 0% 12%;
+    --input: 0 0% 12%;
     --ring: 217 91% 60%;
     --radius: 12px;
   }
@@ -33,26 +33,58 @@
   }
   body {
     @apply bg-background text-foreground font-body antialiased;
-    background-color: #111111;
+    background-color: #050505;
+    cursor: none;
   }
   html {
     @apply scroll-smooth;
   }
 }
 
-.font-heading {
-  @apply font-headline tracking-tight;
+/* Custom Cursor */
+.custom-cursor {
+  @apply fixed top-0 left-0 w-8 h-8 rounded-full border border-primary/50 pointer-events-none z-[9999] hidden lg:block mix-blend-difference transition-transform duration-200 ease-out;
 }
 
-.luxury-card {
-  @apply bg-card/60 backdrop-blur-md border border-white/5 rounded-xl transition-all duration-300 hover:border-primary/30 hover:-translate-y-1 hover:shadow-2xl hover:shadow-primary/5;
+/* Elite Glassmorphism */
+.luxury-glass {
+  @apply bg-card/40 backdrop-blur-2xl border border-white/10 rounded-[12px] transition-all duration-500 hover:border-primary/30;
+  box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5);
 }
 
+.perspective-3d {
+  perspective: 1500px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+/* Typing Cursor Effect */
 .typing-cursor::after {
   content: '|';
-  @apply animate-pulse ml-1 text-primary;
+  @apply animate-pulse ml-1 text-primary font-bold;
 }
 
-.nav-link {
-  @apply text-[11px] font-mono tracking-[0.2em] uppercase text-white/50 hover:text-primary transition-colors cursor-pointer;
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #222;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary));
+}
+
+::selection {
+  background: hsl(var(--primary));
+  color: white;
 }

@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Navbar } from "@/components/portfolio/navbar";
@@ -7,10 +8,12 @@ import { StrategicOutput } from "@/components/portfolio/strategic-output";
 import { CoreStack } from "@/components/portfolio/core-stack";
 import { Footer } from "@/components/portfolio/footer";
 import { ParticlesBackground } from "@/components/portfolio/particles-background";
+import { CustomCursor } from "@/components/portfolio/custom-cursor";
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen bg-[#111111] text-white overflow-x-hidden">
+    <main className="relative min-h-screen bg-[#050505] text-white overflow-x-hidden selection:bg-primary selection:text-white">
+      <CustomCursor />
       <ParticlesBackground />
       <Navbar />
       
