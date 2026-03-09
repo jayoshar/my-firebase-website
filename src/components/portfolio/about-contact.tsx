@@ -44,7 +44,7 @@ export function AboutContact() {
               </motion.div>
               
               <div className="space-y-8">
-                <h2 className="text-7xl md:text-[9rem] font-heading font-black tracking-tighter leading-[0.8] uppercase select-none">
+                <h2 className="text-6xl md:text-[10rem] font-heading font-black tracking-tighter leading-[0.8] uppercase select-none luxury-text-gradient bg-gradient-to-br from-white to-white/30 bg-clip-text text-transparent">
                   ANALYTICAL <br />
                   <span className="text-primary italic relative">
                     PRECISION.
@@ -52,7 +52,7 @@ export function AboutContact() {
                       initial={{ width: 0 }}
                       whileInView={{ width: "100%" }}
                       viewport={{ once: true }}
-                      className="absolute -bottom-2 left-0 h-1 md:h-2 bg-primary/20 -z-10"
+                      className="absolute -bottom-2 left-0 h-2 md:h-4 bg-primary/20 -z-10"
                     />
                   </span>
                 </h2>
