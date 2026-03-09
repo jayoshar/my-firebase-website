@@ -28,10 +28,10 @@ export function AboutContact() {
       <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-primary/10 rounded-full blur-[120px] pointer-events-none" />
       
       <div className="container mx-auto px-6 relative z-10">
-        <div className="grid lg:grid-cols-12 gap-24 items-start">
+        <div className="grid lg:grid-cols-12 gap-16 lg:gap-24 items-start">
           
           {/* Content Column */}
-          <div className="lg:col-span-5 space-y-20">
+          <div className="lg:col-span-6 space-y-20">
             <div className="space-y-12">
               <motion.div
                 initial={{ opacity: 0, x: -20 }}
@@ -44,9 +44,9 @@ export function AboutContact() {
               </motion.div>
               
               <div className="space-y-8">
-                <h2 className="text-6xl md:text-[10rem] font-heading font-black tracking-tighter leading-[0.8] uppercase select-none luxury-text-gradient bg-gradient-to-br from-white to-white/30 bg-clip-text text-transparent">
-                  ANALYTICAL <br />
-                  <span className="text-primary italic relative">
+                <h2 className="text-6xl md:text-[8.5rem] font-heading font-black tracking-tighter leading-[0.8] uppercase select-none">
+                  <span className="text-white block opacity-95">ANALYTICAL</span>
+                  <span className="text-primary italic relative block mt-2">
                     PRECISION.
                     <motion.span 
                       initial={{ width: 0 }}
@@ -57,7 +57,7 @@ export function AboutContact() {
                   </span>
                 </h2>
                 
-                <p className="text-xl font-light leading-relaxed text-white/50 max-w-md border-l border-white/10 pl-8">
+                <p className="text-lg font-light leading-relaxed text-white/50 max-w-lg border-l border-white/10 pl-8">
                   I am a Data Analyst driven by the intersection of rigorous statistical modeling and minimalist communication. My work bridges the gap between raw complexity and strategic clarity.
                 </p>
               </div>
@@ -116,7 +116,7 @@ export function AboutContact() {
           </div>
 
           {/* Form Column */}
-          <div id="contact" className="lg:col-span-7 bg-white/[0.01] border border-white/5 p-10 md:p-16 lg:p-24 relative backdrop-blur-3xl group overflow-hidden">
+          <div id="contact" className="lg:col-span-6 bg-white/[0.01] border border-white/5 p-10 md:p-16 lg:p-20 relative backdrop-blur-3xl group overflow-hidden">
             {/* Corner Accents */}
             <div className="absolute top-0 right-0 w-24 h-24 border-t border-r border-primary/20 pointer-events-none transition-all group-hover:w-32 group-hover:h-32" />
             <div className="absolute bottom-0 left-0 w-24 h-24 border-b border-l border-white/5 pointer-events-none" />
