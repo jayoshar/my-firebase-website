@@ -32,7 +32,7 @@ const PROJECTS = [
 export function CaseStudies() {
   return (
     <section id="work" className="py-32 relative">
-      <div className="container mx-auto px-6">
+      <div className="section-container">
         <div className="flex flex-col md:flex-row justify-between items-baseline mb-20 gap-8">
           <div className="space-y-4">
             <div className="flex items-center gap-3 text-primary">
@@ -48,7 +48,7 @@ export function CaseStudies() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-1 border-t border-foreground/10 bg-foreground/10">
+        <div className="grid md:grid-cols-3 gap-8">
           {PROJECTS.map((project, idx) => (
             <motion.div
               key={project.id}
@@ -56,9 +56,9 @@ export function CaseStudies() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: idx * 0.15 }}
-              className="group relative p-12 bg-background hover:bg-primary/[0.02] transition-all duration-500"
+              className="group relative p-8 luxury-glass bg-background hover:bg-primary/[0.02] transition-all duration-500"
             >
-              <div className="relative aspect-[4/3] mb-10 overflow-hidden luxury-glass p-1">
+              <div className="relative aspect-[4/3] mb-8 overflow-hidden rounded-[8px] bg-muted shadow-inner">
                 {project.image ? (
                   <Image 
                     src={project.image} 
@@ -68,23 +68,23 @@ export function CaseStudies() {
                     data-ai-hint="clean sophisticated data visualization"
                   />
                 ) : (
-                  <div className="w-full h-full bg-muted flex items-center justify-center text-xs font-heading opacity-20">NO_IMG_ASSET</div>
+                  <div className="w-full h-full flex items-center justify-center text-[10px] font-heading opacity-20">NO_IMG_ASSET</div>
                 )}
               </div>
               
               <div className="space-y-6">
                 <div className="space-y-2">
                   <div className="text-[8px] font-heading font-bold text-primary/60">PROJECT_00{idx + 1}</div>
-                  <h3 className="text-2xl font-heading font-bold">{project.title}</h3>
+                  <h3 className="text-xl font-heading font-bold">{project.title}</h3>
                 </div>
-                <p className="text-muted-foreground text-sm leading-relaxed font-light min-h-[4rem]">{project.outcome}</p>
+                <p className="text-muted-foreground text-sm leading-relaxed font-light min-h-[3rem]">{project.outcome}</p>
                 
-                <div className="pt-8 border-t border-foreground/5 flex items-center justify-between">
+                <div className="pt-6 border-t border-foreground/5 flex items-center justify-between">
                   <div className="space-y-1">
                     <p className="text-[8px] font-heading font-bold text-muted-foreground">OUTCOME_METRIC</p>
                     <span className="text-sm font-heading font-black text-primary">{project.metric}</span>
                   </div>
-                  <button className="h-10 w-10 luxury-glass flex items-center justify-center group-hover:bg-primary group-hover:text-background transition-all duration-300">
+                  <button className="h-10 w-10 luxury-glass flex items-center justify-center group-hover:bg-primary group-hover:text-background transition-all duration-300" aria-label="View Project">
                     <ArrowRight className="h-4 w-4" />
                   </button>
                 </div>

@@ -1,4 +1,3 @@
-
 "use client";
 
 import { motion } from "framer-motion";
@@ -11,12 +10,12 @@ export function Hero() {
   const portrait = PlaceHolderImages.find(img => img.id === 'profile')?.imageUrl ?? null;
 
   return (
-    <section className="relative min-h-screen flex items-center pt-20 overflow-hidden bg-background">
-      {/* Bold Color Field Anchor */}
+    <section className="relative min-h-screen flex items-center pt-32 pb-16 overflow-hidden bg-background">
+      {/* Background Decor */}
       <div className="absolute top-0 right-0 w-1/3 h-full bg-primary/5 -z-10" />
       <div className="absolute -bottom-20 -left-20 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px] -z-10" />
       
-      <div className="container mx-auto px-6 grid lg:grid-cols-12 items-center gap-12 relative">
+      <div className="section-container grid lg:grid-cols-12 items-center gap-12 relative">
         <div className="lg:col-span-8 relative z-20">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -35,24 +34,24 @@ export function Hero() {
                 <span className="text-[10px] font-heading font-bold tracking-[0.5em] uppercase">Identity Profile // 2026</span>
               </motion.div>
               
-              <h1 className="text-7xl md:text-[11rem] font-heading font-black leading-[0.85] text-foreground tracking-tighter relative">
+              <h1 className="text-6xl md:text-[10rem] font-heading font-black leading-[0.85] text-foreground tracking-tighter relative">
                 <span className="relative z-10">JAY</span> <br />
                 <span className="text-primary italic relative z-30">SHARMA</span>
               </h1>
             </div>
             
-            <div className="flex flex-col md:flex-row gap-12 items-start md:items-center">
-              <p className="text-xl md:text-2xl font-light tracking-tight text-muted-foreground max-w-lg border-l-2 border-primary/30 pl-8 py-2">
+            <div className="flex flex-col md:flex-row gap-8 items-start md:items-center">
+              <p className="text-lg md:text-xl font-light tracking-tight text-muted-foreground max-w-md border-l-2 border-primary/30 pl-8 py-2">
                 Data Analyst — Turning complexity into clarity through rigorous statistical modeling and editorial precision.
               </p>
 
               <div className="flex gap-4">
-                <Button size="lg" className="rounded-none h-14 px-10 bg-foreground hover:bg-primary transition-all duration-500 text-background font-heading text-[10px] tracking-[0.3em] shadow-2xl">
+                <Button size="lg" className="shadow-2xl">
                   EXPLORE WORK
                 </Button>
-                <button className="h-14 w-14 border border-foreground/10 flex items-center justify-center hover:bg-foreground hover:text-background transition-all duration-500 group">
+                <Button variant="outline" size="icon" className="group" aria-label="Explore more">
                   <ArrowDownRight className="h-5 w-5 transition-transform group-hover:rotate-45" />
-                </button>
+                </Button>
               </div>
             </div>
           </motion.div>
@@ -65,11 +64,11 @@ export function Hero() {
           className="lg:col-span-4 relative aspect-[2/3] w-full z-10 lg:-ml-24"
         >
           {/* Decorative Framing */}
-          <div className="absolute -top-6 -right-6 w-full h-full border border-primary/20 -z-10" />
-          <div className="absolute -bottom-6 -left-6 w-full h-full border border-foreground/5 -z-10" />
+          <div className="absolute -top-6 -right-6 w-full h-full border border-primary/20 rounded-[12px] -z-10" />
+          <div className="absolute -bottom-6 -left-6 w-full h-full border border-foreground/5 rounded-[12px] -z-10" />
           
           <div className="relative h-full w-full luxury-glass p-1 group overflow-hidden">
-            <div className="relative h-full w-full grayscale group-hover:grayscale-0 transition-all duration-1000 overflow-hidden bg-muted shadow-2xl">
+            <div className="relative h-full w-full grayscale group-hover:grayscale-0 transition-all duration-1000 overflow-hidden bg-muted shadow-2xl rounded-[10px]">
               {portrait && (
                 <Image 
                   src={portrait} 
@@ -84,14 +83,9 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="absolute top-12 -right-16 rotate-90 hidden md:flex items-center gap-4">
+          <div className="absolute top-12 -right-16 rotate-90 hidden xl:flex items-center gap-4">
             <span className="font-heading text-[8px] tracking-[0.6em] text-muted-foreground/40 whitespace-nowrap">REF_A72_DATA_ARCHITECT</span>
             <div className="h-px w-20 bg-foreground/10" />
-          </div>
-          
-          <div className="absolute bottom-12 -left-16 -rotate-90 hidden md:flex items-center gap-4">
-            <span className="font-heading text-[8px] tracking-[0.6em] text-primary/40 whitespace-nowrap">OPERATIONAL_FIDELITY_98%</span>
-            <div className="h-px w-20 bg-primary/10" />
           </div>
         </motion.div>
       </div>

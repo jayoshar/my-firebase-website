@@ -20,10 +20,10 @@ export function InteractiveDemo() {
 
   return (
     <section id="demo" className="py-32 bg-foreground/5 relative overflow-hidden">
-      {/* Background Grid Lines */}
+      {/* Background Decor */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#8881_1px,transparent_1px),linear-gradient(to_bottom,#8881_1px,transparent_1px)] bg-[size:60px_60px] opacity-[0.03] pointer-events-none" />
       
-      <div className="container mx-auto px-6 relative z-10">
+      <div className="section-container relative z-10">
         <div className="grid lg:grid-cols-12 gap-20 items-center">
           <div className="lg:col-span-5 space-y-10">
             <div className="space-y-6">
@@ -39,36 +39,36 @@ export function InteractiveDemo() {
               </p>
             </div>
             
-            <div className="flex gap-4 p-1 bg-background luxury-glass w-fit border border-foreground/5 shadow-xl">
+            <div className="flex gap-2 p-1 bg-background luxury-glass w-fit border border-foreground/5 shadow-xl">
               <Button 
                 onClick={() => setChartType('bar')}
                 variant={chartType === 'bar' ? 'default' : 'ghost'}
-                className="rounded-none h-12 px-8 font-heading text-[10px] tracking-[0.2em] transition-all duration-300"
+                size="sm"
+                className="font-heading text-[10px] tracking-[0.2em]"
               >
                 DISTRIBUTION
               </Button>
               <Button 
                 onClick={() => setChartType('area')}
                 variant={chartType === 'area' ? 'default' : 'ghost'}
-                className="rounded-none h-12 px-8 font-heading text-[10px] tracking-[0.2em] transition-all duration-300"
+                size="sm"
+                className="font-heading text-[10px] tracking-[0.2em]"
               >
                 TRENDLINE
               </Button>
             </div>
           </div>
 
-          <div className="lg:col-span-7 luxury-glass p-12 h-[500px] relative overflow-hidden group border border-foreground/10 bg-background/40 shadow-2xl backdrop-blur-3xl">
-            {/* Chart Grid Lines Overlay */}
+          <div className="lg:col-span-7 luxury-glass p-8 md:p-12 h-[500px] relative overflow-hidden group border border-foreground/10 bg-background/40 shadow-2xl backdrop-blur-3xl">
             <div className="absolute inset-0 bg-[linear-gradient(to_right,#8881_1px,transparent_1px),linear-gradient(to_bottom,#8881_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none opacity-20" />
             
             <AnimatePresence mode="wait">
               {chartType === 'bar' ? (
                 <motion.div
                   key="bar"
-                  initial={{ opacity: 0, scale: 0.98, y: 10 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 1.02, y: -10 }}
-                  transition={{ duration: 0.5, ease: "easeOut" }}
+                  initial={{ opacity: 0, scale: 0.98 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 1.02 }}
                   className="w-full h-full"
                 >
                   <ResponsiveContainer width="100%" height="100%">
@@ -81,7 +81,7 @@ export function InteractiveDemo() {
                         content={({ active, payload }) => {
                           if (active && payload && payload.length) {
                             return (
-                              <div className="bg-background border border-foreground/10 p-4 shadow-2xl rounded-none font-heading text-[10px]">
+                              <div className="bg-background border border-foreground/10 p-4 shadow-2xl rounded-[8px] font-heading text-[10px]">
                                 <p className="text-primary mb-1 tracking-widest">{payload[0].payload.name}</p>
                                 <p className="text-2xl font-black tracking-tighter">{payload[0].value}</p>
                               </div>
@@ -90,7 +90,7 @@ export function InteractiveDemo() {
                           return null;
                         }}
                       />
-                      <Bar dataKey="value" radius={[0, 0, 0, 0]} barSize={40}>
+                      <Bar dataKey="value" radius={[4, 4, 0, 0]} barSize={40}>
                         {DATA.map((entry, index) => (
                           <Cell key={`cell-${index}`} fill={index % 2 === 0 ? 'hsl(var(--primary))' : 'hsl(var(--foreground))'} />
                         ))}
@@ -101,10 +101,9 @@ export function InteractiveDemo() {
               ) : (
                 <motion.div
                   key="area"
-                  initial={{ opacity: 0, scale: 0.98, y: 10 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 1.02, y: -10 }}
-                  transition={{ duration: 0.5, ease: "easeOut" }}
+                  initial={{ opacity: 0, scale: 0.98 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 1.02 }}
                   className="w-full h-full"
                 >
                   <ResponsiveContainer width="100%" height="100%">
@@ -116,7 +115,7 @@ export function InteractiveDemo() {
                         content={({ active, payload }) => {
                           if (active && payload && payload.length) {
                             return (
-                              <div className="bg-background border border-foreground/10 p-4 shadow-2xl rounded-none font-heading text-[10px]">
+                              <div className="bg-background border border-foreground/10 p-4 shadow-2xl rounded-[8px] font-heading text-[10px]">
                                 <p className="text-primary mb-1 tracking-widest">{payload[0].payload.name}</p>
                                 <p className="text-2xl font-black tracking-tighter">{payload[0].value}</p>
                               </div>

@@ -1,17 +1,16 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --background: 40 10% 98%; /* Warm light gray / Apple-like cream */
-    --foreground: 0 0% 10%; /* Deep charcoal */
+    --background: 40 10% 98%;
+    --foreground: 0 0% 10%;
     --card: 40 10% 96%;
     --card-foreground: 0 0% 10%;
     --popover: 40 10% 98%;
     --popover-foreground: 0 0% 10%;
-    --primary: 15 90% 48%; /* Sophisticated Deep Red-Orange to match profile image */
+    --primary: 15 90% 48%;
     --primary-foreground: 0 0% 100%;
     --secondary: 40 5% 92%;
     --secondary-foreground: 0 0% 10%;
@@ -24,11 +23,11 @@
     --border: 0 0% 85%;
     --input: 0 0% 85%;
     --ring: 15 90% 48%;
-    --radius: 0.5rem;
+    --radius: 12px; /* Standard Card Radius */
   }
 
   .dark {
-    --background: 0 0% 5%; /* Deepest Charcoal / Space Gray */
+    --background: 0 0% 5%;
     --foreground: 40 10% 98%;
     --card: 0 0% 8%;
     --card-foreground: 40 10% 98%;
@@ -62,12 +61,20 @@
   }
 }
 
+.section-container {
+  @apply container mx-auto px-6 max-w-[1200px];
+}
+
+.luxury-glass {
+  @apply bg-background/40 backdrop-blur-xl border border-foreground/5 shadow-xl rounded-[12px];
+}
+
 .font-heading {
   @apply font-headline uppercase tracking-[0.2em];
 }
 
-.luxury-glass {
-  @apply bg-background/40 backdrop-blur-xl border border-foreground/5 shadow-2xl;
+.luxury-text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-br from-foreground to-foreground/40;
 }
 
 .grain-overlay {
@@ -94,16 +101,4 @@
   70% { transform:translate(0%, 15%) }
   80% { transform:translate(3%, 35%) }
   90% { transform:translate(-10%, 10%) }
-}
-
-.perspective-3d {
-  perspective: 2000px;
-}
-
-.transform-style-3d {
-  transform-style: preserve-3d;
-}
-
-.luxury-text-gradient {
-  @apply bg-clip-text text-transparent bg-gradient-to-br from-foreground to-foreground/40;
 }
