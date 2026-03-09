@@ -1,4 +1,3 @@
-
 "use client";
 
 import { motion } from "framer-motion";
@@ -13,6 +12,8 @@ const TIMELINE = [
 ];
 
 export function AboutStory() {
+  const profileImage = PlaceHolderImages.find(img => img.id === 'profile')?.imageUrl;
+
   return (
     <section id="about" className="py-24 px-6 relative overflow-hidden">
       <div className="container mx-auto">
@@ -24,14 +25,16 @@ export function AboutStory() {
             className="relative"
           >
             <div className="glass-card p-4 relative z-10">
-               <div className="relative aspect-square overflow-hidden rounded-xl">
-                  <Image 
-                    src={PlaceHolderImages.find(img => img.id === 'profile')?.imageUrl || ""} 
-                    alt="Profile" 
-                    fill 
-                    className="object-cover" 
-                    data-ai-hint="professional profile picture"
-                  />
+               <div className="relative aspect-square overflow-hidden rounded-xl bg-white/5">
+                  {profileImage && (
+                    <Image 
+                      src={profileImage} 
+                      alt="Profile" 
+                      fill 
+                      className="object-cover" 
+                      data-ai-hint="professional profile picture"
+                    />
+                  )}
                   <div className="absolute inset-0 bg-primary/10 mix-blend-overlay" />
                </div>
             </div>
