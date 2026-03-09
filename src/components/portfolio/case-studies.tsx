@@ -11,21 +11,21 @@ const PROJECTS = [
     title: "HEALTHCARE LOGISTICS",
     outcome: "Reduced delivery latency by 18% using Bayesian predictive modeling.",
     metric: "18% Efficiency Gain",
-    image: PlaceHolderImages.find(img => img.id === 'case-1')?.imageUrl || ""
+    image: PlaceHolderImages.find(img => img.id === 'project-sales')?.imageUrl ?? null
   },
   {
     id: 2,
     title: "RETAIL SENTIMENT",
     outcome: "Mapped consumer behavior patterns for a $2B turnover luxury retailer.",
     metric: "94% Model Accuracy",
-    image: PlaceHolderImages.find(img => img.id === 'case-2')?.imageUrl || ""
+    image: PlaceHolderImages.find(img => img.id === 'project-retail')?.imageUrl ?? null
   },
   {
     id: 3,
     title: "FRAUD DETECTION",
     outcome: "Implemented real-time anomaly detection for cross-border fintech transactions.",
     metric: "0.2% False Positive Rate",
-    image: PlaceHolderImages.find(img => img.id === 'case-3')?.imageUrl || ""
+    image: PlaceHolderImages.find(img => img.id === 'project-churn')?.imageUrl ?? null
   }
 ];
 
@@ -53,13 +53,15 @@ export function CaseStudies() {
               className="group relative p-10 border-r border-b border-black/5 hover:bg-primary/[0.02] transition-colors"
             >
               <div className="relative aspect-[4/3] mb-8 overflow-hidden bg-muted">
-                <Image 
-                  src={project.image} 
-                  alt={project.title} 
-                  fill 
-                  className="object-cover grayscale group-hover:grayscale-0 transition-all duration-500 scale-105 group-hover:scale-100"
-                  data-ai-hint="clean data visualization"
-                />
+                {project.image && (
+                  <Image 
+                    src={project.image} 
+                    alt={project.title} 
+                    fill 
+                    className="object-cover grayscale group-hover:grayscale-0 transition-all duration-500 scale-105 group-hover:scale-100"
+                    data-ai-hint="clean data visualization"
+                  />
+                )}
               </div>
               <div className="space-y-4">
                 <h3 className="text-lg font-heading font-bold">{project.title}</h3>

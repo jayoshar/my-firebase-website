@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 export function Hero() {
-  const portrait = PlaceHolderImages.find(img => img.id === 'portrait')?.imageUrl;
+  const portrait = PlaceHolderImages.find(img => img.id === 'profile')?.imageUrl ?? null;
 
   return (
     <section className="relative min-h-screen flex items-center pt-20 overflow-hidden">
