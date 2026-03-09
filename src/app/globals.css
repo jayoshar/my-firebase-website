@@ -3,52 +3,68 @@
 @tailwind utilities;
 
 @layer base {
+  /* Strict CSS Reset for Layout Alignment */
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
   :root {
-    --background: 0 0% 2%;
+    --background: 0 0% 4%;
     --foreground: 0 0% 96%;
-    --card: 0 0% 4%;
+    --card: 0 0% 6%;
     --card-foreground: 0 0% 96%;
-    --popover: 0 0% 2%;
+    --popover: 0 0% 4%;
     --popover-foreground: 0 0% 96%;
     --primary: 217 91% 60%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 0 0% 7%;
+    --secondary: 0 0% 8%;
     --secondary-foreground: 0 0% 96%;
-    --muted: 0 0% 10%;
+    --muted: 0 0% 12%;
     --muted-foreground: 0 0% 60%;
     --accent: 217 91% 60%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 12%;
-    --input: 0 0% 12%;
+    --border: 0 0% 14%;
+    --input: 0 0% 14%;
     --ring: 217 91% 60%;
-    --radius: 12px;
+    --radius: 8px; /* Standardized radius for buttons/inputs */
   }
-}
 
-@layer base {
-  * {
-    @apply border-border outline-none;
-  }
   body {
     @apply bg-background text-foreground antialiased selection:bg-primary selection:text-white;
-    background-color: #050505;
-    cursor: none;
+    background-color: #0A0A0A;
     font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
   }
+
   html {
     @apply scroll-smooth;
-    scroll-padding-top: 6rem; /* Matches 96px header height */
-  }
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-headline tracking-tighter;
+    scroll-padding-top: 6rem; /* Matches header height */
   }
 }
 
-/* Elite Glassmorphism - Standardized */
-.luxury-glass {
-  @apply bg-card/40 backdrop-blur-2xl border border-white/5 rounded-[12px] transition-all duration-500 hover:border-primary/20;
+@layer components {
+  /* Elite Glassmorphism - Standardized */
+  .luxury-glass {
+    @apply bg-card/40 backdrop-blur-2xl border border-white/10 rounded-[12px] transition-all duration-500 hover:border-primary/30;
+  }
+
+  /* Section Container - Standardized Max Width */
+  .section-container {
+    @apply container mx-auto px-6 max-w-[1200px];
+  }
+
+  /* Typography Hierarchy */
+  .h1-hero {
+    @apply text-6xl md:text-8xl lg:text-9xl font-black tracking-tighter leading-[0.85] uppercase;
+  }
+
+  .h2-section {
+    @apply text-4xl md:text-6xl lg:text-7xl font-black tracking-tighter leading-none uppercase;
+  }
 }
 
 /* Typing Cursor Effect */
@@ -57,18 +73,13 @@
   @apply animate-pulse ml-1 text-primary font-bold;
 }
 
-/* Section Container - Standardized */
-.section-container {
-  @apply container mx-auto px-6 max-w-[1200px];
-}
-
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 5px;
+  width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #050505;
+  background: #0A0A0A;
 }
 
 ::-webkit-scrollbar-thumb {

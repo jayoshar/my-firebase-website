@@ -9,7 +9,6 @@ export function Navbar() {
     { name: "Identity", href: "#identity" },
     { name: "Analyses", href: "#analyses" },
     { name: "Stack", href: "#stack" },
-    { name: "Legal", href: "#legal" },
   ];
 
   const handleLinkClick = () => {
@@ -17,25 +16,25 @@ export function Navbar() {
   };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-[#050505]/80 backdrop-blur-2xl border-b border-white/5 h-24 flex items-center">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-[#0A0A0A]/80 backdrop-blur-xl border-b border-white/5 h-20 flex items-center">
       <div className="section-container flex items-center justify-between">
         <motion.a 
           href="#home"
-          initial={{ opacity: 0, x: -24 }}
+          initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
-          className="font-headline text-xl font-black tracking-[0.3em] text-white hover:text-primary transition-colors cursor-pointer"
+          className="font-headline text-lg font-black tracking-[0.3em] text-white hover:text-primary transition-colors cursor-pointer"
           onClick={handleLinkClick}
         >
           J. SHARMA
         </motion.a>
         
-        <div className="flex items-center gap-12">
-          <div className="hidden md:flex gap-10">
+        <div className="flex items-center gap-10">
+          <div className="hidden md:flex gap-8">
             {navLinks.map((link) => (
               <a 
                 key={link.name}
                 href={link.href}
-                className="text-[12px] font-mono tracking-[0.3em] uppercase opacity-50 hover:opacity-100 hover:text-primary transition-all"
+                className="text-[11px] font-mono tracking-[0.2em] uppercase opacity-50 hover:opacity-100 hover:text-primary transition-all haptic-hover"
                 onClick={handleLinkClick}
               >
                 {link.name}
@@ -43,9 +42,9 @@ export function Navbar() {
             ))}
           </div>
 
-          <div className="flex items-center gap-3 px-5 py-2 rounded-full border border-primary/20 bg-primary/5">
-            <div className="h-2 w-2 rounded-full bg-primary animate-pulse" />
-            <span className="font-mono text-[10px] text-primary tracking-widest font-bold uppercase">System_Live</span>
+          <div className="flex items-center gap-3 px-4 py-1.5 rounded-full border border-primary/20 bg-primary/5">
+            <div className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
+            <span className="font-mono text-[9px] text-primary tracking-widest font-bold uppercase">Live</span>
           </div>
         </div>
       </div>
