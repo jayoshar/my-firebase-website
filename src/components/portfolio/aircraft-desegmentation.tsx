@@ -19,7 +19,7 @@ export function AircraftDesegmentation() {
       <div className="section-container">
         <div className="mb-24 space-y-6 text-center lg:text-left">
           <div className="tech-label opacity-40 text-white/40 font-mono text-[10px]">Industrial Visualization // Object_X_01</div>
-          <h2 className="text-5xl md:text-8xl font-headline font-bold tracking-[-0.05em] luxury-text-gradient text-white">
+          <h2 className="text-5xl md:text-8xl font-headline font-bold tracking-[-0.05em] text-white">
             TECHNICAL <br /><span className="text-primary italic font-light">DESEGMENTATION</span>
           </h2>
           <p className="text-white/40 max-w-2xl text-lg font-light leading-relaxed">
@@ -32,11 +32,11 @@ export function AircraftDesegmentation() {
           <motion.div
             animate={{ top: ["0%", "100%", "0%"] }}
             transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
-            className="absolute left-0 right-0 h-px bg-primary/30 z-20 shadow-[0_0_15px_rgba(255,100,0,0.5)]"
+            className="absolute left-0 right-0 h-px bg-primary/30 z-20 shadow-[0_0_15px_rgba(59,130,246,0.5)]"
           />
 
           {/* Technical Diagram Container */}
-          <div className="relative w-full h-full max-w-4xl perspective-3d">
+          <div className="relative w-full h-full max-w-4xl">
             <div className="relative w-full h-full">
               {/* Three.js Aircraft Element */}
               <div className="absolute inset-0 z-10">
@@ -62,7 +62,7 @@ export function AircraftDesegmentation() {
                     </div>
                     
                     <div className="ml-4 opacity-0 group-hover:opacity-100 transition-all duration-500 translate-x-4 group-hover:translate-x-0 w-64 bg-black/90 backdrop-blur-xl border border-white/10 p-4 rounded-xl shadow-2xl">
-                      <div className="font-heading text-[10px] text-primary mb-2">{node.label}</div>
+                      <div className="font-mono text-[10px] text-primary mb-2">{node.label}</div>
                       <p className="text-[11px] text-white/60 leading-relaxed">{node.desc}</p>
                     </div>
                   </div>

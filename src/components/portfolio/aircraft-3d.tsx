@@ -184,9 +184,9 @@ export function Aircraft3D() {
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('resize', handleResize);
       containerRef.current?.removeEventListener('click', handleInteraction);
-      renderer.dispose();
-      renderer.forceContextLoss();
-      containerRef.current?.removeChild(renderer.domElement);
+      if (rendererRef.current) {
+        rendererRef.current.dispose();
+      }
     };
   }, []);
 
