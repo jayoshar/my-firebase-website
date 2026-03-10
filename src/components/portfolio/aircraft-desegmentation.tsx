@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -15,23 +16,15 @@ const SKILL_BADGES = [
 export function AircraftDesegmentation() {
   const [mounted, setMounted] = useState(false);
   const requestRef = useRef<number>(null);
-  const orbitDataRef = useRef<any[]>([]);
   
-  // Kinetic State
+  // High-precision synchronization state
+  const globalRotationRef = useRef<number>(0);
   const rollStartTimeRef = useRef<number>(0);
   const rollDurationRef = useRef<number>(950);
   const rollMultiplierRef = useRef<number>(22);
 
   useEffect(() => {
     setMounted(true);
-
-    orbitDataRef.current = SKILL_BADGES.map((skill) => ({
-      name: skill.name,
-      angle: (skill.angleOffset * Math.PI) / 180,
-      speed: 0.0018 + Math.random() * 0.001,
-      distanceX: 380 + Math.random() * 60,
-      distanceY: 160 + Math.random() * 30,
-    }));
 
     const handleAircraftRoll = (e: any) => {
       rollStartTimeRef.current = performance.now();
@@ -45,36 +38,44 @@ export function AircraftDesegmentation() {
       const now = performance.now();
       const badges = document.querySelectorAll('.orbit-skill-badge');
       
-      let currentRollMultiplier = 1;
+      let currentRollVelocity = 1;
       const elapsed = now - rollStartTimeRef.current;
       
       if (elapsed < rollDurationRef.current) {
         const p = elapsed / rollDurationRef.current;
-        // Kinetic Centrifugal Force (Sine-Pulse)
+        // Kinetic Centrifugal Torque (Sine-Pulse)
         // This ensures the velocity burst peaks exactly when the plane is mid-roll
-        currentRollMultiplier = 1 + (Math.sin(p * Math.PI) * rollMultiplierRef.current);
+        currentRollVelocity = 1 + (Math.sin(p * Math.PI) * rollMultiplierRef.current);
       }
 
+      // Base orbital speed: consistent across all elements to prevent overlap
+      const BASE_SPEED = 0.0022;
+      globalRotationRef.current += BASE_SPEED * currentRollVelocity;
+
       badges.forEach((badge: any, index) => {
-        const data = orbitDataRef.current[index];
-        if (!data) return;
+        const skill = SKILL_BADGES[index];
+        if (!skill) return;
 
-        data.angle += data.speed * currentRollMultiplier;
+        // Unified orbital path with fixed offsets
+        const angle = globalRotationRef.current + (skill.angleOffset * Math.PI) / 180;
 
-        const x = Math.cos(data.angle) * data.distanceX;
-        const y = Math.sin(data.angle) * data.distanceY;
-        const z = Math.sin(data.angle); 
+        const distanceX = 380;
+        const distanceY = 160;
+        
+        const x = Math.cos(angle) * distanceX;
+        const y = Math.sin(angle) * distanceY;
+        const z = Math.sin(angle); 
 
         const screenScale = window.innerWidth < 768 ? 0.45 : 1;
         const finalX = x * screenScale;
         const finalY = y * screenScale;
 
-        // Depth & Visual Cohesion
+        // Depth & Visual Cohesion (Scaling based on Z)
         const scale = 1 + (z * 0.22); 
         const opacity = z > 0 ? 1 : 0.12; 
         const zIndex = z > 0 ? 30 : 1; 
 
-        // Effortless Hardware Transforms
+        // Apply hardware-accelerated transforms
         badge.style.transform = `translate3d(${finalX}px, ${finalY}px, 0) scale(${scale})`;
         badge.style.opacity = opacity.toString();
         badge.style.zIndex = zIndex.toString();
