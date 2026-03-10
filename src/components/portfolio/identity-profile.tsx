@@ -39,15 +39,15 @@ export function IdentityProfile() {
                 transition={{ duration: 0.8, delay: 0.6 }}
                 className="text-2xl md:text-5xl font-light text-white/90 leading-[1.8] tracking-tight"
               >
-                Turning <span className="relative inline-block text-white font-medium italic group px-1">
+                Turning{" "}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6366f1] via-[#8b5cf6] to-[#d946ef] font-medium italic">
                   complexity
-                  <span className="absolute bottom-[-14px] left-0 w-full h-[2px] bg-gradient-to-r from-[#00f2ff] via-[#3B82F6] via-[#8b5cf6] to-[#f43f5e] opacity-80 shadow-[0_0_15px_rgba(59,130,246,0.3)]"></span>
-                </span> into 
-                <span className="relative inline-block text-primary font-medium italic ml-3 group px-1">
+                </span>{" "}
+                into{" "}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00f2ff] via-[#3B82F6] to-[#00f2ff] font-medium italic">
                   clarity
-                  <span className="absolute bottom-[-14px] left-0 w-full h-[2px] bg-gradient-to-r from-[#f43f5e] via-[#8b5cf6] via-[#3B82F6] to-[#00f2ff] opacity-80 shadow-[0_0_15px_rgba(59,130,246,0.3)]"></span>
-                </span> through 
-                rigorous statistical modeling and editorial precision.
+                </span>{" "}
+                through rigorous statistical modeling and editorial precision.
               </motion.p>
             </div>
           </motion.div>
