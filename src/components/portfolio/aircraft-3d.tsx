@@ -48,7 +48,6 @@ export function Aircraft3D() {
     const createF22Geometry = () => {
       const geometry = new THREE.BufferGeometry();
       
-      // Detailed vertices for F-22 Raptor faceted stealth geometry
       const vertices = new Float32Array([
         // Nose / Fuselage
         0, 6, 0,          // 0: Nose Tip
@@ -57,55 +56,48 @@ export function Aircraft3D() {
         1, 1, 0.4,        // 3: Cockpit R
         0, -1, 0.6,       // 4: Mid Fuselage Top
         
-        // Wings (The signature Diamond planform)
+        // Wings
         -4.5, -2, 0.1,    // 5: Left Wing Tip
         4.5, -2, 0.1,     // 6: Right Wing Tip
         -1.5, -5, 0.1,    // 7: Left Aft Wing/Engine
         1.5, -5, 0.1,     // 8: Right Aft Wing/Engine
         
-        // Stabilizers (Tails - Canted at 27 degrees)
+        // Stabilizers
         -2.5, -4.5, 2.5,  // 9: Left Tail Top
         2.5, -4.5, 2.5,   // 10: Right Tail Top
         -0.8, -4.8, 0.2,  // 11: Left Tail Base
         0.8, -4.8, 0.2,   // 12: Right Tail Base
         
-        // Engine Nozzles (Thrust Vectoring Shape)
+        // Engines
         -0.6, -5.5, 0.1,  // 13: Left Engine
         0.6, -5.5, 0.1,   // 14: Right Engine
         0, -5.2, -0.2,    // 15: Engine Center Aft
         
-        // Underbody / Intakes
+        // Underbody
         -1.2, 0.5, -0.4,  // 16: Left Intake
         1.2, 0.5, -0.4,   // 17: Right Intake
         0, -2, -0.6,      // 18: Belly
       ]);
 
       const indices = [
-        // Nose to Cockpit
         0, 1, 0, 2, 0, 3, 1, 2, 1, 3, 2, 3,
-        // Fuselage
         1, 4, 2, 5, 3, 6, 4, 11, 4, 12,
-        // Wings
         2, 5, 5, 7, 7, 11, 3, 6, 6, 8, 8, 12,
-        // Canted Tails
         11, 9, 12, 10, 9, 10, 7, 9, 8, 10,
-        // Engines
         11, 13, 12, 14, 13, 15, 14, 15, 13, 14,
-        // Underside
         0, 16, 0, 17, 16, 18, 17, 18, 18, 13, 18, 14
       ];
 
       geometry.setAttribute('position', new THREE.BufferAttribute(vertices, 3));
       geometry.setIndex(indices);
 
-      // Create Gradient Colors based on Y position (Nose to Tail)
       const colors = [];
-      const colorStart = new THREE.Color(0x3B82F6); // Neon Blue
-      const colorEnd = new THREE.Color(0xffffff);   // Pure White
+      const colorStart = new THREE.Color(0x3B82F6); 
+      const colorEnd = new THREE.Color(0xffffff);   
       
       for (let i = 0; i < vertices.length; i += 3) {
         const y = vertices[i + 1];
-        const t = THREE.MathUtils.clamp((y + 6) / 12, 0, 1); // Normalized Y from -6 to 6
+        const t = THREE.MathUtils.clamp((y + 6) / 12, 0, 1);
         const mixedColor = new THREE.Color().lerpColors(colorStart, colorEnd, t);
         colors.push(mixedColor.r, mixedColor.g, mixedColor.b);
       }
@@ -116,7 +108,6 @@ export function Aircraft3D() {
 
     const f22Geom = createF22Geometry();
 
-    // Material: Thin, precise gradient outline
     const lineMaterial = new THREE.LineBasicMaterial({
       vertexColors: true,
       transparent: true,
@@ -127,7 +118,6 @@ export function Aircraft3D() {
     const wireframe = new THREE.LineSegments(f22Geom, lineMaterial);
     aircraft.add(wireframe);
 
-    // Subtle "Skin" for volume (Very low opacity)
     const meshMaterial = new THREE.MeshBasicMaterial({
       color: 0x3B82F6,
       transparent: true,
@@ -137,7 +127,6 @@ export function Aircraft3D() {
     const skin = new THREE.Mesh(f22Geom, meshMaterial);
     aircraft.add(skin);
 
-    // Initial orientation: Pointing UP
     aircraft.rotation.x = -Math.PI * 0.05;
 
     // --- Animation & Interaction ---
@@ -152,7 +141,6 @@ export function Aircraft3D() {
 
     window.addEventListener('resize', handleResize);
 
-    // Mouse movement for parallax
     let mouseX = 0;
     let mouseY = 0;
     const handleMouseMove = (e: MouseEvent) => {
@@ -161,16 +149,14 @@ export function Aircraft3D() {
     };
     window.addEventListener('mousemove', handleMouseMove);
 
-    // Click for Barrel Roll
     let isRolling = false;
     let rollStartTime = 0;
-    const duration = 1200; // ms
+    const duration = 950; // Accelerated duration (Effortless speed)
 
     const handleMouseClick = () => {
       if (!isRolling) {
         isRolling = true;
         rollStartTime = performance.now();
-        // Dispatch event for skill badges synchronization
         window.dispatchEvent(new CustomEvent('aircraft-roll', { detail: { duration } }));
       }
     };
@@ -181,22 +167,20 @@ export function Aircraft3D() {
       const elapsedTime = clock.getElapsedTime();
       
       if (aircraftRef.current) {
-        // Idle Hover (Aerodynamic Sine)
-        aircraftRef.current.position.y = Math.sin(elapsedTime * 1.2) * 0.2;
-        aircraftRef.current.rotation.z = Math.sin(elapsedTime * 0.8) * 0.03;
+        // Idle Hover (Fluid Aerodynamics)
+        aircraftRef.current.position.y = Math.sin(elapsedTime * 1.5) * 0.25;
+        aircraftRef.current.rotation.z = Math.sin(elapsedTime * 1.1) * 0.04;
 
-        // Base Target Rotation (Parallax)
-        const baseRotX = -Math.PI * 0.05 + (mouseY * 0.3);
-        const baseRotY = mouseX * 0.5;
+        const baseRotX = -Math.PI * 0.05 + (mouseY * 0.4);
+        const baseRotY = mouseX * 0.6;
         
         let targetRotY = baseRotY;
 
-        // Barrel Roll Interaction
         if (isRolling) {
           const elapsed = time - rollStartTime;
           const progress = Math.min(elapsed / duration, 1);
           
-          // Easing function (Quintic)
+          // Optimized Quintic Easing for zero jitter
           const p = progress < 0.5 
             ? 16 * Math.pow(progress, 5) 
             : 1 - Math.pow(-2 * progress + 2, 5) / 2;
@@ -208,8 +192,8 @@ export function Aircraft3D() {
           }
         }
 
-        aircraftRef.current.rotation.x = THREE.MathUtils.lerp(aircraftRef.current.rotation.x, baseRotX, 0.05);
-        aircraftRef.current.rotation.y = THREE.MathUtils.lerp(aircraftRef.current.rotation.y, targetRotY, 0.1);
+        aircraftRef.current.rotation.x = THREE.MathUtils.lerp(aircraftRef.current.rotation.x, baseRotX, 0.08);
+        aircraftRef.current.rotation.y = THREE.MathUtils.lerp(aircraftRef.current.rotation.y, targetRotY, 0.15);
       }
 
       if (rendererRef.current && sceneRef.current && cameraRef.current) {

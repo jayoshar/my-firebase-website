@@ -17,23 +17,23 @@ export function AircraftDesegmentation() {
   const requestRef = useRef<number>(null);
   const orbitDataRef = useRef<any[]>([]);
   const rollStartTimeRef = useRef<number>(0);
-  const rollDurationRef = useRef<number>(1200);
+  const rollDurationRef = useRef<number>(950);
 
   useEffect(() => {
     setMounted(true);
 
-    // Initialize individual orbit data for organic movement
+    // Baseline speed increased for higher energy
     orbitDataRef.current = SKILL_BADGES.map((skill) => ({
       name: skill.name,
       angle: (skill.angleOffset * Math.PI) / 180,
-      speed: 0.0012 + Math.random() * 0.0008,
+      speed: 0.0016 + Math.random() * 0.001,
       distanceX: 380 + Math.random() * 60,
       distanceY: 160 + Math.random() * 30,
     }));
 
     const handleAircraftRoll = (e: any) => {
       rollStartTimeRef.current = performance.now();
-      rollDurationRef.current = e.detail?.duration || 1200;
+      rollDurationRef.current = e.detail?.duration || 950;
     };
 
     window.addEventListener('aircraft-roll', handleAircraftRoll);
@@ -42,15 +42,12 @@ export function AircraftDesegmentation() {
       const now = performance.now();
       const badges = document.querySelectorAll('.orbit-skill-badge');
       
-      // Calculate global roll multiplier
       let rollMultiplier = 1;
       const elapsed = now - rollStartTimeRef.current;
       if (elapsed < rollDurationRef.current) {
         const p = elapsed / rollDurationRef.current;
-        // Ease-out quintic for the multiplier curve
-        const curve = 1 - Math.pow(1 - p, 5);
-        // Peaking at 20x speed boost for visual impact
-        rollMultiplier = 1 + (Math.sin(p * Math.PI) * 15);
+        // Optimized ease-out sine curve for multiplier intensity
+        rollMultiplier = 1 + (Math.sin(p * Math.PI) * 18);
       }
 
       badges.forEach((badge: any, index) => {
@@ -59,22 +56,20 @@ export function AircraftDesegmentation() {
 
         data.angle += data.speed * rollMultiplier;
 
-        // Elliptical math for orbit
         const x = Math.cos(data.angle) * data.distanceX;
         const y = Math.sin(data.angle) * data.distanceY;
         const z = Math.sin(data.angle); 
 
-        // Responsive radius adjustments
         const screenScale = window.innerWidth < 768 ? 0.45 : 1;
         const finalX = x * screenScale;
         const finalY = y * screenScale;
 
-        // Depth effects
         const scale = 1 + (z * 0.22); 
-        const opacity = z > 0 ? 1 : 0.15; // Pass behind aircraft (dim heavily)
+        const opacity = z > 0 ? 1 : 0.15; 
         const zIndex = z > 0 ? 30 : 1; 
 
-        badge.style.transform = `translate(${finalX}px, ${finalY}px) scale(${scale})`;
+        // Precision translate3d for sub-pixel smoothness
+        badge.style.transform = `translate3d(${finalX}px, ${finalY}px, 0) scale(${scale})`;
         badge.style.opacity = opacity.toString();
         badge.style.zIndex = zIndex.toString();
       });
@@ -104,12 +99,10 @@ export function AircraftDesegmentation() {
         </div>
 
         <div className="relative aspect-square lg:aspect-[16/9] w-full border border-white/[0.05] bg-white/[0.01] overflow-hidden flex items-center justify-center p-8 rounded-[12px]">
-          {/* 3D Aircraft Layer */}
           <div className="absolute inset-0 z-10">
             <Aircraft3D />
           </div>
 
-          {/* Orbiting Badges Layer */}
           <div className="absolute inset-0 z-20 pointer-events-none flex items-center justify-center">
             {mounted && SKILL_BADGES.map((skill) => (
               <div
@@ -128,7 +121,6 @@ export function AircraftDesegmentation() {
             ))}
           </div>
 
-          {/* Technical Grid Overlay */}
           <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff02_1px,transparent_1px),linear-gradient(to_bottom,#ffffff02_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none" />
         </div>
       </div>
