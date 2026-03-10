@@ -5,12 +5,12 @@ import { motion } from "framer-motion";
 import { Aircraft3D } from "./aircraft-3d";
 
 const SKILL_BADGES = [
-  { name: "Python", angle: 0 },
-  { name: "SQL", angle: 60 },
-  { name: "Bayesian Modeling", angle: 120 },
-  { name: "Tableau", angle: 180 },
-  { name: "Data Dynamics", angle: 240 },
-  { name: "R Stats", angle: 300 },
+  { name: "Python", angle: 0, speed: 0.4 },
+  { name: "SQL", angle: 60, speed: 0.35 },
+  { name: "Bayesian Modeling", angle: 120, speed: 0.45 },
+  { name: "Tableau", angle: 180, speed: 0.3 },
+  { name: "Data Dynamics", angle: 240, speed: 0.5 },
+  { name: "R Stats", angle: 300, speed: 0.38 },
 ];
 
 export function AircraftDesegmentation() {
@@ -34,36 +34,36 @@ export function AircraftDesegmentation() {
     <section id="engineering" className="py-32 px-6 relative overflow-hidden bg-black">
       <div className="section-container">
         <div className="mb-24 space-y-6 text-center">
-          <div className="tech-label opacity-40 text-white/40 font-mono text-[10px]">Strategic Architecture // Vertical_Centerpiece</div>
+          <div className="tech-label opacity-40 text-white/40 font-mono text-[10px]">Stellar Core // Knowledge_System</div>
           <h2 className="text-5xl md:text-8xl font-headline font-bold tracking-[-0.05em] text-white">
-            TECHNICAL <br /><span className="text-primary italic font-light">ORBIT</span>
+            ANALYTICAL <br /><span className="text-primary italic font-light">SYSTEM</span>
           </h2>
           <p className="text-white/40 max-w-2xl mx-auto text-lg font-light leading-relaxed">
-            A 3D visualization of the analytical core. Core competencies orbit the strategic engine in a synchronized data field.
+            The core engine of strategic insight. Competencies orbit the analytical sun in a synchronized gravitational data field.
           </p>
         </div>
 
         <div className="relative aspect-square lg:aspect-[16/9] w-full border border-white/[0.05] bg-white/[0.01] overflow-hidden flex items-center justify-center p-8 rounded-[12px]">
-          {/* 3D Model Layer */}
+          {/* 3D Sun Layer */}
           <div className="absolute inset-0 z-10">
             <Aircraft3D />
           </div>
 
-          {/* Orbiting Badges Layer - Defer rendering until client-side mount to avoid hydration mismatch */}
+          {/* Orbiting Badges Layer */}
           <div className="absolute inset-0 z-20 pointer-events-none flex items-center justify-center">
             {mounted && SKILL_BADGES.map((skill) => {
-              const currentAngle = (skill.angle * Math.PI) / 180 + time * 0.5;
+              const currentAngle = (skill.angle * Math.PI) / 180 + (time * skill.speed);
               
-              // Responsive radius calculations (Client-only safe)
+              // Responsive radius calculations
               const radiusX = window.innerWidth < 768 ? 140 : 380;
               const radiusY = window.innerWidth < 768 ? 80 : 160;
 
               const x = Math.cos(currentAngle) * radiusX;
               const y = Math.sin(currentAngle) * radiusY;
-              const z = Math.sin(currentAngle); // Used for depth simulation
+              const z = Math.sin(currentAngle); 
 
-              const scale = 1 + z * 0.2;
-              const opacity = z > 0 ? 1 : 0.35;
+              const scale = 1 + z * 0.3;
+              const opacity = z > 0 ? 1 : 0.15;
               const zIndex = z > 0 ? 30 : 5;
 
               return (
