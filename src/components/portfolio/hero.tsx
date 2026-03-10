@@ -1,4 +1,3 @@
-
 "use client";
 
 import { motion } from "framer-motion";
@@ -20,7 +19,7 @@ export function Hero() {
   useEffect(() => {
     const startTimeout = setTimeout(() => {
       setIsAnimationComplete(true);
-    }, 1400); // Slightly longer delay to wait for the headline drop
+    }, 1200);
 
     return () => clearTimeout(startTimeout);
   }, []);
@@ -64,22 +63,22 @@ export function Hero() {
       <div className="section-container relative z-10 text-center flex flex-col items-center gap-12">
         <div className="space-y-4">
           <motion.p 
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 0.6, y: 0 }}
-            transition={{ delay: 0.4, duration: 1, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 0.5, y: 0 }}
+            transition={{ delay: 0.6, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             className="text-primary font-mono text-sm tracking-[0.5em] uppercase"
           >
-            Hello, I'm
+            Tactical // Strategic Clarity
           </motion.p>
           
           <div className="overflow-hidden">
             <motion.h1 
-              initial={{ opacity: 0, y: -100 }} // DROP DOWN from top
+              initial={{ opacity: 0, y: -150 }} 
               animate={{ opacity: 1, y: 0 }}
               transition={{ 
-                duration: 1.6, 
+                duration: 1.4, 
                 ease: [0.22, 1, 0.36, 1],
-                delay: 0.2
+                delay: 0.1
               }}
               className="h1-hero text-white"
             >
@@ -90,31 +89,31 @@ export function Hero() {
           <motion.div 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 1.6, duration: 1 }}
+            transition={{ delay: 1.4, duration: 0.8 }}
             className="h-10 flex items-center justify-center"
           >
-            <p className="text-xl md:text-3xl font-light text-white/50 tracking-tight typing-cursor">
+            <p className="text-xl md:text-3xl font-light text-white/40 tracking-tight typing-cursor">
               {text}
             </p>
           </motion.div>
         </div>
 
         <motion.div 
-          initial={{ opacity: 0, y: 32 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.2, delay: 2, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 1, delay: 1.8, ease: [0.22, 1, 0.36, 1] }}
           className="flex flex-col sm:flex-row gap-8 justify-center w-full max-w-xl"
         >
           <MagneticButton className="flex-1">
             <Button 
               size="lg" 
-              className="w-full h-[52px] haptic-click rounded-[8px] relative overflow-hidden group" 
+              className="w-full h-[56px] haptic-click rounded-[8px] relative overflow-hidden group bg-primary hover:bg-primary/90" 
               onClick={handleCTA}
               asChild
             >
               <a href="#analyses">
-                <span className="relative z-10">Explore Work</span>
-                <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-500" />
+                <span className="relative z-10 text-sm font-black tracking-[0.2em] uppercase">Explore Output</span>
+                <div className="absolute inset-0 bg-white/10 translate-y-full group-hover:translate-y-0 transition-transform duration-500" />
               </a>
             </Button>
           </MagneticButton>
@@ -123,11 +122,11 @@ export function Hero() {
             <Button 
               variant="outline" 
               size="lg" 
-              className="w-full h-[52px] haptic-click rounded-[8px]" 
+              className="w-full h-[56px] haptic-click rounded-[8px] border-white/10" 
               onClick={handleCTA}
               asChild
             >
-              <a href="#identity">Identity Profile</a>
+              <a href="#identity" className="text-sm font-black tracking-[0.2em] uppercase">Identity Profile</a>
             </Button>
           </MagneticButton>
         </motion.div>
@@ -137,8 +136,8 @@ export function Hero() {
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 3, duration: 1 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20"
+        transition={{ delay: 2.5, duration: 1 }}
+        className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20"
       >
         <a 
           href="#identity" 
@@ -146,13 +145,13 @@ export function Hero() {
           onClick={() => Haptics.lightTap()}
           aria-label="Scroll to identity profile"
         >
-          <span className="text-[10px] font-mono tracking-[0.3em] uppercase text-white/40 group-hover:text-primary transition-colors duration-300">
-            Discover
+          <span className="text-[10px] font-mono tracking-[0.4em] uppercase text-white/20 group-hover:text-primary transition-colors duration-300">
+            Scanning_Profile
           </span>
           <div className="mouse-icon">
             <div className="mouse-wheel" />
           </div>
-          <ChevronDown className="h-4 w-4 text-white/20 group-hover:text-primary transition-colors duration-300 chevron-bounce" />
+          <ChevronDown className="h-4 w-4 text-white/10 group-hover:text-primary transition-colors duration-300 chevron-bounce" />
         </a>
       </motion.div>
     </section>

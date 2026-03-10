@@ -1,4 +1,3 @@
-
 "use client";
 
 import { motion } from "framer-motion";
@@ -19,13 +18,13 @@ export function Navbar() {
   };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 liquid-glass h-20 flex items-center border-b-0">
+    <nav className="fixed top-0 left-0 right-0 z-50 liquid-glass h-20 flex items-center border-b border-white/[0.03] backdrop-blur-[60px]">
       <div className="section-container flex items-center justify-between">
         <motion.a 
           href="#home"
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
-          className="font-headline text-lg font-black tracking-[0.3em] text-white hover:text-primary transition-colors cursor-pointer"
+          className="font-headline text-lg font-black tracking-[0.4em] text-white hover:text-primary transition-colors cursor-pointer"
           onClick={handleLinkClick}
           aria-label="Home"
         >
@@ -38,7 +37,7 @@ export function Navbar() {
               <a 
                 key={link.name}
                 href={link.href}
-                className="text-[11px] font-mono tracking-[0.2em] uppercase opacity-50 hover:opacity-100 hover:text-primary transition-all haptic-hover"
+                className="text-[10px] font-mono tracking-[0.3em] uppercase text-white/30 hover:text-primary transition-all haptic-hover"
                 onClick={handleLinkClick}
               >
                 {link.name}
@@ -46,9 +45,9 @@ export function Navbar() {
             ))}
           </div>
 
-          <div className="flex items-center gap-3 px-4 py-1.5 rounded-full border border-primary/20 bg-primary/10 backdrop-blur-md">
-            <div className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
-            <span className="font-mono text-[9px] text-primary tracking-widest font-bold uppercase">Live</span>
+          <div className="flex items-center gap-3 px-5 py-2 rounded-full border border-primary/10 bg-primary/[0.05] backdrop-blur-md">
+            <div className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse shadow-[0_0_10px_rgba(59,130,246,0.5)]" />
+            <span className="font-mono text-[9px] text-primary tracking-[0.2em] font-black uppercase">Live_Feed</span>
           </div>
         </div>
       </div>

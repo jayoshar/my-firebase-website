@@ -1,4 +1,3 @@
-
 "use client";
 
 import { motion } from "framer-motion";
@@ -33,16 +32,16 @@ const PROJECTS = [
 
 export function StrategicOutput() {
   return (
-    <section id="analyses" className="py-32 bg-[#050505] relative border-y border-white/5">
+    <section id="analyses" className="py-32 bg-[#050505] relative border-y border-white/[0.03]">
       <div className="section-container">
         <div className="mb-20 space-y-6">
           <motion.p 
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="font-mono text-[10px] text-primary tracking-[0.5em] uppercase"
+            className="font-mono text-[10px] text-primary tracking-[0.6em] uppercase"
           >
-            STRATEGIC OUTPUT
+            STRATEGIC_OUTPUT // TECHNICAL_CASE
           </motion.p>
           <div className="overflow-hidden">
             <motion.h2 
@@ -52,15 +51,15 @@ export function StrategicOutput() {
               transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
               className="h2-section text-white"
             >
-              SELECTED <br /><span className="text-white/20 italic">ANALYSES</span>
+              SELECTED <br /><span className="text-white/10 italic font-light">ANALYSES</span>
             </motion.h2>
           </div>
           <motion.p 
             initial={{ opacity: 0 }}
-            whileInView={{ opacity: 0.4 }}
+            whileInView={{ opacity: 0.3 }}
             viewport={{ once: true }}
             transition={{ delay: 0.5 }}
-            className="max-w-xl text-lg font-light leading-relaxed"
+            className="max-w-xl text-lg font-light leading-relaxed text-white"
           >
             A collection of rigorous analytical frameworks communicating tangible value through data-driven strategic clarity.
           </motion.p>
@@ -82,40 +81,40 @@ export function StrategicOutput() {
               onTouchStart={() => Haptics.lightTap()}
               className="haptic-hover"
             >
-              <InteractiveCard className="liquid-glass p-8 flex flex-col justify-between h-full min-h-[440px] group border-0 rounded-[12px] relative overflow-hidden">
-                <div className="space-y-6 relative z-20">
+              <InteractiveCard className="liquid-glass p-10 flex flex-col justify-between h-full min-h-[460px] group border-white/[0.03] rounded-[12px] relative overflow-hidden">
+                <div className="space-y-8 relative z-20">
                   <div className="flex justify-between items-start">
-                    <Badge variant="outline" className="border-primary/20 bg-primary/10 text-primary text-[10px] font-mono tracking-widest px-4 py-1 rounded-none uppercase backdrop-blur-md">
+                    <Badge variant="outline" className="border-primary/20 bg-primary/10 text-primary text-[10px] font-mono tracking-[0.2em] px-4 py-1.5 rounded-none uppercase font-black">
                       {project.metric}
                     </Badge>
-                    <span className="text-[10px] font-mono text-white/20 tracking-widest">NO_{project.id}</span>
+                    <span className="text-[10px] font-mono text-white/10 tracking-[0.2em]">NO_{project.id}</span>
                   </div>
-                  <h3 className="text-2xl font-bold text-white leading-tight transition-colors group-hover:text-primary">
+                  <h3 className="text-2xl font-black text-white leading-tight transition-colors group-hover:text-primary tracking-tight">
                     {project.title}
                   </h3>
-                  <p className="text-white/50 font-light text-sm leading-relaxed">
+                  <p className="text-white/40 font-light text-sm leading-relaxed">
                     {project.description}
                   </p>
                 </div>
                 
-                <div className="space-y-6 relative z-20">
-                  <div className="flex flex-wrap gap-3 pt-8 border-t border-white/5">
+                <div className="space-y-8 relative z-20">
+                  <div className="flex flex-wrap gap-4 pt-8 border-t border-white/[0.05]">
                     {project.tech.map(t => (
-                      <span key={t} className="text-[9px] font-mono text-white/30 tracking-[0.2em] uppercase">
+                      <span key={t} className="text-[9px] font-mono text-white/20 tracking-[0.3em] uppercase">
                         [{t}]
                       </span>
                     ))}
                   </div>
                   <motion.div 
                     whileHover={{ x: 5 }}
-                    className="flex items-center gap-2 text-[10px] font-mono text-primary tracking-widest uppercase opacity-0 group-hover:opacity-100 transition-all cursor-pointer"
+                    className="flex items-center gap-2 text-[10px] font-mono text-primary tracking-[0.4em] font-black uppercase opacity-0 group-hover:opacity-100 transition-all cursor-pointer"
                   >
-                    View Framework <ArrowUpRight className="h-3 w-3" />
+                    DEPLOY_FRAMEWORK <ArrowUpRight className="h-3 w-3" />
                   </motion.div>
                 </div>
 
-                {/* Technical Assembly BG Decor */}
-                <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 blur-[60px] rounded-full group-hover:bg-primary/10 transition-colors" />
+                {/* Technical Assembly Spectrum Glow */}
+                <div className="absolute -top-10 -right-10 w-40 h-40 bg-spectrum opacity-0 group-hover:opacity-[0.05] blur-[80px] rounded-full transition-opacity duration-700" />
               </InteractiveCard>
             </motion.div>
           ))}
