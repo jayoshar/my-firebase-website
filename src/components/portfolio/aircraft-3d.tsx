@@ -46,47 +46,63 @@ export function Aircraft3D() {
     scene.add(solarSystem);
     sunGroupRef.current = solarSystem;
 
-    // --- Texture Loading ---
+    // --- 1. Immediate Sun Core (Fallback) ---
+    // We create the sun immediately with a solid color so it's visible while textures load
+    const sunGeometry = new THREE.SphereGeometry(3, 64, 64);
+    const sunMaterial = new THREE.MeshStandardMaterial({
+      color: 0xffaa00,
+      emissive: 0xff4400,
+      emissiveIntensity: 2,
+      roughness: 1,
+      metalness: 0
+    });
+    
+    const sunCore = new THREE.Mesh(sunGeometry, sunMaterial);
+    solarSystem.add(sunCore);
+    sunCoreRef.current = sunCore;
+
+    // --- 2. Atmospheric Corona (The Glow) ---
+    const glowGeometry = new THREE.SphereGeometry(3.4, 64, 64);
+    const glowMaterial = new THREE.MeshBasicMaterial({
+      color: 0xff3300, 
+      transparent: true,
+      opacity: 0.25,
+      blending: THREE.AdditiveBlending,
+      side: THREE.BackSide
+    });
+    
+    const sunGlow = new THREE.Mesh(glowGeometry, glowMaterial);
+    solarSystem.add(sunGlow);
+    sunGlowRef.current = sunGlow;
+
+    // --- 3. Async Texture Loading ---
     const textureLoader = new THREE.TextureLoader();
-    // Using a high-quality Sun texture from a reliable CDN
+    // Using a reliable Sun texture
     const sunTextureUrl = "https://raw.githubusercontent.com/mrdoob/three.js/master/examples/textures/planets/sun.jpg";
     
-    textureLoader.load(sunTextureUrl, (sunTexture) => {
-      // A. The Sun's Core (Textured and Glowing)
-      const sunGeometry = new THREE.SphereGeometry(3, 64, 64);
-      const sunMaterial = new THREE.MeshStandardMaterial({
-        map: sunTexture,
-        emissiveMap: sunTexture,
-        emissive: 0xffffff, // Pure white allows the original texture colors to shine through
-        emissiveIntensity: 1.8,
-        roughness: 1,
-        metalness: 0
-      });
-      
-      const sunCore = new THREE.Mesh(sunGeometry, sunMaterial);
-      solarSystem.add(sunCore);
-      sunCoreRef.current = sunCore;
+    textureLoader.load(
+      sunTextureUrl, 
+      (sunTexture) => {
+        if (sunCore.material instanceof THREE.MeshStandardMaterial) {
+          sunCore.material.map = sunTexture;
+          sunCore.material.emissiveMap = sunTexture;
+          sunCore.material.emissive = new THREE.Color(0xffffff); // Allow texture colors to glow
+          sunCore.material.needsUpdate = true;
+        }
+      },
+      undefined,
+      (err) => {
+        console.warn("Sun texture failed to load, using procedural fallback.", err);
+      }
+    );
 
-      // B. The Atmospheric Corona (The "Glow")
-      const glowGeometry = new THREE.SphereGeometry(3.4, 64, 64);
-      const glowMaterial = new THREE.MeshBasicMaterial({
-        color: 0xff3300, 
-        transparent: true,
-        opacity: 0.25,
-        blending: THREE.AdditiveBlending,
-        side: THREE.BackSide
-      });
-      
-      const sunGlow = new THREE.Mesh(glowGeometry, glowMaterial);
-      solarSystem.add(sunGlow);
-      sunGlowRef.current = sunGlow;
-    });
-
-    // --- Lighting ---
-    const sunLight = new THREE.PointLight(0xffaa00, 4, 50);
+    // --- 4. Lighting ---
+    // Intense central point light
+    const sunLight = new THREE.PointLight(0xffaa00, 5, 50);
     solarSystem.add(sunLight);
 
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.05);
+    // Subtle ambient light to fill shadows
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.1);
     scene.add(ambientLight);
 
     // --- Animation & Interaction ---
@@ -136,7 +152,7 @@ export function Aircraft3D() {
       <div ref={containerRef} className="w-full h-full cursor-default" />
       <div className="absolute inset-0 pointer-events-none border border-primary/5 rounded-[12px]">
         <div className="absolute top-4 left-4 font-mono text-[10px] text-primary/30 uppercase tracking-widest">
-          SYSTEM: STELLAR_ENGINE_V2_TEXTURED
+          SYSTEM: STELLAR_ENGINE_V2_STABLE
         </div>
       </div>
     </div>
