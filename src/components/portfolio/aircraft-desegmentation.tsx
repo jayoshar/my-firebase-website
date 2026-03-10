@@ -16,9 +16,11 @@ export function AircraftDesegmentation() {
   const [mounted, setMounted] = useState(false);
   const requestRef = useRef<number>(null);
   const orbitDataRef = useRef<any[]>([]);
+  
+  // Kinetic State
   const rollStartTimeRef = useRef<number>(0);
   const rollDurationRef = useRef<number>(950);
-  const rollMultiplierRef = useRef<number>(18);
+  const rollMultiplierRef = useRef<number>(22);
 
   useEffect(() => {
     setMounted(true);
@@ -26,7 +28,7 @@ export function AircraftDesegmentation() {
     orbitDataRef.current = SKILL_BADGES.map((skill) => ({
       name: skill.name,
       angle: (skill.angleOffset * Math.PI) / 180,
-      speed: 0.0016 + Math.random() * 0.001,
+      speed: 0.0018 + Math.random() * 0.001,
       distanceX: 380 + Math.random() * 60,
       distanceY: 160 + Math.random() * 30,
     }));
@@ -34,7 +36,7 @@ export function AircraftDesegmentation() {
     const handleAircraftRoll = (e: any) => {
       rollStartTimeRef.current = performance.now();
       rollDurationRef.current = e.detail?.duration || 950;
-      rollMultiplierRef.current = e.detail?.multiplier || 18;
+      rollMultiplierRef.current = e.detail?.multiplier || 22;
     };
 
     window.addEventListener('aircraft-roll', handleAircraftRoll);
@@ -45,9 +47,11 @@ export function AircraftDesegmentation() {
       
       let currentRollMultiplier = 1;
       const elapsed = now - rollStartTimeRef.current;
+      
       if (elapsed < rollDurationRef.current) {
         const p = elapsed / rollDurationRef.current;
-        // Ease-out sine curve for cohesive acceleration/deceleration
+        // Kinetic Centrifugal Force (Sine-Pulse)
+        // This ensures the velocity burst peaks exactly when the plane is mid-roll
         currentRollMultiplier = 1 + (Math.sin(p * Math.PI) * rollMultiplierRef.current);
       }
 
@@ -65,14 +69,15 @@ export function AircraftDesegmentation() {
         const finalX = x * screenScale;
         const finalY = y * screenScale;
 
+        // Depth & Visual Cohesion
         const scale = 1 + (z * 0.22); 
-        const opacity = z > 0 ? 1 : 0.15; 
+        const opacity = z > 0 ? 1 : 0.12; 
         const zIndex = z > 0 ? 30 : 1; 
 
+        // Effortless Hardware Transforms
         badge.style.transform = `translate3d(${finalX}px, ${finalY}px, 0) scale(${scale})`;
         badge.style.opacity = opacity.toString();
         badge.style.zIndex = zIndex.toString();
-        badge.style.transition = `opacity 0.3s ease`; // Smooth fade, transforms remain sub-pixel raw
       });
 
       requestRef.current = requestAnimationFrame(animate);
@@ -95,7 +100,7 @@ export function AircraftDesegmentation() {
             STEALTH <br /><span className="text-primary italic font-light">ANALYTICS</span>
           </h2>
           <p className="text-white/40 max-w-2xl mx-auto text-lg font-light leading-relaxed">
-            Technical competencies orbit the F-22 Raptor stealth core in a synchronized gravitational data field. Trigger overdrive with a triple-tap for super-sonic performance.
+            Technical competencies orbit the F-22 Raptor core in a synchronized gravitational data field. Trigger overdrive with a triple-tap for super-sonic performance.
           </p>
         </div>
 
@@ -112,6 +117,7 @@ export function AircraftDesegmentation() {
                 style={{
                   willChange: 'transform, opacity',
                   zIndex: 1,
+                  transition: 'opacity 0.4s ease'
                 }}
               >
                 <div className="liquid-glass px-6 py-2.5 rounded-full border border-primary/20 whitespace-nowrap shadow-2xl backdrop-blur-[12px]">

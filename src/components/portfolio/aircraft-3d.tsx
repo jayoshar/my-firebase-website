@@ -7,7 +7,7 @@ import * as THREE from 'three';
  * @fileOverview High-fidelity Realistic Holographic Gradient F-22 Raptor.
  * Features: Precision stealth geometry, multi-stop spectrum gradient, 
  * and physics-based hovering/interaction.
- * Added: Triple-tap "Overdrive" detection.
+ * Optimized: Triple-tap "Overdrive" with refined kinetic synchronization.
  */
 
 export function Aircraft3D() {
@@ -18,10 +18,11 @@ export function Aircraft3D() {
   const aircraftRef = useRef<THREE.Group | null>(null);
   const requestRef = useRef<number>(null);
 
-  // Triple-tap state
+  // Interaction State
   const clickCountRef = useRef(0);
   const lastClickTimeRef = useRef(0);
   const rollRotationsRef = useRef(1);
+  const clickTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -97,23 +98,21 @@ export function Aircraft3D() {
       geometry.setIndex(indices);
 
       const colors = [];
-      const color1 = new THREE.Color(0x00f2ff); // Cyan
-      const color2 = new THREE.Color(0x3B82F6); // Blue
-      const color3 = new THREE.Color(0x8b5cf6); // Purple
-      const color4 = new THREE.Color(0xf43f5e); // Rose/Pink
+      const spectrum = [
+        new THREE.Color(0x00f2ff), // Cyan
+        new THREE.Color(0x3B82F6), // Blue
+        new THREE.Color(0x8b5cf6), // Purple
+        new THREE.Color(0xf43f5e), // Rose
+      ];
       
       for (let i = 0; i < vertices.length; i += 3) {
         const y = vertices[i + 1];
         const t = THREE.MathUtils.clamp((y + 5.5) / 11.5, 0, 1);
         
         const mixedColor = new THREE.Color();
-        if (t < 0.33) {
-          mixedColor.lerpColors(color4, color3, t / 0.33);
-        } else if (t < 0.66) {
-          mixedColor.lerpColors(color3, color2, (t - 0.33) / 0.33);
-        } else {
-          mixedColor.lerpColors(color2, color1, (t - 0.66) / 0.34);
-        }
+        if (t < 0.33) mixedColor.lerpColors(spectrum[3], spectrum[2], t / 0.33);
+        else if (t < 0.66) mixedColor.lerpColors(spectrum[2], spectrum[1], (t - 0.33) / 0.33);
+        else mixedColor.lerpColors(spectrum[1], spectrum[0], (t - 0.66) / 0.34);
         
         colors.push(mixedColor.r, mixedColor.g, mixedColor.b);
       }
@@ -129,30 +128,17 @@ export function Aircraft3D() {
       transparent: true,
       opacity: 0.9,
     });
-
     const wireframe = new THREE.LineSegments(f22Geom, lineMaterial);
     aircraft.add(wireframe);
-
-    const glowMaterial = new THREE.LineBasicMaterial({
-      vertexColors: true,
-      transparent: true,
-      opacity: 0.3,
-      blending: THREE.AdditiveBlending
-    });
-    const glowWireframe = new THREE.LineSegments(f22Geom, glowMaterial);
-    glowWireframe.scale.set(1.02, 1.02, 1.02);
-    aircraft.add(glowWireframe);
 
     const meshMaterial = new THREE.MeshBasicMaterial({
       vertexColors: true,
       transparent: true,
-      opacity: 0.05,
+      opacity: 0.08,
       side: THREE.DoubleSide
     });
     const skin = new THREE.Mesh(f22Geom, meshMaterial);
     aircraft.add(skin);
-
-    aircraft.rotation.x = -Math.PI * 0.05;
 
     // --- Animation & Interaction ---
     const handleResize = () => {
@@ -182,6 +168,8 @@ export function Aircraft3D() {
       const now = performance.now();
       const timeDiff = now - lastClickTimeRef.current;
       
+      if (clickTimeoutRef.current) clearTimeout(clickTimeoutRef.current);
+
       if (timeDiff < 400) {
         clickCountRef.current++;
       } else {
@@ -190,31 +178,29 @@ export function Aircraft3D() {
       lastClickTimeRef.current = now;
 
       if (clickCountRef.current === 3) {
-        // OVERDRIVE MODE
-        if (!isRolling) {
-          isRolling = true;
-          rollStartTime = performance.now();
-          rollDuration = 3500;
-          rollRotationsRef.current = 10;
-          window.dispatchEvent(new CustomEvent('aircraft-roll', { 
-            detail: { duration: rollDuration, multiplier: 65 } 
-          }));
-          clickCountRef.current = 0; // Reset
-        }
-      } else if (clickCountRef.current === 1) {
-        // Standard Roll (Delayed slightly to check for double/triple)
-        setTimeout(() => {
+        // OVERDRIVE MODE (Instant Trigger)
+        isRolling = true;
+        rollStartTime = performance.now();
+        rollDuration = 3500;
+        rollRotationsRef.current = 10;
+        window.dispatchEvent(new CustomEvent('aircraft-roll', { 
+          detail: { duration: rollDuration, multiplier: 75 } 
+        }));
+        clickCountRef.current = 0;
+      } else {
+        // Standard Roll (Debounced slightly to check for triple)
+        clickTimeoutRef.current = setTimeout(() => {
           if (clickCountRef.current === 1 && !isRolling) {
             isRolling = true;
             rollStartTime = performance.now();
             rollDuration = 950;
             rollRotationsRef.current = 1;
             window.dispatchEvent(new CustomEvent('aircraft-roll', { 
-              detail: { duration: rollDuration, multiplier: 18 } 
+              detail: { duration: rollDuration, multiplier: 22 } 
             }));
-            clickCountRef.current = 0;
           }
-        }, 250);
+          clickCountRef.current = 0;
+        }, 220);
       }
     };
     
@@ -225,19 +211,20 @@ export function Aircraft3D() {
       const elapsedTime = clock.getElapsedTime();
       
       if (aircraftRef.current) {
+        // Hover Physics
         aircraftRef.current.position.y = Math.sin(elapsedTime * 1.5) * 0.25;
         aircraftRef.current.rotation.z = Math.sin(elapsedTime * 1.1) * 0.04;
 
+        // Base Tracking
         const baseRotX = -Math.PI * 0.05 + (mouseY * 0.4);
         const baseRotY = mouseX * 0.6;
-        
         let targetRotY = baseRotY;
 
         if (isRolling) {
-          const elapsed = time - rollStartTime;
-          const progress = Math.min(elapsed / rollDuration, 1);
+          const elapsedRoll = time - rollStartTime;
+          const progress = Math.min(elapsedRoll / rollDuration, 1);
           
-          // Quintic Easing for smooth high-speed transition
+          // Kinetic Easing (Quintic In-Out)
           const p = progress < 0.5 
             ? 16 * Math.pow(progress, 5) 
             : 1 - Math.pow(-2 * progress + 2, 5) / 2;
@@ -265,6 +252,7 @@ export function Aircraft3D() {
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('mousemove', handleMouseMove);
       if (containerRef.current) containerRef.current.removeEventListener('click', handleMouseClick);
+      if (clickTimeoutRef.current) clearTimeout(clickTimeoutRef.current);
       if (requestRef.current) cancelAnimationFrame(requestRef.current);
       if (rendererRef.current) rendererRef.current.dispose();
     };
@@ -275,7 +263,7 @@ export function Aircraft3D() {
       <div ref={containerRef} className="w-full h-full cursor-pointer" />
       <div className="absolute inset-0 pointer-events-none border border-primary/5 rounded-[12px]">
         <div className="absolute top-4 left-4 font-mono text-[9px] text-primary/60 uppercase tracking-[0.3em]">
-          SYSTEM_CORE: SPECTRUM_STEALTH_V5
+          CORESYS_V5: SPECTRUM_ACTIVE
         </div>
       </div>
     </div>
