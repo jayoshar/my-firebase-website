@@ -1,7 +1,9 @@
+
 "use client";
 
 import { motion } from "framer-motion";
 import { Cpu, Zap, Shield, Target, Gauge } from "lucide-react";
+import { Aircraft3D } from "./aircraft-3d";
 
 const SYSTEM_NODES = [
   { id: "avionics", label: "AVIONICS_SUITE", icon: Cpu, pos: { top: "15%", left: "45%" }, desc: "Centralized processing unit handling 4.2TB/s of sensor fusion data." },
@@ -21,7 +23,7 @@ export function AircraftDesegmentation() {
             TECHNICAL <br /><span className="text-primary italic font-light">DESEGMENTATION</span>
           </h2>
           <p className="text-white/40 max-w-2xl text-lg font-light leading-relaxed">
-            Exploded view of the strategic architecture. Every component is optimized for maximum operational fidelity and structural resilience.
+            Exploded view of the strategic architecture. Every component is optimized for maximum operational fidelity and structural resilience. Click the model to trigger a systems check.
           </p>
         </div>
 
@@ -35,40 +37,18 @@ export function AircraftDesegmentation() {
 
           {/* Technical Diagram Container */}
           <div className="relative w-full h-full max-w-4xl perspective-3d">
-            <motion.div 
-              className="relative w-full h-full transform-style-3d"
-              initial={{ rotateY: -10, rotateX: 5 }}
-              animate={{ rotateY: 10, rotateX: -5 }}
-              transition={{ duration: 10, repeat: Infinity, repeatType: "reverse", ease: "easeInOut" }}
-            >
-              {/* Fighter Jet SVG (Simplified Silhouette) */}
-              <motion.svg
-                viewBox="0 0 100 100"
-                className="w-full h-full fill-none stroke-[0.3]"
-                initial={{ pathLength: 0, opacity: 0.1 }}
-                whileInView={{ pathLength: 1, opacity: 0.35 }}
-                transition={{ duration: 3, ease: "easeInOut" }}
-                aria-hidden="true"
-              >
-                <defs>
-                  <linearGradient id="jet-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity="0.8" />
-                    <stop offset="50%" stopColor="white" stopOpacity="0.4" />
-                    <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity="0.8" />
-                  </linearGradient>
-                </defs>
-                <path d="M50 10 L60 40 L90 60 L85 85 L50 80 L15 85 L10 60 L40 40 Z" stroke="url(#jet-gradient)" />
-                <path d="M40 40 L10 60 L15 70 M60 40 L90 60 L85 70" stroke="url(#jet-gradient)" />
-                <path d="M40 80 L35 90 L50 85 L65 90 L60 80" stroke="url(#jet-gradient)" />
-                <path d="M0 50 L100 50 M50 0 L50 100" stroke="white" strokeWidth="0.05" strokeDasharray="1 1" opacity="0.2" />
-              </motion.svg>
+            <div className="relative w-full h-full">
+              {/* Three.js Aircraft Element */}
+              <div className="absolute inset-0 z-10">
+                <Aircraft3D />
+              </div>
 
               {/* Exploded System Nodes */}
               {SYSTEM_NODES.map((node, idx) => (
                 <motion.div
                   key={node.id}
-                  initial={{ opacity: 0, scale: 0.8, translateZ: -50 }}
-                  whileInView={{ opacity: 1, scale: 1, translateZ: 50 }}
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ delay: idx * 0.2 }}
                   style={{ top: node.pos.top, left: node.pos.left }}
@@ -88,7 +68,7 @@ export function AircraftDesegmentation() {
                   </div>
                 </motion.div>
               ))}
-            </motion.div>
+            </div>
           </div>
 
           {/* Background Technical Text */}
