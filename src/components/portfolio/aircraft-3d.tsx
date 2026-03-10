@@ -1,14 +1,12 @@
-
 "use client";
 
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 
 /**
- * @fileOverview High-fidelity Realistic Holographic Gradient F-22 Raptor.
- * Features: Precision stealth geometry, multi-stop spectrum gradient, 
- * and physics-based hovering/interaction.
- * Optimized: Triple-tap "Overdrive" with refined kinetic synchronization.
+ * @fileOverview High-fidelity Realistic Holographic Spectrum F-22 Raptor.
+ * Features: Precision stealth geometry, locked-axis rotation, and physics-based hovering.
+ * Optimized for single-click 360-degree rotation and triple-tap Overdrive.
  */
 
 export function Aircraft3D() {
@@ -24,6 +22,12 @@ export function Aircraft3D() {
   const lastClickTimeRef = useRef(0);
   const rollRotationsRef = useRef(1);
   const clickTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  
+  // Kinetic Locking State
+  const isRollingRef = useRef(false);
+  const rollStartTimeRef = useRef(0);
+  const rollDurationRef = useRef(950);
+  const rollStartRotYRef = useRef(0);
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -161,10 +165,6 @@ export function Aircraft3D() {
     };
     window.addEventListener('mousemove', handleMouseMove);
 
-    let isRolling = false;
-    let rollStartTime = 0;
-    let rollDuration = 950;
-
     const handleMouseClick = () => {
       const now = performance.now();
       const timeDiff = now - lastClickTimeRef.current;
@@ -180,24 +180,26 @@ export function Aircraft3D() {
 
       if (clickCountRef.current === 3) {
         // OVERDRIVE MODE (Instant Trigger)
-        isRolling = true;
-        rollStartTime = performance.now();
-        rollDuration = 3500;
+        isRollingRef.current = true;
+        rollStartTimeRef.current = performance.now();
+        rollDurationRef.current = 3500;
         rollRotationsRef.current = 10;
+        rollStartRotYRef.current = aircraft.rotation.y;
         window.dispatchEvent(new CustomEvent('aircraft-roll', { 
-          detail: { duration: rollDuration, multiplier: 75 } 
+          detail: { duration: rollDurationRef.current, multiplier: 75 } 
         }));
         clickCountRef.current = 0;
       } else {
-        // Standard Roll (Debounced slightly to check for triple)
+        // Standard Roll (Wait for potential triple)
         clickTimeoutRef.current = setTimeout(() => {
-          if (clickCountRef.current === 1 && !isRolling) {
-            isRolling = true;
-            rollStartTime = performance.now();
-            rollDuration = 950;
+          if (clickCountRef.current === 1 && !isRollingRef.current) {
+            isRollingRef.current = true;
+            rollStartTimeRef.current = performance.now();
+            rollDurationRef.current = 950;
             rollRotationsRef.current = 1;
+            rollStartRotYRef.current = aircraft.rotation.y;
             window.dispatchEvent(new CustomEvent('aircraft-roll', { 
-              detail: { duration: rollDuration, multiplier: 22 } 
+              detail: { duration: rollDurationRef.current, multiplier: 22 } 
             }));
           }
           clickCountRef.current = 0;
@@ -221,25 +223,29 @@ export function Aircraft3D() {
         const baseRotY = mouseX * 0.6;
         let targetRotY = baseRotY;
 
-        if (isRolling) {
-          const elapsedRoll = time - rollStartTime;
-          const progress = Math.min(elapsedRoll / rollDuration, 1);
+        if (isRollingRef.current) {
+          const elapsedRoll = time - rollStartTimeRef.current;
+          const progress = Math.min(elapsedRoll / rollDurationRef.current, 1);
           
           // Kinetic Easing (Quintic In-Out)
           const p = progress < 0.5 
             ? 16 * Math.pow(progress, 5) 
             : 1 - Math.pow(-2 * progress + 2, 5) / 2;
 
-          targetRotY = baseRotY + (p * Math.PI * 2 * rollRotationsRef.current);
+          // Perform rotation relative to the STARTING point to avoid mouse drift during spin
+          targetRotY = rollStartRotYRef.current + (p * Math.PI * 2 * rollRotationsRef.current);
           
           if (progress >= 1) {
-            isRolling = false;
+            isRollingRef.current = false;
             rollRotationsRef.current = 1;
           }
         }
 
         aircraftRef.current.rotation.x = THREE.MathUtils.lerp(aircraftRef.current.rotation.x, baseRotX, 0.08);
-        aircraftRef.current.rotation.y = THREE.MathUtils.lerp(aircraftRef.current.rotation.y, targetRotY, 0.15);
+        
+        // When not rolling, smoothly follow mouse. When rolling, stick to the physics curve.
+        const lerpSpeed = isRollingRef.current ? 1 : 0.15;
+        aircraftRef.current.rotation.y = THREE.MathUtils.lerp(aircraftRef.current.rotation.y, targetRotY, lerpSpeed);
       }
 
       if (rendererRef.current && sceneRef.current && cameraRef.current) {

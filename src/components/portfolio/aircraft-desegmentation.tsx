@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -44,11 +43,13 @@ export function AircraftDesegmentation() {
       if (elapsed < rollDurationRef.current) {
         const p = elapsed / rollDurationRef.current;
         // Kinetic Centrifugal Torque (Sine-Pulse)
-        // This ensures the velocity burst peaks exactly when the plane is mid-roll
+        // Ensure velocity boost is smooth and completes exactly with the plane
         currentRollVelocity = 1 + (Math.sin(p * Math.PI) * rollMultiplierRef.current);
+      } else {
+        currentRollVelocity = 1;
       }
 
-      // Base orbital speed: consistent across all elements to prevent overlap
+      // Base orbital speed: consistent across all elements
       const BASE_SPEED = 0.0022;
       globalRotationRef.current += BASE_SPEED * currentRollVelocity;
 
@@ -56,7 +57,7 @@ export function AircraftDesegmentation() {
         const skill = SKILL_BADGES[index];
         if (!skill) return;
 
-        // Unified orbital path with fixed offsets
+        // Unified orbital path with fixed offsets to prevent overlap
         const angle = globalRotationRef.current + (skill.angleOffset * Math.PI) / 180;
 
         const distanceX = 380;
