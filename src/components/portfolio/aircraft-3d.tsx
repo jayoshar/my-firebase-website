@@ -145,8 +145,8 @@ export function Aircraft3D() {
       lastClickTimeRef.current = now;
 
       if (clickCountRef.current === 3) {
-        // TRIPLE TAP: OVERDRIVE (10 Spins)
-        startRoll(10, 3500, 75);
+        // TRIPLE TAP: ULTRA OVERDRIVE (15 Spins, Faster, Longer)
+        startRoll(15, 4500, 85);
         clickCountRef.current = 0;
       } else {
         clickTimeoutRef.current = setTimeout(() => {
