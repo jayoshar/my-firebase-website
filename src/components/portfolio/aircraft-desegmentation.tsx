@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -25,9 +24,9 @@ export function AircraftDesegmentation() {
     orbitDataRef.current = SKILL_BADGES.map((skill, index) => ({
       name: skill.name,
       angle: (skill.angleOffset * Math.PI) / 180,
-      speed: 0.0015 + Math.random() * 0.001,
-      distanceX: 350 + Math.random() * 80,
-      distanceY: 150 + Math.random() * 40,
+      speed: 0.0012 + Math.random() * 0.0008,
+      distanceX: 380 + Math.random() * 60,
+      distanceY: 160 + Math.random() * 30,
     }));
 
     const animate = () => {
@@ -45,14 +44,14 @@ export function AircraftDesegmentation() {
         const z = Math.sin(data.angle); 
 
         // Responsive radius adjustments
-        const screenScale = window.innerWidth < 768 ? 0.4 : 1;
+        const screenScale = window.innerWidth < 768 ? 0.45 : 1;
         const finalX = x * screenScale;
         const finalY = y * screenScale;
 
         // Depth effects
-        const scale = 1 + (z * 0.25); 
+        const scale = 1 + (z * 0.22); 
         const opacity = z > 0 ? 1 : 0.15; // Pass behind aircraft (dim heavily)
-        const zIndex = z > 0 ? 20 : 1; // Physics-based Z-index (20 to be above Three.js canvas)
+        const zIndex = z > 0 ? 30 : 1; // Physics-based Z-index
 
         badge.style.transform = `translate(${finalX}px, ${finalY}px) scale(${scale})`;
         badge.style.opacity = opacity.toString();
@@ -73,8 +72,8 @@ export function AircraftDesegmentation() {
     <section id="engineering" className="py-32 px-6 relative overflow-hidden bg-black border-y border-white/5">
       <div className="section-container">
         <div className="mb-24 space-y-6 text-center">
-          <div className="tech-label opacity-40 text-white/40 font-mono text-[10px]">Stealth Core // Technical_Desegmentation</div>
-          <h2 className="text-5xl md:text-8xl font-headline font-bold tracking-[-0.05em] text-white">
+          <div className="tech-label opacity-40 text-white/40 font-mono text-[10px] tracking-[0.4em] uppercase">Stealth Analytics // Technical_Desegmentation</div>
+          <h2 className="text-5xl md:text-8xl font-headline font-bold tracking-[-0.05em] text-white uppercase">
             STEALTH <br /><span className="text-primary italic font-light">ANALYTICS</span>
           </h2>
           <p className="text-white/40 max-w-2xl mx-auto text-lg font-light leading-relaxed">
@@ -98,8 +97,8 @@ export function AircraftDesegmentation() {
                   willChange: 'transform, opacity',
                 }}
               >
-                <div className="liquid-glass px-6 py-2.5 rounded-full border border-primary/30 whitespace-nowrap shadow-2xl backdrop-blur-[12px]">
-                  <span className="font-mono text-[10px] md:text-xs font-bold text-white tracking-widest uppercase">
+                <div className="liquid-glass px-6 py-2.5 rounded-full border border-primary/20 whitespace-nowrap shadow-2xl backdrop-blur-[12px]">
+                  <span className="font-mono text-[10px] font-bold text-white tracking-[0.3em] uppercase">
                     {skill.name}
                   </span>
                 </div>
@@ -108,7 +107,7 @@ export function AircraftDesegmentation() {
           </div>
 
           {/* Technical Grid Overlay */}
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none" />
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff02_1px,transparent_1px),linear-gradient(to_bottom,#ffffff02_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none" />
         </div>
       </div>
     </section>

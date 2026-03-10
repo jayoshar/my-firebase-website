@@ -1,13 +1,12 @@
-
 "use client";
 
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 
 /**
- * @fileOverview Hyper-realistic 3D F-22 Raptor Stealth Centerpiece.
- * Features: Faceted stealth geometry, iridescent gradient materials, 
- * wireframe technical overlay, and physics-based hovering.
+ * @fileOverview High-fidelity Gradient Wireframe F-22 Raptor.
+ * Features: Ultra-thin technical outline, vertex-color gradient, 
+ * and physics-based hovering/interaction.
  */
 
 export function Aircraft3D() {
@@ -40,7 +39,7 @@ export function Aircraft3D() {
     containerRef.current.appendChild(renderer.domElement);
     rendererRef.current = renderer;
 
-    // --- Aircraft Construction (Procedural F-22 Shape) ---
+    // --- Aircraft Construction (Procedural F-22 Wireframe) ---
     const aircraft = new THREE.Group();
     scene.add(aircraft);
     aircraftRef.current = aircraft;
@@ -49,90 +48,80 @@ export function Aircraft3D() {
     const createF22Geometry = () => {
       const geometry = new THREE.BufferGeometry();
       
-      // Basic Faceted Points for F-22 Raptor
+      // Precision vertices for F-22 Raptor silhouette
       const vertices = new Float32Array([
         // Fuselage / Nose
-        0, 5, 0,      // 0: Nose Tip
-        -1, 1, 0.5,   // 1: Cockpit L
-        1, 1, 0.5,    // 2: Cockpit R
-        0, 1, 0.8,    // 3: Cockpit Top
+        0, 5, 0,        // 0: Nose Tip
+        -0.8, 1, 0.4,   // 1: Cockpit L
+        0.8, 1, 0.4,    // 2: Cockpit R
+        0, 1.2, 0.7,    // 3: Cockpit Top
         
         // Wings
-        -4.5, -2, 0,  // 4: Left Wing Tip
-        4.5, -2, 0,   // 5: Right Wing Tip
-        -1.2, -4.5, 0,// 6: Left Aft Body
-        1.2, -4.5, 0, // 7: Right Aft Body
+        -4.5, -1.8, 0,  // 4: Left Wing Tip
+        4.5, -1.8, 0,   // 5: Right Wing Tip
+        -1.2, -4.5, 0,  // 6: Left Aft Body
+        1.2, -4.5, 0,   // 7: Right Aft Body
         
         // Stabilizers (Tails)
-        -2.2, -4.2, 2,// 8: Left Tail Top
-        2.2, -4.2, 2, // 9: Right Tail Top
+        -2.2, -4.2, 2.2,// 8: Left Tail Top
+        2.2, -4.2, 2.2, // 9: Right Tail Top
         -0.8, -4.5, 0.2, // 10: Left Tail Base
         0.8, -4.5, 0.2,  // 11: Right Tail Base
         
         // Engine Nozzles
         -0.5, -4.8, 0.1, // 12
         0.5, -4.8, 0.1,  // 13
-        0, -4.6, -0.3    // 14 Bottom
+        0, -4.6, -0.3,   // 14 Bottom
+        
+        // Underside detailing
+        0, -1, -0.5,    // 15: Center Belly
       ]);
 
       const indices = [
         // Nose/Cockpit
-        0, 1, 3,  0, 3, 2,  1, 6, 3,  2, 3, 7,
+        0, 1, 0, 2, 0, 3, 1, 3, 2, 3, 1, 2,
         // Wings
-        1, 4, 6,  2, 7, 5,
+        1, 4, 2, 5, 4, 6, 5, 7, 6, 7,
         // Tails
-        6, 8, 10, 7, 11, 9,
+        6, 10, 7, 11, 10, 8, 11, 9, 8, 9,
         // Rear/Engines
-        6, 12, 14, 7, 14, 13, 12, 13, 14
+        6, 12, 7, 13, 12, 13, 12, 14, 13, 14
       ];
 
       geometry.setAttribute('position', new THREE.BufferAttribute(vertices, 3));
       geometry.setIndex(indices);
-      geometry.computeVertexNormals();
+
+      // Create Gradient Colors based on Y position
+      const colors = [];
+      const color1 = new THREE.Color(0x3B82F6); // Blue
+      const color2 = new THREE.Color(0xffffff); // White
+      
+      for (let i = 0; i < vertices.length; i += 3) {
+        const y = vertices[i + 1];
+        const t = (y + 5) / 10; // Normalized Y
+        const mixedColor = new THREE.Color().lerpColors(color1, color2, t);
+        colors.push(mixedColor.r, mixedColor.g, mixedColor.b);
+      }
+      geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+
       return geometry;
     };
 
     const f22Geom = createF22Geometry();
 
-    // Material 1: Iridescent Solid
-    const bodyMaterial = new THREE.MeshStandardMaterial({
-      color: 0x3B82F6,
-      emissive: 0x1e3a8a,
-      emissiveIntensity: 0.5,
-      roughness: 0.1,
-      metalness: 0.9,
+    // Material: Thin Gradient Wireframe
+    const lineMaterial = new THREE.LineBasicMaterial({
+      vertexColors: true,
       transparent: true,
-      opacity: 0.8,
-      flatShading: true
+      opacity: 0.6,
+      linewidth: 1, // Note: WebGL implementation of linewidth is usually fixed at 1
     });
 
-    // Material 2: Technical Wireframe
-    const wireframeMaterial = new THREE.MeshBasicMaterial({
-      color: 0x60a5fa,
-      wireframe: true,
-      transparent: true,
-      opacity: 0.4
-    });
-
-    const mesh = new THREE.Mesh(f22Geom, bodyMaterial);
-    const wire = new THREE.Mesh(f22Geom, wireframeMaterial);
-    aircraft.add(mesh);
-    aircraft.add(wire);
+    const wireframe = new THREE.LineSegments(f22Geom, lineMaterial);
+    aircraft.add(wireframe);
 
     // Initial orientation: Pointing UP
     aircraft.rotation.x = -Math.PI * 0.05;
-
-    // --- Lighting ---
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.2);
-    scene.add(ambientLight);
-
-    const mainLight = new THREE.DirectionalLight(0xffffff, 2);
-    mainLight.position.set(5, 10, 5);
-    scene.add(mainLight);
-
-    const accentLight = new THREE.PointLight(0x3B82F6, 5, 20);
-    accentLight.position.set(-5, 5, 5);
-    scene.add(accentLight);
 
     // --- Animation & Interaction ---
     const handleResize = () => {
@@ -157,40 +146,47 @@ export function Aircraft3D() {
 
     // Click for Barrel Roll
     let isRolling = false;
-    let rollProgress = 0;
+    let rollStartTime = 0;
+    const duration = 1200; // ms
+
     const handleMouseClick = () => {
       if (!isRolling) {
         isRolling = true;
-        rollProgress = 0;
+        rollStartTime = performance.now();
       }
     };
     containerRef.current.addEventListener('click', handleMouseClick);
 
     const clock = new THREE.Clock();
-    const animate = () => {
+    const animate = (time: number) => {
       const elapsedTime = clock.getElapsedTime();
       
       if (aircraftRef.current) {
-        // Idle Hover (Sine Wave)
-        aircraftRef.current.position.y = Math.sin(elapsedTime * 1.5) * 0.3;
-        aircraftRef.current.rotation.z = Math.sin(elapsedTime * 1.2) * 0.05;
+        // Idle Hover (Aerodynamic Sine)
+        aircraftRef.current.position.y = Math.sin(elapsedTime * 1.2) * 0.2;
+        aircraftRef.current.rotation.z = Math.sin(elapsedTime * 0.8) * 0.03;
 
-        // Mouse Parallax (Follow cursor)
-        const targetRotX = -Math.PI * 0.05 + (mouseY * 0.5);
-        const targetRotY = mouseX * 0.8;
+        // Mouse Parallax
+        const targetRotX = -Math.PI * 0.05 + (mouseY * 0.3);
+        const targetRotY = mouseX * 0.5;
         
         aircraftRef.current.rotation.x = THREE.MathUtils.lerp(aircraftRef.current.rotation.x, targetRotX, 0.05);
         aircraftRef.current.rotation.y = THREE.MathUtils.lerp(aircraftRef.current.rotation.y, targetRotY, 0.05);
 
-        // Barrel Roll Interaction
+        // Barrel Roll Interaction (Immutable fix)
         if (isRolling) {
-          rollProgress += 0.02;
-          const t = rollProgress < 0.5 ? 8 * Math.pow(rollProgress, 4) : 1 - Math.pow(-2 * rollProgress + 2, 4) / 2;
-          aircraftRef.current.rotation.y += t * Math.PI * 2;
+          const elapsed = time - rollStartTime;
+          const progress = Math.min(elapsed / duration, 1);
           
-          if (rollProgress >= 1) {
+          // Easing function (Quintic)
+          const p = progress < 0.5 
+            ? 16 * progress * progress * progress * progress * progress 
+            : 1 - Math.pow(-2 * progress + 2, 5) / 2;
+
+          aircraftRef.current.rotation.y += p * Math.PI * 2;
+          
+          if (progress >= 1) {
             isRolling = false;
-            rollProgress = 0;
           }
         }
       }
@@ -200,7 +196,7 @@ export function Aircraft3D() {
       }
       requestRef.current = requestAnimationFrame(animate);
     };
-    animate();
+    requestRef.current = requestAnimationFrame(animate);
 
     return () => {
       window.removeEventListener('resize', handleResize);
@@ -215,8 +211,8 @@ export function Aircraft3D() {
     <div className="relative w-full h-full flex items-center justify-center">
       <div ref={containerRef} className="w-full h-full cursor-pointer" />
       <div className="absolute inset-0 pointer-events-none border border-primary/5 rounded-[12px]">
-        <div className="absolute top-4 left-4 font-mono text-[10px] text-primary/30 uppercase tracking-widest">
-          SYSTEM: F22_RAPTOR_STEALTH_CORE
+        <div className="absolute top-4 left-4 font-mono text-[9px] text-primary/40 uppercase tracking-[0.3em]">
+          SYSTEM_CORE: STEALTH_VECTOR_V2
         </div>
       </div>
     </div>
