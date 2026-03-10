@@ -27,7 +27,7 @@ export function AircraftDesegmentation() {
       angle: (skill.angleOffset * Math.PI) / 180,
       speed: 0.0015 + Math.random() * 0.001,
       distanceX: 350 + Math.random() * 80,
-      distanceY: 120 + Math.random() * 40,
+      distanceY: 150 + Math.random() * 40,
     }));
 
     const animate = () => {
@@ -51,8 +51,8 @@ export function AircraftDesegmentation() {
 
         // Depth effects
         const scale = 1 + (z * 0.25); 
-        const opacity = z > 0 ? 1 : 0.15; // Pass behind sun (dim heavily)
-        const zIndex = z > 0 ? 10 : 1; // Physics-based Z-index
+        const opacity = z > 0 ? 1 : 0.15; // Pass behind aircraft (dim heavily)
+        const zIndex = z > 0 ? 20 : 1; // Physics-based Z-index (20 to be above Three.js canvas)
 
         badge.style.transform = `translate(${finalX}px, ${finalY}px) scale(${scale})`;
         badge.style.opacity = opacity.toString();
@@ -70,20 +70,20 @@ export function AircraftDesegmentation() {
   }, []);
 
   return (
-    <section id="engineering" className="py-32 px-6 relative overflow-hidden bg-black">
+    <section id="engineering" className="py-32 px-6 relative overflow-hidden bg-black border-y border-white/5">
       <div className="section-container">
         <div className="mb-24 space-y-6 text-center">
-          <div className="tech-label opacity-40 text-white/40 font-mono text-[10px]">Stellar Core // Knowledge_System</div>
+          <div className="tech-label opacity-40 text-white/40 font-mono text-[10px]">Stealth Core // Technical_Desegmentation</div>
           <h2 className="text-5xl md:text-8xl font-headline font-bold tracking-[-0.05em] text-white">
-            ANALYTICAL <br /><span className="text-primary italic font-light">SYSTEM</span>
+            STEALTH <br /><span className="text-primary italic font-light">ANALYTICS</span>
           </h2>
           <p className="text-white/40 max-w-2xl mx-auto text-lg font-light leading-relaxed">
-            The core engine of strategic insight. Competencies orbit the textured analytical sun in a synchronized gravitational data field.
+            Technical competencies orbit the F-22 Raptor stealth core in a synchronized gravitational data field, representing the fusion of aerospace precision and analytical rigor.
           </p>
         </div>
 
         <div className="relative aspect-square lg:aspect-[16/9] w-full border border-white/[0.05] bg-white/[0.01] overflow-hidden flex items-center justify-center p-8 rounded-[12px]">
-          {/* 3D Sun Layer */}
+          {/* 3D Aircraft Layer */}
           <div className="absolute inset-0 z-10">
             <Aircraft3D />
           </div>

@@ -5,8 +5,9 @@ import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 
 /**
- * @fileOverview Hyper-realistic Textured Sun centerpiece.
- * Features: High-res texture mapping, emissive glow, atmospheric corona, and integrated stellar lighting.
+ * @fileOverview Hyper-realistic 3D F-22 Raptor Stealth Centerpiece.
+ * Features: Faceted stealth geometry, iridescent gradient materials, 
+ * wireframe technical overlay, and physics-based hovering.
  */
 
 export function Aircraft3D() {
@@ -14,9 +15,7 @@ export function Aircraft3D() {
   const rendererRef = useRef<THREE.WebGLRenderer | null>(null);
   const sceneRef = useRef<THREE.Scene | null>(null);
   const cameraRef = useRef<THREE.PerspectiveCamera | null>(null);
-  const sunGroupRef = useRef<THREE.Group | null>(null);
-  const sunCoreRef = useRef<THREE.Mesh | null>(null);
-  const sunGlowRef = useRef<THREE.Mesh | null>(null);
+  const aircraftRef = useRef<THREE.Group | null>(null);
   const requestRef = useRef<number>(null);
 
   useEffect(() => {
@@ -32,7 +31,7 @@ export function Aircraft3D() {
       0.1, 
       1000
     );
-    camera.position.z = 16;
+    camera.position.z = 15;
     cameraRef.current = camera;
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -41,69 +40,99 @@ export function Aircraft3D() {
     containerRef.current.appendChild(renderer.domElement);
     rendererRef.current = renderer;
 
-    // --- Solar System Group ---
-    const solarSystem = new THREE.Group();
-    scene.add(solarSystem);
-    sunGroupRef.current = solarSystem;
+    // --- Aircraft Construction (Procedural F-22 Shape) ---
+    const aircraft = new THREE.Group();
+    scene.add(aircraft);
+    aircraftRef.current = aircraft;
 
-    // --- 1. Immediate Sun Core (Fallback) ---
-    // We create the sun immediately with a solid color so it's visible while textures load
-    const sunGeometry = new THREE.SphereGeometry(3, 64, 64);
-    const sunMaterial = new THREE.MeshStandardMaterial({
-      color: 0xffaa00,
-      emissive: 0xff4400,
-      emissiveIntensity: 2,
-      roughness: 1,
-      metalness: 0
-    });
-    
-    const sunCore = new THREE.Mesh(sunGeometry, sunMaterial);
-    solarSystem.add(sunCore);
-    sunCoreRef.current = sunCore;
+    // Create custom geometry for F-22 silhouette
+    const createF22Geometry = () => {
+      const geometry = new THREE.BufferGeometry();
+      
+      // Basic Faceted Points for F-22 Raptor
+      const vertices = new Float32Array([
+        // Fuselage / Nose
+        0, 5, 0,      // 0: Nose Tip
+        -1, 1, 0.5,   // 1: Cockpit L
+        1, 1, 0.5,    // 2: Cockpit R
+        0, 1, 0.8,    // 3: Cockpit Top
+        
+        // Wings
+        -4.5, -2, 0,  // 4: Left Wing Tip
+        4.5, -2, 0,   // 5: Right Wing Tip
+        -1.2, -4.5, 0,// 6: Left Aft Body
+        1.2, -4.5, 0, // 7: Right Aft Body
+        
+        // Stabilizers (Tails)
+        -2.2, -4.2, 2,// 8: Left Tail Top
+        2.2, -4.2, 2, // 9: Right Tail Top
+        -0.8, -4.5, 0.2, // 10: Left Tail Base
+        0.8, -4.5, 0.2,  // 11: Right Tail Base
+        
+        // Engine Nozzles
+        -0.5, -4.8, 0.1, // 12
+        0.5, -4.8, 0.1,  // 13
+        0, -4.6, -0.3    // 14 Bottom
+      ]);
 
-    // --- 2. Atmospheric Corona (The Glow) ---
-    const glowGeometry = new THREE.SphereGeometry(3.4, 64, 64);
-    const glowMaterial = new THREE.MeshBasicMaterial({
-      color: 0xff3300, 
+      const indices = [
+        // Nose/Cockpit
+        0, 1, 3,  0, 3, 2,  1, 6, 3,  2, 3, 7,
+        // Wings
+        1, 4, 6,  2, 7, 5,
+        // Tails
+        6, 8, 10, 7, 11, 9,
+        // Rear/Engines
+        6, 12, 14, 7, 14, 13, 12, 13, 14
+      ];
+
+      geometry.setAttribute('position', new THREE.BufferAttribute(vertices, 3));
+      geometry.setIndex(indices);
+      geometry.computeVertexNormals();
+      return geometry;
+    };
+
+    const f22Geom = createF22Geometry();
+
+    // Material 1: Iridescent Solid
+    const bodyMaterial = new THREE.MeshStandardMaterial({
+      color: 0x3B82F6,
+      emissive: 0x1e3a8a,
+      emissiveIntensity: 0.5,
+      roughness: 0.1,
+      metalness: 0.9,
       transparent: true,
-      opacity: 0.25,
-      blending: THREE.AdditiveBlending,
-      side: THREE.BackSide
+      opacity: 0.8,
+      flatShading: true
     });
-    
-    const sunGlow = new THREE.Mesh(glowGeometry, glowMaterial);
-    solarSystem.add(sunGlow);
-    sunGlowRef.current = sunGlow;
 
-    // --- 3. Async Texture Loading ---
-    const textureLoader = new THREE.TextureLoader();
-    // Using a reliable Sun texture
-    const sunTextureUrl = "https://raw.githubusercontent.com/mrdoob/three.js/master/examples/textures/planets/sun.jpg";
-    
-    textureLoader.load(
-      sunTextureUrl, 
-      (sunTexture) => {
-        if (sunCore.material instanceof THREE.MeshStandardMaterial) {
-          sunCore.material.map = sunTexture;
-          sunCore.material.emissiveMap = sunTexture;
-          sunCore.material.emissive = new THREE.Color(0xffffff); // Allow texture colors to glow
-          sunCore.material.needsUpdate = true;
-        }
-      },
-      undefined,
-      (err) => {
-        console.warn("Sun texture failed to load, using procedural fallback.", err);
-      }
-    );
+    // Material 2: Technical Wireframe
+    const wireframeMaterial = new THREE.MeshBasicMaterial({
+      color: 0x60a5fa,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.4
+    });
 
-    // --- 4. Lighting ---
-    // Intense central point light
-    const sunLight = new THREE.PointLight(0xffaa00, 5, 50);
-    solarSystem.add(sunLight);
+    const mesh = new THREE.Mesh(f22Geom, bodyMaterial);
+    const wire = new THREE.Mesh(f22Geom, wireframeMaterial);
+    aircraft.add(mesh);
+    aircraft.add(wire);
 
-    // Subtle ambient light to fill shadows
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.1);
+    // Initial orientation: Pointing UP
+    aircraft.rotation.x = -Math.PI * 0.05;
+
+    // --- Lighting ---
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.2);
     scene.add(ambientLight);
+
+    const mainLight = new THREE.DirectionalLight(0xffffff, 2);
+    mainLight.position.set(5, 10, 5);
+    scene.add(mainLight);
+
+    const accentLight = new THREE.PointLight(0x3B82F6, 5, 20);
+    accentLight.position.set(-5, 5, 5);
+    scene.add(accentLight);
 
     // --- Animation & Interaction ---
     const handleResize = () => {
@@ -117,20 +146,53 @@ export function Aircraft3D() {
 
     window.addEventListener('resize', handleResize);
 
+    // Mouse movement for parallax
+    let mouseX = 0;
+    let mouseY = 0;
+    const handleMouseMove = (e: MouseEvent) => {
+      mouseX = (e.clientX / window.innerWidth) - 0.5;
+      mouseY = (e.clientY / window.innerHeight) - 0.5;
+    };
+    window.addEventListener('mousemove', handleMouseMove);
+
+    // Click for Barrel Roll
+    let isRolling = false;
+    let rollProgress = 0;
+    const handleMouseClick = () => {
+      if (!isRolling) {
+        isRolling = true;
+        rollProgress = 0;
+      }
+    };
+    containerRef.current.addEventListener('click', handleMouseClick);
+
     const clock = new THREE.Clock();
     const animate = () => {
       const elapsedTime = clock.getElapsedTime();
       
-      // Rotate core slowly
-      if (sunCoreRef.current) {
-        sunCoreRef.current.rotation.y = elapsedTime * 0.15;
-        sunCoreRef.current.rotation.x = Math.sin(elapsedTime * 0.1) * 0.05;
-      }
+      if (aircraftRef.current) {
+        // Idle Hover (Sine Wave)
+        aircraftRef.current.position.y = Math.sin(elapsedTime * 1.5) * 0.3;
+        aircraftRef.current.rotation.z = Math.sin(elapsedTime * 1.2) * 0.05;
 
-      // Pulse the corona slightly
-      if (sunGlowRef.current) {
-        const pulse = 1 + Math.sin(elapsedTime * 1.5) * 0.02;
-        sunGlowRef.current.scale.set(pulse, pulse, pulse);
+        // Mouse Parallax (Follow cursor)
+        const targetRotX = -Math.PI * 0.05 + (mouseY * 0.5);
+        const targetRotY = mouseX * 0.8;
+        
+        aircraftRef.current.rotation.x = THREE.MathUtils.lerp(aircraftRef.current.rotation.x, targetRotX, 0.05);
+        aircraftRef.current.rotation.y = THREE.MathUtils.lerp(aircraftRef.current.rotation.y, targetRotY, 0.05);
+
+        // Barrel Roll Interaction
+        if (isRolling) {
+          rollProgress += 0.02;
+          const t = rollProgress < 0.5 ? 8 * Math.pow(rollProgress, 4) : 1 - Math.pow(-2 * rollProgress + 2, 4) / 2;
+          aircraftRef.current.rotation.y += t * Math.PI * 2;
+          
+          if (rollProgress >= 1) {
+            isRolling = false;
+            rollProgress = 0;
+          }
+        }
       }
 
       if (rendererRef.current && sceneRef.current && cameraRef.current) {
@@ -142,6 +204,8 @@ export function Aircraft3D() {
 
     return () => {
       window.removeEventListener('resize', handleResize);
+      window.removeEventListener('mousemove', handleMouseMove);
+      if (containerRef.current) containerRef.current.removeEventListener('click', handleMouseClick);
       if (requestRef.current) cancelAnimationFrame(requestRef.current);
       if (rendererRef.current) rendererRef.current.dispose();
     };
@@ -149,10 +213,10 @@ export function Aircraft3D() {
 
   return (
     <div className="relative w-full h-full flex items-center justify-center">
-      <div ref={containerRef} className="w-full h-full cursor-default" />
+      <div ref={containerRef} className="w-full h-full cursor-pointer" />
       <div className="absolute inset-0 pointer-events-none border border-primary/5 rounded-[12px]">
         <div className="absolute top-4 left-4 font-mono text-[10px] text-primary/30 uppercase tracking-widest">
-          SYSTEM: STELLAR_ENGINE_V2_STABLE
+          SYSTEM: F22_RAPTOR_STEALTH_CORE
         </div>
       </div>
     </div>
