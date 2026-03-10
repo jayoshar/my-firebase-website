@@ -37,7 +37,7 @@ export function IdentityProfile() {
                 initial={{ y: 50 }}
                 whileInView={{ y: 0 }}
                 transition={{ duration: 0.8, delay: 0.6 }}
-                className="text-2xl md:text-5xl font-light text-white/90 leading-[1.3] tracking-tight"
+                className="text-2xl md:text-5xl font-light text-white/90 leading-[1.6] tracking-tight"
               >
                 Turning <span className="relative inline-block text-white font-medium italic group px-1">
                   complexity
