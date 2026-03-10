@@ -4,8 +4,8 @@ import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 
 /**
- * @fileOverview High-fidelity Realistic Gradient Outline F-22 Raptor.
- * Features: Precision stealth geometry, vertex-color gradient, 
+ * @fileOverview High-fidelity Realistic Holographic Gradient F-22 Raptor.
+ * Features: Precision stealth geometry, multi-stop spectrum gradient, 
  * and physics-based hovering/interaction.
  */
 
@@ -91,14 +91,27 @@ export function Aircraft3D() {
       geometry.setAttribute('position', new THREE.BufferAttribute(vertices, 3));
       geometry.setIndex(indices);
 
+      // Multi-stop "Holographic" Gradient Colors
       const colors = [];
-      const colorStart = new THREE.Color(0x3B82F6); 
-      const colorEnd = new THREE.Color(0xffffff);   
+      const color1 = new THREE.Color(0x00f2ff); // Cyan
+      const color2 = new THREE.Color(0x3B82F6); // Blue
+      const color3 = new THREE.Color(0x8b5cf6); // Purple
+      const color4 = new THREE.Color(0xf43f5e); // Rose/Pink
       
       for (let i = 0; i < vertices.length; i += 3) {
         const y = vertices[i + 1];
-        const t = THREE.MathUtils.clamp((y + 6) / 12, 0, 1);
-        const mixedColor = new THREE.Color().lerpColors(colorStart, colorEnd, t);
+        // Normalize Y from [-5.5, 6] to [0, 1]
+        const t = THREE.MathUtils.clamp((y + 5.5) / 11.5, 0, 1);
+        
+        const mixedColor = new THREE.Color();
+        if (t < 0.33) {
+          mixedColor.lerpColors(color4, color3, t / 0.33);
+        } else if (t < 0.66) {
+          mixedColor.lerpColors(color3, color2, (t - 0.33) / 0.33);
+        } else {
+          mixedColor.lerpColors(color2, color1, (t - 0.66) / 0.34);
+        }
+        
         colors.push(mixedColor.r, mixedColor.g, mixedColor.b);
       }
       geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
@@ -108,20 +121,34 @@ export function Aircraft3D() {
 
     const f22Geom = createF22Geometry();
 
+    // Line Material with High Visibility and Vertex Colors
     const lineMaterial = new THREE.LineBasicMaterial({
       vertexColors: true,
       transparent: true,
-      opacity: 0.7,
-      linewidth: 1, 
+      opacity: 0.9,
+      linewidth: 2, 
     });
 
     const wireframe = new THREE.LineSegments(f22Geom, lineMaterial);
     aircraft.add(wireframe);
 
-    const meshMaterial = new THREE.MeshBasicMaterial({
-      color: 0x3B82F6,
+    // Add a secondary "Glow" wireframe (slightly thicker, lower opacity)
+    const glowMaterial = new THREE.LineBasicMaterial({
+      vertexColors: true,
       transparent: true,
-      opacity: 0.03,
+      opacity: 0.3,
+      linewidth: 4,
+      blending: THREE.AdditiveBlending
+    });
+    const glowWireframe = new THREE.LineSegments(f22Geom, glowMaterial);
+    glowWireframe.scale.set(1.02, 1.02, 1.02);
+    aircraft.add(glowWireframe);
+
+    // Add a volumetric skin with extremely low opacity to catch lighting
+    const meshMaterial = new THREE.MeshBasicMaterial({
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.05,
       side: THREE.DoubleSide
     });
     const skin = new THREE.Mesh(f22Geom, meshMaterial);
@@ -180,7 +207,7 @@ export function Aircraft3D() {
           const elapsed = time - rollStartTime;
           const progress = Math.min(elapsed / duration, 1);
           
-          // Optimized Quintic Easing for zero jitter
+          // Immutable Easing (No const reassignment)
           const p = progress < 0.5 
             ? 16 * Math.pow(progress, 5) 
             : 1 - Math.pow(-2 * progress + 2, 5) / 2;
@@ -216,8 +243,8 @@ export function Aircraft3D() {
     <div className="relative w-full h-full flex items-center justify-center">
       <div ref={containerRef} className="w-full h-full cursor-pointer" />
       <div className="absolute inset-0 pointer-events-none border border-primary/5 rounded-[12px]">
-        <div className="absolute top-4 left-4 font-mono text-[9px] text-primary/40 uppercase tracking-[0.3em]">
-          SYSTEM_CORE: STEALTH_VECTOR_V3
+        <div className="absolute top-4 left-4 font-mono text-[9px] text-primary/60 uppercase tracking-[0.3em]">
+          SYSTEM_CORE: SPECTRUM_STEALTH_V4
         </div>
       </div>
     </div>
