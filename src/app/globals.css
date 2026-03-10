@@ -35,7 +35,7 @@
 
   body {
     @apply bg-background text-foreground antialiased selection:bg-primary selection:text-white;
-    background-color: #0A0A0A;
+    background-color: #050505;
     font-family: 'Inter', sans-serif;
     overflow-x: hidden;
   }
@@ -47,9 +47,15 @@
 }
 
 @layer components {
-  /* Elite Glassmorphism */
-  .luxury-glass {
-    @apply bg-card/40 backdrop-blur-2xl border border-white/10 rounded-[12px] transition-all duration-500 hover:border-primary/30;
+  /* Liquid Glass Effect */
+  .liquid-glass {
+    @apply bg-white/[0.03] backdrop-blur-[24px] border border-white/[0.08] shadow-[0_8px_32px_0_rgba(0,0,0,0.37)];
+    transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .liquid-glass:hover {
+    @apply border-primary/30 bg-white/[0.05];
+    box-shadow: 0 8px 32px 0 rgba(59, 130, 246, 0.15);
   }
 
   .section-container {
@@ -115,7 +121,7 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #0A0A0A;
+  background: #050505;
 }
 
 ::-webkit-scrollbar-thumb {

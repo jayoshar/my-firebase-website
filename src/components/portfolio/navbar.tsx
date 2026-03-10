@@ -16,7 +16,7 @@ export function Navbar() {
   };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-[#0A0A0A]/80 backdrop-blur-xl border-b border-white/5 h-20 flex items-center">
+    <nav className="fixed top-0 left-0 right-0 z-50 liquid-glass h-20 flex items-center border-b-0">
       <div className="section-container flex items-center justify-between">
         <motion.a 
           href="#home"
@@ -42,7 +42,7 @@ export function Navbar() {
             ))}
           </div>
 
-          <div className="flex items-center gap-3 px-4 py-1.5 rounded-full border border-primary/20 bg-primary/5">
+          <div className="flex items-center gap-3 px-4 py-1.5 rounded-full border border-primary/20 bg-primary/10 backdrop-blur-md">
             <div className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
             <span className="font-mono text-[9px] text-primary tracking-widest font-bold uppercase">Live</span>
           </div>

@@ -28,7 +28,7 @@ const PROJECTS = [
 
 export function StrategicOutput() {
   return (
-    <section id="analyses" className="py-32 bg-[#0A0A0A] relative border-y border-white/5">
+    <section id="analyses" className="py-32 bg-[#050505] relative border-y border-white/5">
       <div className="section-container">
         <div className="mb-20 space-y-6">
           <p className="font-mono text-[10px] text-primary tracking-[0.5em] uppercase">STRATEGIC OUTPUT</p>
@@ -40,7 +40,6 @@ export function StrategicOutput() {
           </p>
         </div>
 
-        {/* Bulletproof Grid Alignment */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {PROJECTS.map((project, idx) => (
             <motion.div
@@ -53,10 +52,10 @@ export function StrategicOutput() {
               onTouchStart={() => Haptics.lightTap()}
               className="haptic-hover"
             >
-              <InteractiveCard className="luxury-glass p-8 flex flex-col justify-between h-full min-h-[440px] group">
+              <InteractiveCard className="liquid-glass p-8 flex flex-col justify-between h-full min-h-[440px] group border-0 rounded-[12px]">
                 <div className="space-y-6 relative z-20">
                   <div className="flex justify-between items-start">
-                    <Badge variant="outline" className="border-primary/20 bg-primary/5 text-primary text-[10px] font-mono tracking-widest px-4 py-1 rounded-none uppercase">
+                    <Badge variant="outline" className="border-primary/20 bg-primary/10 text-primary text-[10px] font-mono tracking-widest px-4 py-1 rounded-none uppercase backdrop-blur-md">
                       {project.metric}
                     </Badge>
                   </div>
