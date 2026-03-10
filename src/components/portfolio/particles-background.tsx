@@ -91,8 +91,6 @@ export function ParticlesBackground() {
       const target = e.target as HTMLElement;
       const isInteractive = target.closest('button, a, canvas, .haptic-click, .interactive-target');
       
-      // We check the specific F-22 canvas container separately if needed, 
-      // but usually any canvas interaction here should be ignored if it's the Raptor.
       if (isInteractive && !target.classList.contains('z-0')) return;
 
       const rect = canvas.getBoundingClientRect();
@@ -129,13 +127,15 @@ export function ParticlesBackground() {
       nexusPoints.current = nexusPoints.current.filter(point => {
         const elapsed = now - point.startTime;
         const duration = 1200;
-        const progress = elapsed / duration;
+        let progress = elapsed / duration;
 
+        // Handle jitter and completion boundaries
         if (progress >= 1) return false;
+        if (progress < 0) return true; // Hold until startTime is reached
 
         const ease = 1 - Math.pow(1 - progress, 4); // Quintic Out
-        const radius = point.maxRadius * ease;
-        const opacity = 1 - progress;
+        const radius = Math.max(0.1, point.maxRadius * ease);
+        const opacity = Math.max(0, 1 - progress);
 
         ctx.strokeStyle = `rgba(${point.color}, ${opacity * 0.4})`;
         ctx.lineWidth = 1;
@@ -147,10 +147,13 @@ export function ParticlesBackground() {
 
         // Secondary Delayed Ring
         if (progress > 0.1) {
-          const innerEase = 1 - Math.pow(1 - (progress - 0.1) / 0.9, 4);
+          const innerProgress = (progress - 0.1) / 0.9;
+          const innerEase = 1 - Math.pow(1 - innerProgress, 4);
+          const innerRadius = Math.max(0.1, radius * 0.7 * innerEase);
+          
           ctx.strokeStyle = `rgba(${point.color}, ${opacity * 0.2})`;
           ctx.beginPath();
-          ctx.arc(point.x, point.y, radius * 0.7 * innerEase, 0, Math.PI * 2);
+          ctx.arc(point.x, point.y, innerRadius, 0, Math.PI * 2);
           ctx.stroke();
         }
 
@@ -169,7 +172,7 @@ export function ParticlesBackground() {
 
         if (p.life <= 0) return false;
 
-        ctx.fillStyle = `rgba(59, 130, 246, ${p.alpha})`;
+        ctx.fillStyle = `rgba(59, 130, 246, ${Math.max(0, p.alpha)})`;
         ctx.beginPath();
         ctx.arc(p.x, p.y, 1, 0, Math.PI * 2);
         ctx.fill();
@@ -198,7 +201,6 @@ export function ParticlesBackground() {
     };
 
     const animate = (time: number) => {
-      // Use a slightly lighter clear to prevent pure black smear
       ctx.fillStyle = "#050505";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       
