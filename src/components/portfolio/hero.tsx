@@ -12,10 +12,22 @@ export function Hero() {
   const [isDeleting, setIsDeleting] = useState(false);
   const [loopNum, setLoopNum] = useState(0);
   const [typingSpeed, setTypingSpeed] = useState(150);
+  const [isAnimationComplete, setIsAnimationComplete] = useState(false);
 
   const phrases = ["Data Analyst", "Statistical Modeler", "Data Storyteller"];
 
   useEffect(() => {
+    // Delay typing start until the main "Drop Down" animation is well underway
+    const startTimeout = setTimeout(() => {
+      setIsAnimationComplete(true);
+    }, 1200);
+
+    return () => clearTimeout(startTimeout);
+  }, []);
+
+  useEffect(() => {
+    if (!isAnimationComplete) return;
+
     const handleTyping = () => {
       const i = loopNum % phrases.length;
       const fullText = phrases[i];
@@ -38,7 +50,7 @@ export function Hero() {
 
     const timer = setTimeout(handleTyping, typingSpeed);
     return () => clearTimeout(timer);
-  }, [text, isDeleting, loopNum, typingSpeed]);
+  }, [text, isDeleting, loopNum, typingSpeed, isAnimationComplete]);
 
   const handleCTA = () => {
     Haptics.solidClick();
@@ -51,9 +63,13 @@ export function Hero() {
     >
       <div className="section-container relative z-10 text-center flex flex-col items-center gap-10">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: -80 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ 
+            duration: 1.4, 
+            ease: [0.22, 1, 0.36, 1],
+            delay: 0.3 // Slight delay so the background settles first
+          }}
           className="space-y-4"
         >
           <p className="text-primary font-mono text-sm tracking-[0.4em] uppercase opacity-80">Hello, I'm</p>
@@ -68,10 +84,10 @@ export function Hero() {
         </motion.div>
 
         <motion.div 
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-col sm:flex-row gap-6 justify-center w-full max-w-xl"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 1.2, ease: [0.22, 1, 0.36, 1] }}
+          className="flex flex-col sm:flex-row gap-8 justify-center w-full max-w-xl"
         >
           <MagneticButton className="flex-1">
             <Button 
@@ -98,11 +114,10 @@ export function Hero() {
         </motion.div>
       </div>
 
-      {/* Elite Scroll Indicator - Redesigned & Functional */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1.5, duration: 1 }}
+        transition={{ delay: 2.2, duration: 1 }}
         className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20"
       >
         <a 
