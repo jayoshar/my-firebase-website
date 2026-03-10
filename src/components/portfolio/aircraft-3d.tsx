@@ -7,6 +7,7 @@ import * as THREE from 'three';
  * @fileOverview High-fidelity Realistic Holographic Gradient F-22 Raptor.
  * Features: Precision stealth geometry, multi-stop spectrum gradient, 
  * and physics-based hovering/interaction.
+ * Added: Triple-tap "Overdrive" detection.
  */
 
 export function Aircraft3D() {
@@ -16,6 +17,11 @@ export function Aircraft3D() {
   const cameraRef = useRef<THREE.PerspectiveCamera | null>(null);
   const aircraftRef = useRef<THREE.Group | null>(null);
   const requestRef = useRef<number>(null);
+
+  // Triple-tap state
+  const clickCountRef = useRef(0);
+  const lastClickTimeRef = useRef(0);
+  const rollRotationsRef = useRef(1);
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -44,7 +50,6 @@ export function Aircraft3D() {
     scene.add(aircraft);
     aircraftRef.current = aircraft;
 
-    // High-fidelity vertices for a realistic F-22 Raptor silhouette
     const createF22Geometry = () => {
       const geometry = new THREE.BufferGeometry();
       
@@ -91,7 +96,6 @@ export function Aircraft3D() {
       geometry.setAttribute('position', new THREE.BufferAttribute(vertices, 3));
       geometry.setIndex(indices);
 
-      // Multi-stop "Holographic" Gradient Colors
       const colors = [];
       const color1 = new THREE.Color(0x00f2ff); // Cyan
       const color2 = new THREE.Color(0x3B82F6); // Blue
@@ -100,7 +104,6 @@ export function Aircraft3D() {
       
       for (let i = 0; i < vertices.length; i += 3) {
         const y = vertices[i + 1];
-        // Normalize Y from [-5.5, 6] to [0, 1]
         const t = THREE.MathUtils.clamp((y + 5.5) / 11.5, 0, 1);
         
         const mixedColor = new THREE.Color();
@@ -121,30 +124,25 @@ export function Aircraft3D() {
 
     const f22Geom = createF22Geometry();
 
-    // Line Material with High Visibility and Vertex Colors
     const lineMaterial = new THREE.LineBasicMaterial({
       vertexColors: true,
       transparent: true,
       opacity: 0.9,
-      linewidth: 2, 
     });
 
     const wireframe = new THREE.LineSegments(f22Geom, lineMaterial);
     aircraft.add(wireframe);
 
-    // Add a secondary "Glow" wireframe (slightly thicker, lower opacity)
     const glowMaterial = new THREE.LineBasicMaterial({
       vertexColors: true,
       transparent: true,
       opacity: 0.3,
-      linewidth: 4,
       blending: THREE.AdditiveBlending
     });
     const glowWireframe = new THREE.LineSegments(f22Geom, glowMaterial);
     glowWireframe.scale.set(1.02, 1.02, 1.02);
     aircraft.add(glowWireframe);
 
-    // Add a volumetric skin with extremely low opacity to catch lighting
     const meshMaterial = new THREE.MeshBasicMaterial({
       vertexColors: true,
       transparent: true,
@@ -178,15 +176,48 @@ export function Aircraft3D() {
 
     let isRolling = false;
     let rollStartTime = 0;
-    const duration = 950; // Accelerated duration (Effortless speed)
+    let rollDuration = 950;
 
     const handleMouseClick = () => {
-      if (!isRolling) {
-        isRolling = true;
-        rollStartTime = performance.now();
-        window.dispatchEvent(new CustomEvent('aircraft-roll', { detail: { duration } }));
+      const now = performance.now();
+      const timeDiff = now - lastClickTimeRef.current;
+      
+      if (timeDiff < 400) {
+        clickCountRef.current++;
+      } else {
+        clickCountRef.current = 1;
+      }
+      lastClickTimeRef.current = now;
+
+      if (clickCountRef.current === 3) {
+        // OVERDRIVE MODE
+        if (!isRolling) {
+          isRolling = true;
+          rollStartTime = performance.now();
+          rollDuration = 3500;
+          rollRotationsRef.current = 10;
+          window.dispatchEvent(new CustomEvent('aircraft-roll', { 
+            detail: { duration: rollDuration, multiplier: 65 } 
+          }));
+          clickCountRef.current = 0; // Reset
+        }
+      } else if (clickCountRef.current === 1) {
+        // Standard Roll (Delayed slightly to check for double/triple)
+        setTimeout(() => {
+          if (clickCountRef.current === 1 && !isRolling) {
+            isRolling = true;
+            rollStartTime = performance.now();
+            rollDuration = 950;
+            rollRotationsRef.current = 1;
+            window.dispatchEvent(new CustomEvent('aircraft-roll', { 
+              detail: { duration: rollDuration, multiplier: 18 } 
+            }));
+            clickCountRef.current = 0;
+          }
+        }, 250);
       }
     };
+    
     containerRef.current.addEventListener('click', handleMouseClick);
 
     const clock = new THREE.Clock();
@@ -194,7 +225,6 @@ export function Aircraft3D() {
       const elapsedTime = clock.getElapsedTime();
       
       if (aircraftRef.current) {
-        // Idle Hover (Fluid Aerodynamics)
         aircraftRef.current.position.y = Math.sin(elapsedTime * 1.5) * 0.25;
         aircraftRef.current.rotation.z = Math.sin(elapsedTime * 1.1) * 0.04;
 
@@ -205,17 +235,18 @@ export function Aircraft3D() {
 
         if (isRolling) {
           const elapsed = time - rollStartTime;
-          const progress = Math.min(elapsed / duration, 1);
+          const progress = Math.min(elapsed / rollDuration, 1);
           
-          // Immutable Easing (No const reassignment)
+          // Quintic Easing for smooth high-speed transition
           const p = progress < 0.5 
             ? 16 * Math.pow(progress, 5) 
             : 1 - Math.pow(-2 * progress + 2, 5) / 2;
 
-          targetRotY = baseRotY + (p * Math.PI * 2);
+          targetRotY = baseRotY + (p * Math.PI * 2 * rollRotationsRef.current);
           
           if (progress >= 1) {
             isRolling = false;
+            rollRotationsRef.current = 1;
           }
         }
 
@@ -244,7 +275,7 @@ export function Aircraft3D() {
       <div ref={containerRef} className="w-full h-full cursor-pointer" />
       <div className="absolute inset-0 pointer-events-none border border-primary/5 rounded-[12px]">
         <div className="absolute top-4 left-4 font-mono text-[9px] text-primary/60 uppercase tracking-[0.3em]">
-          SYSTEM_CORE: SPECTRUM_STEALTH_V4
+          SYSTEM_CORE: SPECTRUM_STEALTH_V5
         </div>
       </div>
     </div>

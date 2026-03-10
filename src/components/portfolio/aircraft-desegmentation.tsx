@@ -18,11 +18,11 @@ export function AircraftDesegmentation() {
   const orbitDataRef = useRef<any[]>([]);
   const rollStartTimeRef = useRef<number>(0);
   const rollDurationRef = useRef<number>(950);
+  const rollMultiplierRef = useRef<number>(18);
 
   useEffect(() => {
     setMounted(true);
 
-    // Baseline speed increased for higher energy
     orbitDataRef.current = SKILL_BADGES.map((skill) => ({
       name: skill.name,
       angle: (skill.angleOffset * Math.PI) / 180,
@@ -34,6 +34,7 @@ export function AircraftDesegmentation() {
     const handleAircraftRoll = (e: any) => {
       rollStartTimeRef.current = performance.now();
       rollDurationRef.current = e.detail?.duration || 950;
+      rollMultiplierRef.current = e.detail?.multiplier || 18;
     };
 
     window.addEventListener('aircraft-roll', handleAircraftRoll);
@@ -42,19 +43,19 @@ export function AircraftDesegmentation() {
       const now = performance.now();
       const badges = document.querySelectorAll('.orbit-skill-badge');
       
-      let rollMultiplier = 1;
+      let currentRollMultiplier = 1;
       const elapsed = now - rollStartTimeRef.current;
       if (elapsed < rollDurationRef.current) {
         const p = elapsed / rollDurationRef.current;
-        // Optimized ease-out sine curve for multiplier intensity
-        rollMultiplier = 1 + (Math.sin(p * Math.PI) * 18);
+        // Ease-out sine curve for cohesive acceleration/deceleration
+        currentRollMultiplier = 1 + (Math.sin(p * Math.PI) * rollMultiplierRef.current);
       }
 
       badges.forEach((badge: any, index) => {
         const data = orbitDataRef.current[index];
         if (!data) return;
 
-        data.angle += data.speed * rollMultiplier;
+        data.angle += data.speed * currentRollMultiplier;
 
         const x = Math.cos(data.angle) * data.distanceX;
         const y = Math.sin(data.angle) * data.distanceY;
@@ -68,10 +69,10 @@ export function AircraftDesegmentation() {
         const opacity = z > 0 ? 1 : 0.15; 
         const zIndex = z > 0 ? 30 : 1; 
 
-        // Precision translate3d for sub-pixel smoothness
         badge.style.transform = `translate3d(${finalX}px, ${finalY}px, 0) scale(${scale})`;
         badge.style.opacity = opacity.toString();
         badge.style.zIndex = zIndex.toString();
+        badge.style.transition = `opacity 0.3s ease`; // Smooth fade, transforms remain sub-pixel raw
       });
 
       requestRef.current = requestAnimationFrame(animate);
@@ -94,7 +95,7 @@ export function AircraftDesegmentation() {
             STEALTH <br /><span className="text-primary italic font-light">ANALYTICS</span>
           </h2>
           <p className="text-white/40 max-w-2xl mx-auto text-lg font-light leading-relaxed">
-            Technical competencies orbit the F-22 Raptor stealth core in a synchronized gravitational data field, representing the fusion of aerospace precision and analytical rigor.
+            Technical competencies orbit the F-22 Raptor stealth core in a synchronized gravitational data field. Trigger overdrive with a triple-tap for super-sonic performance.
           </p>
         </div>
 
@@ -107,9 +108,10 @@ export function AircraftDesegmentation() {
             {mounted && SKILL_BADGES.map((skill) => (
               <div
                 key={skill.name}
-                className="orbit-skill-badge absolute pointer-events-auto transition-opacity duration-300"
+                className="orbit-skill-badge absolute pointer-events-auto"
                 style={{
                   willChange: 'transform, opacity',
+                  zIndex: 1,
                 }}
               >
                 <div className="liquid-glass px-6 py-2.5 rounded-full border border-primary/20 whitespace-nowrap shadow-2xl backdrop-blur-[12px]">
