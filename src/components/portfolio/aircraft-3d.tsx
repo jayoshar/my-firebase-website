@@ -5,8 +5,7 @@ import * as THREE from 'three';
 
 /**
  * @fileOverview High-fidelity Realistic Holographic Spectrum F-22 Raptor.
- * Features: Precision stealth geometry, additive rotation locking, and physics-based hovering.
- * Optimized for zero-jitter transitions and persistent state after interaction.
+ * Features: Precision stealth geometry, additive rotation locking, and multi-tap interaction modes.
  */
 
 export function Aircraft3D() {
@@ -28,7 +27,7 @@ export function Aircraft3D() {
   const rollStartTimeRef = useRef(0);
   const rollDurationRef = useRef(950);
   const rollStartRotYRef = useRef(0);
-  const persistentRotationOffsetRef = useRef(0); // KEY: Tracks total accumulated spin to prevent "un-spinning"
+  const persistentRotationOffsetRef = useRef(0); 
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -123,9 +122,22 @@ export function Aircraft3D() {
     };
     window.addEventListener('mousemove', handleMouseMove);
 
+    const startRoll = (rotations: number, duration: number, multiplier: number) => {
+      if (!aircraftRef.current) return;
+      isRollingRef.current = true;
+      rollStartTimeRef.current = performance.now();
+      rollDurationRef.current = duration;
+      rollRotationsRef.current = rotations;
+      rollStartRotYRef.current = aircraftRef.current.rotation.y;
+      window.dispatchEvent(new CustomEvent('aircraft-roll', { 
+        detail: { duration: duration, multiplier: multiplier } 
+      }));
+    };
+
     const handleMouseClick = () => {
       const now = performance.now();
       const timeDiff = now - lastClickTimeRef.current;
+      
       if (clickTimeoutRef.current) clearTimeout(clickTimeoutRef.current);
 
       if (timeDiff < 400) clickCountRef.current++;
@@ -133,30 +145,20 @@ export function Aircraft3D() {
       lastClickTimeRef.current = now;
 
       if (clickCountRef.current === 3) {
-        // OVERDRIVE MODE
-        isRollingRef.current = true;
-        rollStartTimeRef.current = performance.now();
-        rollDurationRef.current = 3500;
-        rollRotationsRef.current = 10;
-        rollStartRotYRef.current = aircraft.rotation.y;
-        window.dispatchEvent(new CustomEvent('aircraft-roll', { 
-          detail: { duration: rollDurationRef.current, multiplier: 75 } 
-        }));
+        // TRIPLE TAP: OVERDRIVE (10 Spins)
+        startRoll(10, 3500, 75);
         clickCountRef.current = 0;
       } else {
         clickTimeoutRef.current = setTimeout(() => {
           if (clickCountRef.current === 1 && !isRollingRef.current) {
-            isRollingRef.current = true;
-            rollStartTimeRef.current = performance.now();
-            rollDurationRef.current = 950;
-            rollRotationsRef.current = 1;
-            rollStartRotYRef.current = aircraft.rotation.y;
-            window.dispatchEvent(new CustomEvent('aircraft-roll', { 
-              detail: { duration: rollDurationRef.current, multiplier: 22 } 
-            }));
+            // SINGLE TAP: 1 Spin
+            startRoll(1, 950, 22);
+          } else if (clickCountRef.current === 2 && !isRollingRef.current) {
+            // DOUBLE TAP: 2 Spins
+            startRoll(2, 1800, 38);
           }
           clickCountRef.current = 0;
-        }, 220);
+        }, 250);
       }
     };
     
@@ -179,6 +181,7 @@ export function Aircraft3D() {
           const elapsedRoll = time - rollStartTimeRef.current;
           const progress = Math.min(elapsedRoll / rollDurationRef.current, 1);
           
+          // Quintic easing for effortless velocity
           const p = progress < 0.5 
             ? 16 * Math.pow(progress, 5) 
             : 1 - Math.pow(-2 * progress + 2, 5) / 2;
@@ -187,7 +190,7 @@ export function Aircraft3D() {
           
           if (progress >= 1) {
             isRollingRef.current = false;
-            // PERSIST THE ROTATION: Update offset so we don't snap back to the start of the spin
+            // PERSIST THE ROTATION: Add the completed spins to the permanent offset
             persistentRotationOffsetRef.current += Math.PI * 2 * rollRotationsRef.current;
             rollRotationsRef.current = 1;
           }
