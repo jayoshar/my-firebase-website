@@ -24,6 +24,7 @@ export function Navbar() {
           animate={{ opacity: 1, x: 0 }}
           className="font-headline text-lg font-black tracking-[0.3em] text-white hover:text-primary transition-colors cursor-pointer"
           onClick={handleLinkClick}
+          aria-label="Home"
         >
           J. SHARMA
         </motion.a>

@@ -30,7 +30,8 @@
     --border: 0 0% 12%;
     --input: 0 0% 12%;
     --ring: 217 91% 60%;
-    --radius: 8px;
+    --radius: 8px; /* Standard Button/Input Radius */
+    --card-radius: 12px;
   }
 
   body {

@@ -1,11 +1,10 @@
-
 "use client";
 
 import { motion } from "framer-motion";
 
 export function IdentityProfile() {
   return (
-    <section id="identity" className="py-48 bg-[#050505] relative overflow-hidden border-y border-white/5">
+    <section id="identity" className="py-32 bg-[#050505] relative overflow-hidden border-y border-white/5">
       <div className="section-container">
         <div className="flex flex-col gap-16">
           <div className="overflow-hidden">

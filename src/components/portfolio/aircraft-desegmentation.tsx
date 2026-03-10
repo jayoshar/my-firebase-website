@@ -13,8 +13,8 @@ const SYSTEM_NODES = [
 
 export function AircraftDesegmentation() {
   return (
-    <section id="engineering" className="py-48 px-6 relative overflow-hidden bg-black">
-      <div className="container mx-auto max-w-7xl">
+    <section id="engineering" className="py-32 px-6 relative overflow-hidden bg-black">
+      <div className="section-container">
         <div className="mb-24 space-y-6 text-center lg:text-left">
           <div className="tech-label opacity-40 text-white/40 font-mono text-[10px]">Industrial Visualization // Object_X_01</div>
           <h2 className="text-5xl md:text-8xl font-headline font-bold tracking-[-0.05em] luxury-text-gradient text-white">
@@ -25,7 +25,7 @@ export function AircraftDesegmentation() {
           </p>
         </div>
 
-        <div className="relative aspect-square lg:aspect-[16/9] w-full border border-white/[0.05] bg-white/[0.01] overflow-hidden flex items-center justify-center p-8">
+        <div className="relative aspect-square lg:aspect-[16/9] w-full border border-white/[0.05] bg-white/[0.01] overflow-hidden flex items-center justify-center p-8 rounded-[12px]">
           {/* Scanning Line */}
           <motion.div
             animate={{ top: ["0%", "100%", "0%"] }}
@@ -48,6 +48,7 @@ export function AircraftDesegmentation() {
                 initial={{ pathLength: 0 }}
                 whileInView={{ pathLength: 1 }}
                 transition={{ duration: 3, ease: "easeInOut" }}
+                aria-hidden="true"
               >
                 <path d="M50 10 L60 40 L90 60 L85 85 L50 80 L15 85 L10 60 L40 40 Z" />
                 <path d="M40 40 L10 60 L15 70 M60 40 L90 60 L85 70" />

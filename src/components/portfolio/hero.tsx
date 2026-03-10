@@ -1,4 +1,3 @@
-
 "use client";
 
 import { motion } from "framer-motion";
@@ -59,7 +58,7 @@ export function Hero() {
   return (
     <section 
       id="home" 
-      className="relative h-[100dvh] w-full flex flex-col items-center justify-center bg-transparent overflow-hidden"
+      className="relative min-h-[100dvh] w-full flex flex-col items-center justify-center bg-transparent overflow-hidden"
     >
       <div className="section-container relative z-10 text-center flex flex-col items-center gap-10">
         <div className="space-y-4">
@@ -74,7 +73,7 @@ export function Hero() {
           
           <div className="overflow-hidden">
             <motion.h1 
-              initial={{ opacity: 0, y: 150 }}
+              initial={{ opacity: 0, y: 100 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ 
                 duration: 1.4, 
@@ -143,6 +142,7 @@ export function Hero() {
           href="#identity" 
           className="flex flex-col items-center gap-3 group haptic-click"
           onClick={() => Haptics.lightTap()}
+          aria-label="Scroll to identity profile"
         >
           <span className="text-[10px] font-mono tracking-[0.3em] uppercase text-white/40 group-hover:text-primary transition-colors duration-300">
             Discover
