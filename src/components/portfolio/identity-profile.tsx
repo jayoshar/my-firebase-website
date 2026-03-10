@@ -40,8 +40,8 @@ export function IdentityProfile() {
                 transition={{ duration: 0.8, delay: 0.6 }}
                 className="text-2xl md:text-5xl font-light text-white leading-[1.1] tracking-tight"
               >
-                Turning <span className="text-white font-medium italic underline decoration-primary/50 underline-offset-[12px]">complexity</span> into 
-                <span className="text-primary font-medium italic underline decoration-white/50 underline-offset-[12px] ml-3">clarity</span> through 
+                Turning <span className="text-white font-medium italic underline decoration-primary decoration-[1px] underline-offset-[12px]">complexity</span> into 
+                <span className="text-primary font-medium italic underline decoration-white decoration-[1px] underline-offset-[12px] ml-3">clarity</span> through 
                 rigorous statistical modeling and editorial precision.
               </motion.p>
             </div>
