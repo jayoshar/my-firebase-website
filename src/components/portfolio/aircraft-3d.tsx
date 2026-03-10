@@ -1,11 +1,12 @@
+
 "use client";
 
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 
 /**
- * @fileOverview High-fidelity procedural 3D Sun centerpiece.
- * Features: Glowing core, plasma corona with additive blending, and integrated point lighting.
+ * @fileOverview Hyper-realistic Textured Sun centerpiece.
+ * Features: High-res texture mapping, emissive glow, atmospheric corona, and integrated stellar lighting.
  */
 
 export function Aircraft3D() {
@@ -14,7 +15,8 @@ export function Aircraft3D() {
   const sceneRef = useRef<THREE.Scene | null>(null);
   const cameraRef = useRef<THREE.PerspectiveCamera | null>(null);
   const sunGroupRef = useRef<THREE.Group | null>(null);
-  const glowRef = useRef<THREE.Mesh | null>(null);
+  const sunCoreRef = useRef<THREE.Mesh | null>(null);
+  const sunGlowRef = useRef<THREE.Mesh | null>(null);
   const requestRef = useRef<number>(null);
 
   useEffect(() => {
@@ -30,7 +32,7 @@ export function Aircraft3D() {
       0.1, 
       1000
     );
-    camera.position.set(0, 0, 12);
+    camera.position.z = 16;
     cameraRef.current = camera;
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -44,34 +46,47 @@ export function Aircraft3D() {
     scene.add(solarSystem);
     sunGroupRef.current = solarSystem;
 
-    // --- The Sun Core ---
-    const sunGeometry = new THREE.SphereGeometry(2.5, 64, 64);
-    const sunMaterial = new THREE.MeshStandardMaterial({
-      color: 0xffaa00,
-      emissive: 0xff5500,
-      emissiveIntensity: 1.8,
-    });
-    const sunCore = new THREE.Mesh(sunGeometry, sunMaterial);
-    solarSystem.add(sunCore);
+    // --- Texture Loading ---
+    const textureLoader = new THREE.TextureLoader();
+    // Using a high-quality Sun texture from a reliable CDN
+    const sunTextureUrl = "https://raw.githubusercontent.com/mrdoob/three.js/master/examples/textures/planets/sun.jpg";
+    
+    textureLoader.load(sunTextureUrl, (sunTexture) => {
+      // A. The Sun's Core (Textured and Glowing)
+      const sunGeometry = new THREE.SphereGeometry(3, 64, 64);
+      const sunMaterial = new THREE.MeshStandardMaterial({
+        map: sunTexture,
+        emissiveMap: sunTexture,
+        emissive: 0xffffff, // Pure white allows the original texture colors to shine through
+        emissiveIntensity: 1.8,
+        roughness: 1,
+        metalness: 0
+      });
+      
+      const sunCore = new THREE.Mesh(sunGeometry, sunMaterial);
+      solarSystem.add(sunCore);
+      sunCoreRef.current = sunCore;
 
-    // --- The Corona (Glow Effect) ---
-    const glowGeometry = new THREE.SphereGeometry(2.8, 64, 64);
-    const glowMaterial = new THREE.MeshBasicMaterial({
-      color: 0xff4500,
-      transparent: true,
-      opacity: 0.35,
-      blending: THREE.AdditiveBlending,
-      side: THREE.BackSide
+      // B. The Atmospheric Corona (The "Glow")
+      const glowGeometry = new THREE.SphereGeometry(3.4, 64, 64);
+      const glowMaterial = new THREE.MeshBasicMaterial({
+        color: 0xff3300, 
+        transparent: true,
+        opacity: 0.25,
+        blending: THREE.AdditiveBlending,
+        side: THREE.BackSide
+      });
+      
+      const sunGlow = new THREE.Mesh(glowGeometry, glowMaterial);
+      solarSystem.add(sunGlow);
+      sunGlowRef.current = sunGlow;
     });
-    const sunGlow = new THREE.Mesh(glowGeometry, glowMaterial);
-    solarSystem.add(sunGlow);
-    glowRef.current = sunGlow;
 
     // --- Lighting ---
-    const sunLight = new THREE.PointLight(0xffaa00, 5, 50);
+    const sunLight = new THREE.PointLight(0xffaa00, 4, 50);
     solarSystem.add(sunLight);
 
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.1);
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.05);
     scene.add(ambientLight);
 
     // --- Animation & Interaction ---
@@ -90,14 +105,16 @@ export function Aircraft3D() {
     const animate = () => {
       const elapsedTime = clock.getElapsedTime();
       
-      if (sunGroupRef.current) {
-        sunGroupRef.current.rotation.y = elapsedTime * 0.15;
-        sunGroupRef.current.rotation.x = Math.sin(elapsedTime * 0.5) * 0.05;
+      // Rotate core slowly
+      if (sunCoreRef.current) {
+        sunCoreRef.current.rotation.y = elapsedTime * 0.15;
+        sunCoreRef.current.rotation.x = Math.sin(elapsedTime * 0.1) * 0.05;
       }
 
-      if (glowRef.current) {
-        const pulse = 1 + Math.sin(elapsedTime * 2) * 0.03;
-        glowRef.current.scale.set(pulse, pulse, pulse);
+      // Pulse the corona slightly
+      if (sunGlowRef.current) {
+        const pulse = 1 + Math.sin(elapsedTime * 1.5) * 0.02;
+        sunGlowRef.current.scale.set(pulse, pulse, pulse);
       }
 
       if (rendererRef.current && sceneRef.current && cameraRef.current) {
@@ -111,10 +128,6 @@ export function Aircraft3D() {
       window.removeEventListener('resize', handleResize);
       if (requestRef.current) cancelAnimationFrame(requestRef.current);
       if (rendererRef.current) rendererRef.current.dispose();
-      sunGeometry.dispose();
-      sunMaterial.dispose();
-      glowGeometry.dispose();
-      glowMaterial.dispose();
     };
   }, []);
 
@@ -123,7 +136,7 @@ export function Aircraft3D() {
       <div ref={containerRef} className="w-full h-full cursor-default" />
       <div className="absolute inset-0 pointer-events-none border border-primary/5 rounded-[12px]">
         <div className="absolute top-4 left-4 font-mono text-[10px] text-primary/30 uppercase tracking-widest">
-          SYSTEM: STELLAR_ENGINE_V1
+          SYSTEM: STELLAR_ENGINE_V2_TEXTURED
         </div>
       </div>
     </div>

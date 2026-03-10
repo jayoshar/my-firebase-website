@@ -1,30 +1,69 @@
+
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
 import { Aircraft3D } from "./aircraft-3d";
 
 const SKILL_BADGES = [
-  { name: "Python", angle: 0, speed: 0.4 },
-  { name: "SQL", angle: 60, speed: 0.35 },
-  { name: "Bayesian Modeling", angle: 120, speed: 0.45 },
-  { name: "Tableau", angle: 180, speed: 0.3 },
-  { name: "Data Dynamics", angle: 240, speed: 0.5 },
-  { name: "R Stats", angle: 300, speed: 0.38 },
+  { name: "Python", angleOffset: 0 },
+  { name: "SQL", angleOffset: 60 },
+  { name: "Bayesian Models", angleOffset: 120 },
+  { name: "Tableau", angleOffset: 180 },
+  { name: "Data Dynamics", angleOffset: 240 },
+  { name: "R Stats", angleOffset: 300 },
 ];
 
 export function AircraftDesegmentation() {
-  const [time, setTime] = useState(0);
   const [mounted, setMounted] = useState(false);
   const requestRef = useRef<number>(null);
+  const orbitDataRef = useRef<any[]>([]);
 
   useEffect(() => {
     setMounted(true);
-    const animate = (t: number) => {
-      setTime(t * 0.001);
+
+    // Initialize individual orbit data for organic movement
+    orbitDataRef.current = SKILL_BADGES.map((skill, index) => ({
+      name: skill.name,
+      angle: (skill.angleOffset * Math.PI) / 180,
+      speed: 0.0015 + Math.random() * 0.001,
+      distanceX: 350 + Math.random() * 80,
+      distanceY: 120 + Math.random() * 40,
+    }));
+
+    const animate = () => {
+      const badges = document.querySelectorAll('.orbit-skill-badge');
+      
+      badges.forEach((badge: any, index) => {
+        const data = orbitDataRef.current[index];
+        if (!data) return;
+
+        data.angle += data.speed;
+
+        // Elliptical math for orbit
+        const x = Math.cos(data.angle) * data.distanceX;
+        const y = Math.sin(data.angle) * data.distanceY;
+        const z = Math.sin(data.angle); 
+
+        // Responsive radius adjustments
+        const screenScale = window.innerWidth < 768 ? 0.4 : 1;
+        const finalX = x * screenScale;
+        const finalY = y * screenScale;
+
+        // Depth effects
+        const scale = 1 + (z * 0.25); 
+        const opacity = z > 0 ? 1 : 0.15; // Pass behind sun (dim heavily)
+        const zIndex = z > 0 ? 10 : 1; // Physics-based Z-index
+
+        badge.style.transform = `translate(${finalX}px, ${finalY}px) scale(${scale})`;
+        badge.style.opacity = opacity.toString();
+        badge.style.zIndex = zIndex.toString();
+      });
+
       requestRef.current = requestAnimationFrame(animate);
     };
+
     requestRef.current = requestAnimationFrame(animate);
+
     return () => {
       if (requestRef.current) cancelAnimationFrame(requestRef.current);
     };
@@ -39,7 +78,7 @@ export function AircraftDesegmentation() {
             ANALYTICAL <br /><span className="text-primary italic font-light">SYSTEM</span>
           </h2>
           <p className="text-white/40 max-w-2xl mx-auto text-lg font-light leading-relaxed">
-            The core engine of strategic insight. Competencies orbit the analytical sun in a synchronized gravitational data field.
+            The core engine of strategic insight. Competencies orbit the textured analytical sun in a synchronized gravitational data field.
           </p>
         </div>
 
@@ -51,40 +90,21 @@ export function AircraftDesegmentation() {
 
           {/* Orbiting Badges Layer */}
           <div className="absolute inset-0 z-20 pointer-events-none flex items-center justify-center">
-            {mounted && SKILL_BADGES.map((skill) => {
-              const currentAngle = (skill.angle * Math.PI) / 180 + (time * skill.speed);
-              
-              // Responsive radius calculations
-              const radiusX = window.innerWidth < 768 ? 140 : 380;
-              const radiusY = window.innerWidth < 768 ? 80 : 160;
-
-              const x = Math.cos(currentAngle) * radiusX;
-              const y = Math.sin(currentAngle) * radiusY;
-              const z = Math.sin(currentAngle); 
-
-              const scale = 1 + z * 0.3;
-              const opacity = z > 0 ? 1 : 0.15;
-              const zIndex = z > 0 ? 30 : 5;
-
-              return (
-                <div
-                  key={skill.name}
-                  className="absolute pointer-events-auto"
-                  style={{
-                    transform: `translate(${x}px, ${y}px) scale(${scale})`,
-                    opacity: opacity,
-                    zIndex: zIndex,
-                    transition: 'transform 0.016s linear, opacity 0.3s ease',
-                  }}
-                >
-                  <div className="liquid-glass px-6 py-2.5 rounded-full border border-primary/30 whitespace-nowrap shadow-2xl backdrop-blur-[12px]">
-                    <span className="font-mono text-[10px] md:text-xs font-bold text-white tracking-widest uppercase">
-                      {skill.name}
-                    </span>
-                  </div>
+            {mounted && SKILL_BADGES.map((skill) => (
+              <div
+                key={skill.name}
+                className="orbit-skill-badge absolute pointer-events-auto transition-opacity duration-300"
+                style={{
+                  willChange: 'transform, opacity',
+                }}
+              >
+                <div className="liquid-glass px-6 py-2.5 rounded-full border border-primary/30 whitespace-nowrap shadow-2xl backdrop-blur-[12px]">
+                  <span className="font-mono text-[10px] md:text-xs font-bold text-white tracking-widest uppercase">
+                    {skill.name}
+                  </span>
                 </div>
-              );
-            })}
+              </div>
+            ))}
           </div>
 
           {/* Technical Grid Overlay */}
