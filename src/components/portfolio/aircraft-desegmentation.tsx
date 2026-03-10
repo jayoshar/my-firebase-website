@@ -15,9 +15,11 @@ const SKILL_BADGES = [
 
 export function AircraftDesegmentation() {
   const [time, setTime] = useState(0);
+  const [mounted, setMounted] = useState(false);
   const requestRef = useRef<number>(null);
 
   useEffect(() => {
+    setMounted(true);
     const animate = (t: number) => {
       setTime(t * 0.001);
       requestRef.current = requestAnimationFrame(animate);
@@ -47,14 +49,14 @@ export function AircraftDesegmentation() {
             <Aircraft3D />
           </div>
 
-          {/* Orbiting Badges Layer */}
+          {/* Orbiting Badges Layer - Defer rendering until client-side mount to avoid hydration mismatch */}
           <div className="absolute inset-0 z-20 pointer-events-none flex items-center justify-center">
-            {SKILL_BADGES.map((skill, idx) => {
+            {mounted && SKILL_BADGES.map((skill) => {
               const currentAngle = (skill.angle * Math.PI) / 180 + time * 0.5;
               
-              // Responsive radius
-              const radiusX = typeof window !== 'undefined' && window.innerWidth < 768 ? 140 : 380;
-              const radiusY = typeof window !== 'undefined' && window.innerWidth < 768 ? 80 : 160;
+              // Responsive radius calculations (Client-only safe)
+              const radiusX = window.innerWidth < 768 ? 140 : 380;
+              const radiusY = window.innerWidth < 768 ? 80 : 160;
 
               const x = Math.cos(currentAngle) * radiusX;
               const y = Math.sin(currentAngle) * radiusY;
