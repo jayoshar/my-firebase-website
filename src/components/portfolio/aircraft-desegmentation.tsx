@@ -1,82 +1,92 @@
-
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { Cpu, Zap, Shield, Target, Gauge } from "lucide-react";
 import { Aircraft3D } from "./aircraft-3d";
 
-const SYSTEM_NODES = [
-  { id: "avionics", label: "AVIONICS_SUITE", icon: Cpu, pos: { top: "15%", left: "45%" }, desc: "Centralized processing unit handling 4.2TB/s of sensor fusion data." },
-  { id: "propulsion", label: "THERMAL_ENGINE", icon: Zap, pos: { top: "75%", left: "50%" }, desc: "Vector-thrust capability with 98.4% efficiency rating in sub-zero environments." },
-  { id: "stealth", label: "RADAR_ABS_COAT", icon: Shield, pos: { top: "40%", left: "20%" }, desc: "Nanoscale composite layering for multi-spectral signal suppression." },
-  { id: "targeting", label: "OPTIC_TARGETING", icon: Target, pos: { top: "30%", left: "75%" }, desc: "High-fidelity LIDAR arrays for 360-degree environmental awareness." },
-  { id: "telemetry", label: "PRECISION_GAUGE", icon: Gauge, pos: { top: "60%", left: "80%" }, desc: "Real-time structural integrity monitoring via fiber-optic sensors." },
+const SKILL_BADGES = [
+  { name: "Python", angle: 0 },
+  { name: "SQL", angle: 60 },
+  { name: "Bayesian Modeling", angle: 120 },
+  { name: "Tableau", angle: 180 },
+  { name: "Data Dynamics", angle: 240 },
+  { name: "R Stats", angle: 300 },
 ];
 
 export function AircraftDesegmentation() {
+  const [time, setTime] = useState(0);
+  const requestRef = useRef<number>(null);
+
+  useEffect(() => {
+    const animate = (t: number) => {
+      setTime(t * 0.001);
+      requestRef.current = requestAnimationFrame(animate);
+    };
+    requestRef.current = requestAnimationFrame(animate);
+    return () => {
+      if (requestRef.current) cancelAnimationFrame(requestRef.current);
+    };
+  }, []);
+
   return (
     <section id="engineering" className="py-32 px-6 relative overflow-hidden bg-black">
       <div className="section-container">
-        <div className="mb-24 space-y-6 text-center lg:text-left">
-          <div className="tech-label opacity-40 text-white/40 font-mono text-[10px]">Industrial Visualization // Object_X_01</div>
+        <div className="mb-24 space-y-6 text-center">
+          <div className="tech-label opacity-40 text-white/40 font-mono text-[10px]">Strategic Architecture // Vertical_Centerpiece</div>
           <h2 className="text-5xl md:text-8xl font-headline font-bold tracking-[-0.05em] text-white">
-            TECHNICAL <br /><span className="text-primary italic font-light">DESEGMENTATION</span>
+            TECHNICAL <br /><span className="text-primary italic font-light">ORBIT</span>
           </h2>
-          <p className="text-white/40 max-w-2xl text-lg font-light leading-relaxed">
-            Exploded view of the strategic architecture. Every component is optimized for maximum operational fidelity and structural resilience. Click the model to trigger a systems check.
+          <p className="text-white/40 max-w-2xl mx-auto text-lg font-light leading-relaxed">
+            A 3D visualization of the analytical core. Core competencies orbit the strategic engine in a synchronized data field.
           </p>
         </div>
 
         <div className="relative aspect-square lg:aspect-[16/9] w-full border border-white/[0.05] bg-white/[0.01] overflow-hidden flex items-center justify-center p-8 rounded-[12px]">
-          {/* Scanning Line */}
-          <motion.div
-            animate={{ top: ["0%", "100%", "0%"] }}
-            transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
-            className="absolute left-0 right-0 h-px bg-primary/30 z-20 shadow-[0_0_15px_rgba(59,130,246,0.5)]"
-          />
+          {/* 3D Model Layer */}
+          <div className="absolute inset-0 z-10">
+            <Aircraft3D />
+          </div>
 
-          {/* Technical Diagram Container */}
-          <div className="relative w-full h-full max-w-4xl">
-            <div className="relative w-full h-full">
-              {/* Three.js Aircraft Element */}
-              <div className="absolute inset-0 z-10">
-                <Aircraft3D />
-              </div>
+          {/* Orbiting Badges Layer */}
+          <div className="absolute inset-0 z-20 pointer-events-none flex items-center justify-center">
+            {SKILL_BADGES.map((skill, idx) => {
+              const currentAngle = (skill.angle * Math.PI) / 180 + time * 0.5;
+              
+              // Responsive radius
+              const radiusX = typeof window !== 'undefined' && window.innerWidth < 768 ? 140 : 380;
+              const radiusY = typeof window !== 'undefined' && window.innerWidth < 768 ? 80 : 160;
 
-              {/* Exploded System Nodes */}
-              {SYSTEM_NODES.map((node, idx) => (
-                <motion.div
-                  key={node.id}
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: idx * 0.2 }}
-                  style={{ top: node.pos.top, left: node.pos.left }}
-                  className="absolute group z-30"
+              const x = Math.cos(currentAngle) * radiusX;
+              const y = Math.sin(currentAngle) * radiusY;
+              const z = Math.sin(currentAngle); // Used for depth simulation
+
+              const scale = 1 + z * 0.2;
+              const opacity = z > 0 ? 1 : 0.35;
+              const zIndex = z > 0 ? 30 : 5;
+
+              return (
+                <div
+                  key={skill.name}
+                  className="absolute pointer-events-auto"
+                  style={{
+                    transform: `translate(${x}px, ${y}px) scale(${scale})`,
+                    opacity: opacity,
+                    zIndex: zIndex,
+                    transition: 'transform 0.016s linear, opacity 0.3s ease',
+                  }}
                 >
-                  <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 border-primary/20 border-dashed border rounded-full pointer-events-none group-hover:scale-110 transition-transform duration-700" />
-                  
-                  <div className="relative flex items-center">
-                    <div className="h-10 w-10 rounded-lg bg-black border border-primary/30 flex items-center justify-center text-primary shadow-xl group-hover:bg-primary group-hover:text-black transition-all duration-500 cursor-crosshair">
-                      <node.icon className="h-5 w-5" />
-                    </div>
-                    
-                    <div className="ml-4 opacity-0 group-hover:opacity-100 transition-all duration-500 translate-x-4 group-hover:translate-x-0 w-64 bg-black/90 backdrop-blur-xl border border-white/10 p-4 rounded-xl shadow-2xl">
-                      <div className="font-mono text-[10px] text-primary mb-2">{node.label}</div>
-                      <p className="text-[11px] text-white/60 leading-relaxed">{node.desc}</p>
-                    </div>
+                  <div className="liquid-glass px-6 py-2.5 rounded-full border border-primary/30 whitespace-nowrap shadow-2xl backdrop-blur-[12px]">
+                    <span className="font-mono text-[10px] md:text-xs font-bold text-white tracking-widest uppercase">
+                      {skill.name}
+                    </span>
                   </div>
-                </motion.div>
-              ))}
-            </div>
+                </div>
+              );
+            })}
           </div>
 
-          {/* Background Technical Text */}
-          <div className="absolute top-10 right-10 font-mono text-[8px] opacity-20 space-y-1 text-right text-white">
-            <p>REF_ID: AERO_STRAT_01</p>
-            <p>LOC_DATA: 40.7128_N_74.0060_W</p>
-            <p>SYNC_STATE: VERIFIED</p>
-          </div>
+          {/* Technical Grid Overlay */}
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none" />
         </div>
       </div>
     </section>
