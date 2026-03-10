@@ -2,27 +2,71 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Aircraft3D } from "./aircraft-3d";
+import { 
+  Dialog, 
+  DialogContent, 
+  DialogHeader, 
+  DialogTitle, 
+  DialogDescription 
+} from "@/components/ui/dialog";
+import { Haptics } from "@/lib/haptics";
+import { Badge } from "@/components/ui/badge";
+import { Database, Code2, LineChart, BrainCircuit, Activity, Cpu } from "lucide-react";
 
 const SKILL_BADGES = [
-  { name: "Python", angleOffset: 0 },
-  { name: "SQL", angleOffset: 60 },
-  { name: "Bayesian Models", angleOffset: 120 },
-  { name: "Tableau", angleOffset: 180 },
-  { name: "Data Dynamics", angleOffset: 240 },
-  { name: "R Stats", angleOffset: 300 },
+  { 
+    name: "Python", 
+    angleOffset: 0, 
+    icon: Code2,
+    description: "Advanced data processing, automation, and statistical modeling using Scikit-learn, Pandas, and NumPy.",
+    details: ["Machine Learning Pipelines", "Automated Reporting", "Scripting & Tooling"]
+  },
+  { 
+    name: "SQL", 
+    angleOffset: 60, 
+    icon: Database,
+    description: "Complex query optimization, relational database design, and large-scale data extraction from distributed systems.",
+    details: ["BigQuery & Snowflake", "Window Functions", "Schema Architecture"]
+  },
+  { 
+    name: "Bayesian Models", 
+    angleOffset: 120, 
+    icon: BrainCircuit,
+    description: "Probabilistic programming for predictive analytics, uncertainty quantification, and risk assessment.",
+    details: ["PyMC3 / Stan", "A/B Testing Rigor", "Markov Chain Monte Carlo"]
+  },
+  { 
+    name: "Tableau", 
+    angleOffset: 180, 
+    icon: LineChart,
+    description: "High-fidelity interactive dashboards and strategic visual storytelling for executive decision-making.",
+    details: ["LOD Expressions", "Interactive Mapping", "Performance Tuning"]
+  },
+  { 
+    name: "Data Dynamics", 
+    angleOffset: 240, 
+    icon: Activity,
+    description: "Real-time telemetry processing and high-velocity streaming data analysis for tactical awareness.",
+    details: ["Stream Processing", "Event-Driven Logic", "Low-Latency Viz"]
+  },
+  { 
+    name: "R Stats", 
+    angleOffset: 300, 
+    icon: Cpu,
+    description: "Rigorous statistical computing, hypothesis testing, and academic-grade data research and modeling.",
+    details: ["Tidyverse Ecosystem", "Regression Analysis", "Data Mining"]
+  },
 ];
 
 export function AircraftDesegmentation() {
   const [mounted, setMounted] = useState(false);
+  const [selectedSkill, setSelectedSkill] = useState<typeof SKILL_BADGES[0] | null>(null);
   const requestRef = useRef<number>(null);
   
-  // High-precision synchronization state
   const globalRotationRef = useRef<number>(0);
   const rollStartTimeRef = useRef<number>(0);
   const rollDurationRef = useRef<number>(950);
   const rollMultiplierRef = useRef<number>(22);
-  
-  // Kinetic momentum state
   const currentExtraVelocityRef = useRef<number>(0);
 
   useEffect(() => {
@@ -45,17 +89,12 @@ export function AircraftDesegmentation() {
       
       if (elapsed < rollDurationRef.current) {
         const p = elapsed / rollDurationRef.current;
-        // Centrifugal Torque Pulse (Sine-Pulse)
         targetExtraVelocity = Math.sin(p * Math.PI) * rollMultiplierRef.current;
       }
 
-      // Sophisticated Kinetic Decay
-      // Use a faster lerp for acceleration (0.15) and a much slower one for deceleration (0.04)
-      // This creates the "sophisticated slow down" requested
       const lerpFactor = targetExtraVelocity > currentExtraVelocityRef.current ? 0.15 : 0.04;
       currentExtraVelocityRef.current += (targetExtraVelocity - currentExtraVelocityRef.current) * lerpFactor;
 
-      // Base orbital speed (1.0) + the smooth kinetic momentum
       const currentTotalVelocity = 1 + currentExtraVelocityRef.current;
       const BASE_SPEED = 0.0022;
       globalRotationRef.current += BASE_SPEED * currentTotalVelocity;
@@ -64,9 +103,7 @@ export function AircraftDesegmentation() {
         const skill = SKILL_BADGES[index];
         if (!skill) return;
 
-        // Unified orbital path with fixed offsets to prevent overlap
         const angle = globalRotationRef.current + (skill.angleOffset * Math.PI) / 180;
-
         const distanceX = 380;
         const distanceY = 160;
         
@@ -78,7 +115,6 @@ export function AircraftDesegmentation() {
         const finalX = x * screenScale;
         const finalY = y * screenScale;
 
-        // Depth & Visual Cohesion (Scaling based on Z)
         const scale = 1 + (z * 0.22); 
         const opacity = z > 0 ? 1 : 0.12; 
         const zIndex = z > 0 ? 30 : 1; 
@@ -98,6 +134,11 @@ export function AircraftDesegmentation() {
       window.removeEventListener('aircraft-roll', handleAircraftRoll);
     };
   }, []);
+
+  const handleSkillClick = (skill: typeof SKILL_BADGES[0]) => {
+    Haptics.solidClick();
+    setSelectedSkill(skill);
+  };
 
   return (
     <section id="engineering" className="py-32 px-6 relative overflow-hidden bg-black border-y border-white/5">
@@ -121,15 +162,17 @@ export function AircraftDesegmentation() {
             {mounted && SKILL_BADGES.map((skill) => (
               <div
                 key={skill.name}
-                className="orbit-skill-badge absolute pointer-events-auto"
+                className="orbit-skill-badge absolute pointer-events-auto cursor-pointer"
+                onClick={() => handleSkillClick(skill)}
+                onMouseEnter={() => Haptics.lightTap()}
                 style={{
                   willChange: 'transform, opacity',
                   zIndex: 1,
                   transition: 'opacity 0.4s ease'
                 }}
               >
-                <div className="liquid-glass px-6 py-2.5 rounded-full border border-primary/20 whitespace-nowrap shadow-2xl backdrop-blur-[12px]">
-                  <span className="font-mono text-[10px] font-bold text-white tracking-[0.3em] uppercase">
+                <div className="liquid-glass px-6 py-2.5 rounded-full border border-primary/20 whitespace-nowrap shadow-2xl backdrop-blur-[12px] hover:border-primary/60 transition-colors group">
+                  <span className="font-mono text-[10px] font-bold text-white tracking-[0.3em] uppercase group-hover:text-primary transition-colors">
                     {skill.name}
                   </span>
                 </div>
@@ -140,6 +183,46 @@ export function AircraftDesegmentation() {
           <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff02_1px,transparent_1px),linear-gradient(to_bottom,#ffffff02_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none" />
         </div>
       </div>
+
+      <Dialog open={!!selectedSkill} onOpenChange={() => setSelectedSkill(null)}>
+        <DialogContent className="liquid-glass border-primary/20 bg-[#050505]/95 backdrop-blur-[40px] text-white max-w-md">
+          <DialogHeader>
+            <div className="flex items-center gap-4 mb-4">
+              <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary border border-primary/20">
+                {selectedSkill && <selectedSkill.icon className="h-6 w-6" />}
+              </div>
+              <div>
+                <DialogTitle className="text-2xl font-black tracking-tighter uppercase text-white">
+                  {selectedSkill?.name}
+                </DialogTitle>
+                <Badge variant="outline" className="border-primary/20 text-primary text-[9px] font-mono tracking-widest uppercase mt-1">
+                  Core Technical Stack
+                </Badge>
+              </div>
+            </div>
+            <DialogDescription className="text-white/60 font-light leading-relaxed text-base pt-2">
+              {selectedSkill?.description}
+            </DialogDescription>
+          </DialogHeader>
+          
+          <div className="pt-6 space-y-4">
+            <p className="font-mono text-[10px] text-primary/40 tracking-[0.3em] uppercase">Core Competencies</p>
+            <div className="grid gap-2">
+              {selectedSkill?.details.map((detail, idx) => (
+                <div 
+                  key={idx} 
+                  className="flex items-center gap-3 p-3 rounded-lg bg-white/5 border border-white/[0.03] hover:bg-white/[0.08] transition-colors"
+                >
+                  <div className="h-1.5 w-1.5 rounded-full bg-primary" />
+                  <span className="text-sm font-medium text-white/80">{detail}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="absolute -bottom-20 -right-20 w-64 h-64 bg-primary/10 blur-[100px] rounded-full pointer-events-none" />
+        </DialogContent>
+      </Dialog>
     </section>
   );
 }
