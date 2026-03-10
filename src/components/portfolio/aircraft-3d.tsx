@@ -5,8 +5,8 @@ import * as THREE from 'three';
 
 /**
  * @fileOverview High-fidelity Realistic Holographic Spectrum F-22 Raptor.
- * Features: Precision stealth geometry, locked-axis rotation, and physics-based hovering.
- * Optimized for single-click 360-degree rotation and triple-tap Overdrive.
+ * Features: Precision stealth geometry, additive rotation locking, and physics-based hovering.
+ * Optimized for zero-jitter transitions and persistent state after interaction.
  */
 
 export function Aircraft3D() {
@@ -23,16 +23,16 @@ export function Aircraft3D() {
   const rollRotationsRef = useRef(1);
   const clickTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   
-  // Kinetic Locking State
+  // Kinetic Locking & Persistence State
   const isRollingRef = useRef(false);
   const rollStartTimeRef = useRef(0);
   const rollDurationRef = useRef(950);
   const rollStartRotYRef = useRef(0);
+  const persistentRotationOffsetRef = useRef(0); // KEY: Tracks total accumulated spin to prevent "un-spinning"
 
   useEffect(() => {
     if (!containerRef.current) return;
 
-    // --- Scene Setup ---
     const scene = new THREE.Scene();
     sceneRef.current = scene;
 
@@ -51,43 +51,18 @@ export function Aircraft3D() {
     containerRef.current.appendChild(renderer.domElement);
     rendererRef.current = renderer;
 
-    // --- Aircraft Construction (Procedural F-22 Raptor) ---
     const aircraft = new THREE.Group();
     scene.add(aircraft);
     aircraftRef.current = aircraft;
 
     const createF22Geometry = () => {
       const geometry = new THREE.BufferGeometry();
-      
       const vertices = new Float32Array([
-        // Nose / Fuselage
-        0, 6, 0,          // 0: Nose Tip
-        0, 1.5, 0.8,      // 1: Cockpit Top
-        -1, 1, 0.4,       // 2: Cockpit L
-        1, 1, 0.4,        // 3: Cockpit R
-        0, -1, 0.6,       // 4: Mid Fuselage Top
-        
-        // Wings
-        -4.5, -2, 0.1,    // 5: Left Wing Tip
-        4.5, -2, 0.1,     // 6: Right Wing Tip
-        -1.5, -5, 0.1,    // 7: Left Aft Wing/Engine
-        1.5, -5, 0.1,     // 8: Right Aft Wing/Engine
-        
-        // Stabilizers
-        -2.5, -4.5, 2.5,  // 9: Left Tail Top
-        2.5, -4.5, 2.5,   // 10: Right Tail Top
-        -0.8, -4.8, 0.2,  // 11: Left Tail Base
-        0.8, -4.8, 0.2,   // 12: Right Tail Base
-        
-        // Engines
-        -0.6, -5.5, 0.1,  // 13: Left Engine
-        0.6, -5.5, 0.1,   // 14: Right Engine
-        0, -5.2, -0.2,    // 15: Engine Center Aft
-        
-        // Underbody
-        -1.2, 0.5, -0.4,  // 16: Left Intake
-        1.2, 0.5, -0.4,   // 17: Right Intake
-        0, -2, -0.6,      // 18: Belly
+        0, 6, 0, 0, 1.5, 0.8, -1, 1, 0.4, 1, 1, 0.4, 0, -1, 0.6,
+        -4.5, -2, 0.1, 4.5, -2, 0.1, -1.5, -5, 0.1, 1.5, -5, 0.1,
+        -2.5, -4.5, 2.5, 2.5, -4.5, 2.5, -0.8, -4.8, 0.2, 0.8, -4.8, 0.2,
+        -0.6, -5.5, 0.1, 0.6, -5.5, 0.1, 0, -5.2, -0.2,
+        -1.2, 0.5, -0.4, 1.2, 0.5, -0.4, 0, -2, -0.6,
       ]);
 
       const indices = [
@@ -104,48 +79,32 @@ export function Aircraft3D() {
 
       const colors = [];
       const spectrum = [
-        new THREE.Color(0x00f2ff), // Cyan
-        new THREE.Color(0x3B82F6), // Blue
-        new THREE.Color(0x8b5cf6), // Purple
-        new THREE.Color(0xf43f5e), // Rose
+        new THREE.Color(0x00f2ff), new THREE.Color(0x3B82F6),
+        new THREE.Color(0x8b5cf6), new THREE.Color(0xf43f5e),
       ];
       
       for (let i = 0; i < vertices.length; i += 3) {
         const y = vertices[i + 1];
         const t = THREE.MathUtils.clamp((y + 5.5) / 11.5, 0, 1);
-        
         const mixedColor = new THREE.Color();
         if (t < 0.33) mixedColor.lerpColors(spectrum[3], spectrum[2], t / 0.33);
         else if (t < 0.66) mixedColor.lerpColors(spectrum[2], spectrum[1], (t - 0.33) / 0.33);
         else mixedColor.lerpColors(spectrum[1], spectrum[0], (t - 0.66) / 0.34);
-        
         colors.push(mixedColor.r, mixedColor.g, mixedColor.b);
       }
       geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
-
       return geometry;
     };
 
     const f22Geom = createF22Geometry();
-
-    const lineMaterial = new THREE.LineBasicMaterial({
-      vertexColors: true,
-      transparent: true,
-      opacity: 0.9,
-    });
+    const lineMaterial = new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.9 });
     const wireframe = new THREE.LineSegments(f22Geom, lineMaterial);
     aircraft.add(wireframe);
 
-    const meshMaterial = new THREE.MeshBasicMaterial({
-      vertexColors: true,
-      transparent: true,
-      opacity: 0.08,
-      side: THREE.DoubleSide
-    });
+    const meshMaterial = new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.08, side: THREE.DoubleSide });
     const skin = new THREE.Mesh(f22Geom, meshMaterial);
     aircraft.add(skin);
 
-    // --- Animation & Interaction ---
     const handleResize = () => {
       if (!containerRef.current || !cameraRef.current || !rendererRef.current) return;
       const width = containerRef.current.clientWidth;
@@ -154,7 +113,6 @@ export function Aircraft3D() {
       cameraRef.current.updateProjectionMatrix();
       rendererRef.current.setSize(width, height);
     };
-
     window.addEventListener('resize', handleResize);
 
     let mouseX = 0;
@@ -168,18 +126,14 @@ export function Aircraft3D() {
     const handleMouseClick = () => {
       const now = performance.now();
       const timeDiff = now - lastClickTimeRef.current;
-      
       if (clickTimeoutRef.current) clearTimeout(clickTimeoutRef.current);
 
-      if (timeDiff < 400) {
-        clickCountRef.current++;
-      } else {
-        clickCountRef.current = 1;
-      }
+      if (timeDiff < 400) clickCountRef.current++;
+      else clickCountRef.current = 1;
       lastClickTimeRef.current = now;
 
       if (clickCountRef.current === 3) {
-        // OVERDRIVE MODE (Instant Trigger)
+        // OVERDRIVE MODE
         isRollingRef.current = true;
         rollStartTimeRef.current = performance.now();
         rollDurationRef.current = 3500;
@@ -190,7 +144,6 @@ export function Aircraft3D() {
         }));
         clickCountRef.current = 0;
       } else {
-        // Standard Roll (Wait for potential triple)
         clickTimeoutRef.current = setTimeout(() => {
           if (clickCountRef.current === 1 && !isRollingRef.current) {
             isRollingRef.current = true;
@@ -214,36 +167,33 @@ export function Aircraft3D() {
       const elapsedTime = clock.getElapsedTime();
       
       if (aircraftRef.current) {
-        // Hover Physics
         aircraftRef.current.position.y = Math.sin(elapsedTime * 1.5) * 0.25;
         aircraftRef.current.rotation.z = Math.sin(elapsedTime * 1.1) * 0.04;
 
-        // Base Tracking
+        // Base Tracking incorporating the persistent offset
         const baseRotX = -Math.PI * 0.05 + (mouseY * 0.4);
-        const baseRotY = mouseX * 0.6;
+        const baseRotY = persistentRotationOffsetRef.current + (mouseX * 0.6);
         let targetRotY = baseRotY;
 
         if (isRollingRef.current) {
           const elapsedRoll = time - rollStartTimeRef.current;
           const progress = Math.min(elapsedRoll / rollDurationRef.current, 1);
           
-          // Kinetic Easing (Quintic In-Out)
           const p = progress < 0.5 
             ? 16 * Math.pow(progress, 5) 
             : 1 - Math.pow(-2 * progress + 2, 5) / 2;
 
-          // Perform rotation relative to the STARTING point to avoid mouse drift during spin
           targetRotY = rollStartRotYRef.current + (p * Math.PI * 2 * rollRotationsRef.current);
           
           if (progress >= 1) {
             isRollingRef.current = false;
+            // PERSIST THE ROTATION: Update offset so we don't snap back to the start of the spin
+            persistentRotationOffsetRef.current += Math.PI * 2 * rollRotationsRef.current;
             rollRotationsRef.current = 1;
           }
         }
 
         aircraftRef.current.rotation.x = THREE.MathUtils.lerp(aircraftRef.current.rotation.x, baseRotX, 0.08);
-        
-        // When not rolling, smoothly follow mouse. When rolling, stick to the physics curve.
         const lerpSpeed = isRollingRef.current ? 1 : 0.15;
         aircraftRef.current.rotation.y = THREE.MathUtils.lerp(aircraftRef.current.rotation.y, targetRotY, lerpSpeed);
       }
