@@ -1,3 +1,4 @@
+
 "use client";
 
 import { motion } from "framer-motion";
@@ -19,7 +20,7 @@ export function Hero() {
   useEffect(() => {
     const startTimeout = setTimeout(() => {
       setIsAnimationComplete(true);
-    }, 1200);
+    }, 1400); // Slightly longer delay to wait for the headline drop
 
     return () => clearTimeout(startTimeout);
   }, []);
@@ -60,23 +61,23 @@ export function Hero() {
       id="home" 
       className="relative min-h-[100dvh] w-full flex flex-col items-center justify-center bg-transparent overflow-hidden"
     >
-      <div className="section-container relative z-10 text-center flex flex-col items-center gap-10">
+      <div className="section-container relative z-10 text-center flex flex-col items-center gap-12">
         <div className="space-y-4">
           <motion.p 
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 0.8, y: 0 }}
-            transition={{ delay: 0.5, duration: 0.8 }}
-            className="text-primary font-mono text-sm tracking-[0.4em] uppercase"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 0.6, y: 0 }}
+            transition={{ delay: 0.4, duration: 1, ease: [0.22, 1, 0.36, 1] }}
+            className="text-primary font-mono text-sm tracking-[0.5em] uppercase"
           >
             Hello, I'm
           </motion.p>
           
           <div className="overflow-hidden">
             <motion.h1 
-              initial={{ opacity: 0, y: 100 }}
+              initial={{ opacity: 0, y: -100 }} // DROP DOWN from top
               animate={{ opacity: 1, y: 0 }}
               transition={{ 
-                duration: 1.4, 
+                duration: 1.6, 
                 ease: [0.22, 1, 0.36, 1],
                 delay: 0.2
               }}
@@ -89,7 +90,7 @@ export function Hero() {
           <motion.div 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 1.4, duration: 1 }}
+            transition={{ delay: 1.6, duration: 1 }}
             className="h-10 flex items-center justify-center"
           >
             <p className="text-xl md:text-3xl font-light text-white/50 tracking-tight typing-cursor">
@@ -99,9 +100,9 @@ export function Hero() {
         </div>
 
         <motion.div 
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 32 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 1.8, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 1.2, delay: 2, ease: [0.22, 1, 0.36, 1] }}
           className="flex flex-col sm:flex-row gap-8 justify-center w-full max-w-xl"
         >
           <MagneticButton className="flex-1">
@@ -132,10 +133,11 @@ export function Hero() {
         </motion.div>
       </div>
 
+      {/* Absolute Viewport Locked Scroll Indicator */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 2.8, duration: 1 }}
+        transition={{ delay: 3, duration: 1 }}
         className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20"
       >
         <a 
