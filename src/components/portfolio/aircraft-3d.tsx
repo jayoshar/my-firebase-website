@@ -12,6 +12,7 @@ export function Aircraft3D() {
   const aircraftRef = useRef<THREE.Group | null>(null);
   const shadowRef = useRef<THREE.Mesh | null>(null);
   const mouse = useRef({ x: 0, y: 0 });
+  const requestRef = useRef<number>(null);
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -175,7 +176,7 @@ export function Aircraft3D() {
       if (rendererRef.current && sceneRef.current && cameraRef.current) {
         rendererRef.current.render(sceneRef.current, cameraRef.current);
       }
-      requestAnimationFrame(animate);
+      requestRef.current = requestAnimationFrame(animate);
     };
 
     animate();
@@ -184,9 +185,18 @@ export function Aircraft3D() {
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('resize', handleResize);
       containerRef.current?.removeEventListener('click', handleInteraction);
+      if (requestRef.current) cancelAnimationFrame(requestRef.current);
       if (rendererRef.current) {
         rendererRef.current.dispose();
       }
+      // Clean up geometries and materials
+      bodyGeo.dispose();
+      noseGeo.dispose();
+      wingGeo.dispose();
+      tailGeo.dispose();
+      shadowGeo.dispose();
+      material.dispose();
+      shadowMat.dispose();
     };
   }, []);
 

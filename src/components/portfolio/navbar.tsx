@@ -1,3 +1,4 @@
+
 "use client";
 
 import { motion } from "framer-motion";
@@ -8,7 +9,9 @@ export function Navbar() {
     { name: "Home", href: "#home" },
     { name: "Identity", href: "#identity" },
     { name: "Analyses", href: "#analyses" },
-    { name: "Stack", href: "#stack" },
+    { name: "Demo", href: "#demo" },
+    { name: "Skills", href: "#skills" },
+    { name: "Contact", href: "#contact" },
   ];
 
   const handleLinkClick = () => {
@@ -29,8 +32,8 @@ export function Navbar() {
           J. SHARMA
         </motion.a>
         
-        <div className="flex items-center gap-10">
-          <div className="hidden md:flex gap-8">
+        <div className="flex items-center gap-6 lg:gap-10">
+          <div className="hidden md:flex gap-6 lg:gap-8">
             {navLinks.map((link) => (
               <a 
                 key={link.name}

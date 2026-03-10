@@ -7,7 +7,9 @@ import { Hero } from "@/components/portfolio/hero";
 import { IdentityProfile } from "@/components/portfolio/identity-profile";
 import { StrategicOutput } from "@/components/portfolio/strategic-output";
 import { AircraftDesegmentation } from "@/components/portfolio/aircraft-desegmentation";
-import { CoreStack } from "@/components/portfolio/core-stack";
+import { InteractiveDemo } from "@/components/portfolio/interactive-demo";
+import { SkillsDashboard } from "@/components/portfolio/skills-dashboard";
+import { ContactPanel } from "@/components/portfolio/contact-panel";
 import { Footer } from "@/components/portfolio/footer";
 import { ParticlesBackground } from "@/components/portfolio/particles-background";
 import { CustomCursor } from "@/components/portfolio/custom-cursor";
@@ -32,7 +34,9 @@ export default function Home() {
         <IdentityProfile />
         <StrategicOutput />
         <AircraftDesegmentation />
-        <CoreStack />
+        <InteractiveDemo />
+        <SkillsDashboard />
+        <ContactPanel />
         <Footer />
       </div>
     </main>
