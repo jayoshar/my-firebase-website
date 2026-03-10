@@ -37,15 +37,15 @@ export function IdentityProfile() {
                 initial={{ y: 50 }}
                 whileInView={{ y: 0 }}
                 transition={{ duration: 0.8, delay: 0.6 }}
-                className="text-2xl md:text-5xl font-light text-white/90 leading-[1.15] tracking-tight"
+                className="text-2xl md:text-5xl font-light text-white/90 leading-[1.3] tracking-tight"
               >
-                Turning <span className="relative inline-block text-white font-medium italic group">
+                Turning <span className="relative inline-block text-white font-medium italic group px-1">
                   complexity
-                  <span className="absolute -bottom-3 left-0 w-full h-[1px] bg-gradient-to-r from-primary via-[#8b5cf6] to-[#f43f5e] opacity-40"></span>
+                  <span className="absolute bottom-[-10px] left-0 w-full h-[2px] bg-gradient-to-r from-[#00f2ff] via-[#3B82F6] via-[#8b5cf6] to-[#f43f5e] opacity-80 shadow-[0_0_15px_rgba(59,130,246,0.3)]"></span>
                 </span> into 
-                <span className="relative inline-block text-primary font-medium italic ml-3 group">
+                <span className="relative inline-block text-primary font-medium italic ml-3 group px-1">
                   clarity
-                  <span className="absolute -bottom-3 left-0 w-full h-[1px] bg-gradient-to-r from-[#f43f5e] via-[#8b5cf6] to-primary opacity-40"></span>
+                  <span className="absolute bottom-[-10px] left-0 w-full h-[2px] bg-gradient-to-r from-[#f43f5e] via-[#8b5cf6] via-[#3B82F6] to-[#00f2ff] opacity-80 shadow-[0_0_15px_rgba(59,130,246,0.3)]"></span>
                 </span> through 
                 rigorous statistical modeling and editorial precision.
               </motion.p>
