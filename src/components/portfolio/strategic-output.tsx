@@ -123,10 +123,10 @@ export function StrategicOutput() {
           </div>
         </div>
 
-        <div className="embla" ref={emblaRef}>
+        <div className="embla overflow-hidden" ref={emblaRef}>
           <div className="embla__container flex">
             {PROJECTS.map((project, idx) => (
-              <div key={project.id} className="embla__slide flex-[0_0_100%] min-w-0 pl-4 pr-4">
+              <div key={project.id} className="embla__slide flex-[0_0_100%] min-w-0 px-4">
                 <div className="relative h-[600px] w-full rounded-[12px] overflow-hidden border border-white/[0.05] group">
                   {/* Background Image with Scale Parallax */}
                   <div className="absolute inset-0 transition-transform duration-[2000ms] ease-out group-hover:scale-105">
@@ -185,7 +185,7 @@ export function StrategicOutput() {
                   </div>
 
                   {/* Spectrum Glow Corner */}
-                  <div className="absolute -top-40 -right-40 w-96 h-96 bg-spectrum opacity-[0.03] blur-[120px] rounded-full" />
+                  <div className="absolute -top-40 -right-40 w-96 h-96 bg-primary/5 opacity-[0.03] blur-[120px] rounded-full" />
                 </div>
               </div>
             ))}

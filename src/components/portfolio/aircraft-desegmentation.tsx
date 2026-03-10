@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -61,6 +62,7 @@ const SKILL_BADGES = [
 export function AircraftDesegmentation() {
   const [mounted, setMounted] = useState(false);
   const [selectedSkill, setSelectedSkill] = useState<typeof SKILL_BADGES[0] | null>(null);
+  const badgeRefs = useRef<(HTMLDivElement | null)[]>([]);
   const requestRef = useRef<number>(null);
   
   const globalRotationRef = useRef<number>(0);
@@ -82,8 +84,6 @@ export function AircraftDesegmentation() {
 
     const animate = () => {
       const now = performance.now();
-      const badges = document.querySelectorAll('.orbit-skill-badge');
-      
       const elapsed = now - rollStartTimeRef.current;
       let targetExtraVelocity = 0;
       
@@ -92,6 +92,7 @@ export function AircraftDesegmentation() {
         targetExtraVelocity = Math.sin(p * Math.PI) * rollMultiplierRef.current;
       }
 
+      // Sophisticated momentum decay
       const lerpFactor = targetExtraVelocity > currentExtraVelocityRef.current ? 0.15 : 0.04;
       currentExtraVelocityRef.current += (targetExtraVelocity - currentExtraVelocityRef.current) * lerpFactor;
 
@@ -99,7 +100,8 @@ export function AircraftDesegmentation() {
       const BASE_SPEED = 0.0022;
       globalRotationRef.current += BASE_SPEED * currentTotalVelocity;
 
-      badges.forEach((badge: any, index) => {
+      badgeRefs.current.forEach((badge, index) => {
+        if (!badge) return;
         const skill = SKILL_BADGES[index];
         if (!skill) return;
 
@@ -145,10 +147,10 @@ export function AircraftDesegmentation() {
       <div className="section-container">
         <div className="mb-24 space-y-6 text-center">
           <div className="tech-label opacity-40 text-white/40 font-mono text-[10px] tracking-[0.4em] uppercase">Stealth Analytics // Technical_Desegmentation</div>
-          <h2 className="text-5xl md:text-8xl font-headline font-bold tracking-[-0.05em] text-white uppercase">
-            STEALTH <br /><span className="text-primary italic font-light">ANALYTICS</span>
+          <h2 className="text-5xl md:text-8xl font-headline font-bold tracking-[-0.05em] text-white uppercase text-center">
+            STEALTH <br /><span className="text-spectrum italic font-light">ANALYTICS</span>
           </h2>
-          <p className="text-white/40 max-w-2xl mx-auto text-lg font-light leading-relaxed">
+          <p className="text-white/40 max-w-2xl mx-auto text-lg font-light leading-relaxed text-center">
             Technical competencies orbit the F-22 Raptor core in a synchronized gravitational data field. Trigger overdrive with a triple-tap for super-sonic performance.
           </p>
         </div>
@@ -159,10 +161,11 @@ export function AircraftDesegmentation() {
           </div>
 
           <div className="absolute inset-0 z-20 pointer-events-none flex items-center justify-center">
-            {mounted && SKILL_BADGES.map((skill) => (
+            {mounted && SKILL_BADGES.map((skill, index) => (
               <div
                 key={skill.name}
-                className="orbit-skill-badge absolute pointer-events-auto cursor-pointer"
+                ref={el => { badgeRefs.current[index] = el; }}
+                className="absolute pointer-events-auto cursor-pointer"
                 onClick={() => handleSkillClick(skill)}
                 onMouseEnter={() => Haptics.lightTap()}
                 style={{
