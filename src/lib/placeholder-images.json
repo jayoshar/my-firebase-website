@@ -7,6 +7,24 @@
       "imageHint": "professional man portrait"
     },
     {
+      "id": "case-1",
+      "description": "Healthcare Logistics Optimization",
+      "imageUrl": "https://picsum.photos/seed/data-viz-1/800/600",
+      "imageHint": "abstract data"
+    },
+    {
+      "id": "case-2",
+      "description": "Retail Sentiment Engine",
+      "imageUrl": "https://picsum.photos/seed/data-viz-2/800/600",
+      "imageHint": "clean dashboard"
+    },
+    {
+      "id": "case-3",
+      "description": "Fintech Fraud Detection",
+      "imageUrl": "https://picsum.photos/seed/data-viz-3/800/600",
+      "imageHint": "minimalist graph"
+    },
+    {
       "id": "project-sales",
       "description": "Sales Forecasting Dashboard",
       "imageUrl": "https://picsum.photos/seed/sales-viz/800/600",

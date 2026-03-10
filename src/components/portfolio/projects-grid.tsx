@@ -11,28 +11,28 @@ const PROJECTS = [
     id: 1,
     title: "Eco-Stream Analytics",
     desc: "Real-time environmental monitoring platform with interactive data visualization.",
-    image: PlaceHolderImages.find(img => img.id === 'project-sales')?.imageUrl || "",
+    image: PlaceHolderImages.find(img => img.id === 'project-sales')?.imageUrl || null,
     tech: ["Next.js", "D3.js", "Supabase"]
   },
   {
     id: 2,
     title: "Nova Commerce",
     desc: "High-performance headless e-commerce engine with complex filtering.",
-    image: PlaceHolderImages.find(img => img.id === 'project-retail')?.imageUrl || "",
+    image: PlaceHolderImages.find(img => img.id === 'project-retail')?.imageUrl || null,
     tech: ["React", "Shopify", "Tailwind"]
   },
   {
     id: 3,
     title: "Zenith Tasker",
     desc: "Collaborative project management tool with offline-first capabilities.",
-    image: PlaceHolderImages.find(img => img.id === 'project-churn')?.imageUrl || "",
+    image: PlaceHolderImages.find(img => img.id === 'project-churn')?.imageUrl || null,
     tech: ["TypeScript", "PWA", "Firebase"]
   },
   {
     id: 4,
     title: "FinTrack Pro",
     desc: "Personal finance dashboard with predictive spending insights.",
-    image: PlaceHolderImages.find(img => img.id === 'project-stock')?.imageUrl || "",
+    image: PlaceHolderImages.find(img => img.id === 'project-stock')?.imageUrl || null,
     tech: ["Python", "React", "Postgres"]
   }
 ];
@@ -61,13 +61,15 @@ export function ProjectsGrid() {
             className="group relative rounded-3xl overflow-hidden bg-white/[0.03] border border-white/5"
           >
             <div className="relative aspect-[16/10] overflow-hidden">
-              <Image 
-                src={project.image} 
-                alt={project.title} 
-                fill 
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
-                data-ai-hint="modern app interface"
-              />
+              {project.image && (
+                <Image 
+                  src={project.image} 
+                  alt={project.title} 
+                  fill 
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  data-ai-hint="modern app interface"
+                />
+              )}
               <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-4 backdrop-blur-sm">
                 <a href="#" className="h-12 w-12 rounded-full bg-white text-black flex items-center justify-center hover:bg-primary hover:text-white transition-all">
                   <Github className="h-5 w-5" />

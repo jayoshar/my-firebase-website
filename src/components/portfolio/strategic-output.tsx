@@ -18,7 +18,7 @@ const PROJECTS = [
     metric: "18% EFFICIENCY GAIN",
     description: "Reduced delivery latency by 18% using Bayesian predictive modeling. We optimized the entire logistics chain through rigorous uncertainty quantification.",
     tech: ["Python", "PyMC3", "SQL"],
-    image: PlaceHolderImages.find(img => img.id === 'case-1')?.imageUrl || "",
+    image: PlaceHolderImages.find(img => img.id === 'case-1')?.imageUrl || null,
     icon: Target
   },
   {
@@ -27,7 +27,7 @@ const PROJECTS = [
     metric: "94% MODEL ACCURACY",
     description: "Mapped consumer behavior patterns for a $2B turnover luxury retailer. Identified high-value segment triggers using advanced classification algorithms.",
     tech: ["SQL", "Tableau", "Pandas"],
-    image: PlaceHolderImages.find(img => img.id === 'case-2')?.imageUrl || "",
+    image: PlaceHolderImages.find(img => img.id === 'case-2')?.imageUrl || null,
     icon: ShieldCheck
   },
   {
@@ -36,7 +36,7 @@ const PROJECTS = [
     metric: "DYNAMIC ANALYTICS",
     description: "High-fidelity volatility modeling. A dashboard bridging raw telemetry and strategic awareness for real-time tactical decision support.",
     tech: ["Next.js", "D3.js", "Python"],
-    image: PlaceHolderImages.find(img => img.id === 'case-3')?.imageUrl || "",
+    image: PlaceHolderImages.find(img => img.id === 'case-3')?.imageUrl || null,
     icon: Zap
   }
 ];
@@ -130,13 +130,15 @@ export function StrategicOutput() {
                 <div className="relative h-[600px] w-full rounded-[12px] overflow-hidden border border-white/[0.05] group">
                   {/* Background Image with Scale Parallax */}
                   <div className="absolute inset-0 transition-transform duration-[2000ms] ease-out group-hover:scale-105">
-                    <Image 
-                      src={project.image} 
-                      alt={project.title} 
-                      fill 
-                      className="object-cover opacity-40 brightness-[0.4]"
-                      data-ai-hint="analytical data visualization"
-                    />
+                    {project.image && (
+                      <Image 
+                        src={project.image} 
+                        alt={project.title} 
+                        fill 
+                        className="object-cover opacity-40 brightness-[0.4]"
+                        data-ai-hint="analytical data visualization"
+                      />
+                    )}
                     <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent opacity-80" />
                   </div>
 
