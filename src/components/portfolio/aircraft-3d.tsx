@@ -4,8 +4,8 @@ import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 
 /**
- * @fileOverview High-fidelity Gradient Wireframe F-22 Raptor.
- * Features: Ultra-thin technical outline, vertex-color gradient, 
+ * @fileOverview High-fidelity Realistic Gradient Outline F-22 Raptor.
+ * Features: Precision stealth geometry, vertex-color gradient, 
  * and physics-based hovering/interaction.
  */
 
@@ -39,67 +39,74 @@ export function Aircraft3D() {
     containerRef.current.appendChild(renderer.domElement);
     rendererRef.current = renderer;
 
-    // --- Aircraft Construction (Procedural F-22 Wireframe) ---
+    // --- Aircraft Construction (Procedural F-22 Raptor) ---
     const aircraft = new THREE.Group();
     scene.add(aircraft);
     aircraftRef.current = aircraft;
 
-    // Create custom geometry for F-22 silhouette
+    // High-fidelity vertices for a realistic F-22 Raptor silhouette
     const createF22Geometry = () => {
       const geometry = new THREE.BufferGeometry();
       
-      // Precision vertices for F-22 Raptor silhouette
+      // Detailed vertices for F-22 Raptor faceted stealth geometry
       const vertices = new Float32Array([
-        // Fuselage / Nose
-        0, 5, 0,        // 0: Nose Tip
-        -0.8, 1, 0.4,   // 1: Cockpit L
-        0.8, 1, 0.4,    // 2: Cockpit R
-        0, 1.2, 0.7,    // 3: Cockpit Top
+        // Nose / Fuselage
+        0, 6, 0,          // 0: Nose Tip
+        0, 1.5, 0.8,      // 1: Cockpit Top
+        -1, 1, 0.4,       // 2: Cockpit L
+        1, 1, 0.4,        // 3: Cockpit R
+        0, -1, 0.6,       // 4: Mid Fuselage Top
         
-        // Wings
-        -4.5, -1.8, 0,  // 4: Left Wing Tip
-        4.5, -1.8, 0,   // 5: Right Wing Tip
-        -1.2, -4.5, 0,  // 6: Left Aft Body
-        1.2, -4.5, 0,   // 7: Right Aft Body
+        // Wings (The signature Diamond planform)
+        -4.5, -2, 0.1,    // 5: Left Wing Tip
+        4.5, -2, 0.1,     // 6: Right Wing Tip
+        -1.5, -5, 0.1,    // 7: Left Aft Wing/Engine
+        1.5, -5, 0.1,     // 8: Right Aft Wing/Engine
         
-        // Stabilizers (Tails)
-        -2.2, -4.2, 2.2,// 8: Left Tail Top
-        2.2, -4.2, 2.2, // 9: Right Tail Top
-        -0.8, -4.5, 0.2, // 10: Left Tail Base
-        0.8, -4.5, 0.2,  // 11: Right Tail Base
+        // Stabilizers (Tails - Canted at 27 degrees)
+        -2.5, -4.5, 2.5,  // 9: Left Tail Top
+        2.5, -4.5, 2.5,   // 10: Right Tail Top
+        -0.8, -4.8, 0.2,  // 11: Left Tail Base
+        0.8, -4.8, 0.2,   // 12: Right Tail Base
         
-        // Engine Nozzles
-        -0.5, -4.8, 0.1, // 12
-        0.5, -4.8, 0.1,  // 13
-        0, -4.6, -0.3,   // 14 Bottom
+        // Engine Nozzles (Thrust Vectoring Shape)
+        -0.6, -5.5, 0.1,  // 13: Left Engine
+        0.6, -5.5, 0.1,   // 14: Right Engine
+        0, -5.2, -0.2,    // 15: Engine Center Aft
         
-        // Underside detailing
-        0, -1, -0.5,    // 15: Center Belly
+        // Underbody / Intakes
+        -1.2, 0.5, -0.4,  // 16: Left Intake
+        1.2, 0.5, -0.4,   // 17: Right Intake
+        0, -2, -0.6,      // 18: Belly
       ]);
 
       const indices = [
-        // Nose/Cockpit
-        0, 1, 0, 2, 0, 3, 1, 3, 2, 3, 1, 2,
+        // Nose to Cockpit
+        0, 1, 0, 2, 0, 3, 1, 2, 1, 3, 2, 3,
+        // Fuselage
+        1, 4, 2, 5, 3, 6, 4, 11, 4, 12,
         // Wings
-        1, 4, 2, 5, 4, 6, 5, 7, 6, 7,
-        // Tails
-        6, 10, 7, 11, 10, 8, 11, 9, 8, 9,
-        // Rear/Engines
-        6, 12, 7, 13, 12, 13, 12, 14, 13, 14
+        2, 5, 5, 7, 7, 11, 3, 6, 6, 8, 8, 12,
+        // Canted Tails
+        11, 9, 12, 10, 9, 10, 7, 9, 8, 10,
+        // Engines
+        11, 13, 12, 14, 13, 15, 14, 15, 13, 14,
+        // Underside
+        0, 16, 0, 17, 16, 18, 17, 18, 18, 13, 18, 14
       ];
 
       geometry.setAttribute('position', new THREE.BufferAttribute(vertices, 3));
       geometry.setIndex(indices);
 
-      // Create Gradient Colors based on Y position
+      // Create Gradient Colors based on Y position (Nose to Tail)
       const colors = [];
-      const color1 = new THREE.Color(0x3B82F6); // Blue
-      const color2 = new THREE.Color(0xffffff); // White
+      const colorStart = new THREE.Color(0x3B82F6); // Neon Blue
+      const colorEnd = new THREE.Color(0xffffff);   // Pure White
       
       for (let i = 0; i < vertices.length; i += 3) {
         const y = vertices[i + 1];
-        const t = (y + 5) / 10; // Normalized Y
-        const mixedColor = new THREE.Color().lerpColors(color1, color2, t);
+        const t = THREE.MathUtils.clamp((y + 6) / 12, 0, 1); // Normalized Y from -6 to 6
+        const mixedColor = new THREE.Color().lerpColors(colorStart, colorEnd, t);
         colors.push(mixedColor.r, mixedColor.g, mixedColor.b);
       }
       geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
@@ -109,16 +116,26 @@ export function Aircraft3D() {
 
     const f22Geom = createF22Geometry();
 
-    // Material: Thin Gradient Wireframe
+    // Material: Thin, precise gradient outline
     const lineMaterial = new THREE.LineBasicMaterial({
       vertexColors: true,
       transparent: true,
-      opacity: 0.6,
-      linewidth: 1, // Note: WebGL implementation of linewidth is usually fixed at 1
+      opacity: 0.7,
+      linewidth: 1, 
     });
 
     const wireframe = new THREE.LineSegments(f22Geom, lineMaterial);
     aircraft.add(wireframe);
+
+    // Subtle "Skin" for volume (Very low opacity)
+    const meshMaterial = new THREE.MeshBasicMaterial({
+      color: 0x3B82F6,
+      transparent: true,
+      opacity: 0.03,
+      side: THREE.DoubleSide
+    });
+    const skin = new THREE.Mesh(f22Geom, meshMaterial);
+    aircraft.add(skin);
 
     // Initial orientation: Pointing UP
     aircraft.rotation.x = -Math.PI * 0.05;
@@ -173,7 +190,7 @@ export function Aircraft3D() {
         aircraftRef.current.rotation.x = THREE.MathUtils.lerp(aircraftRef.current.rotation.x, targetRotX, 0.05);
         aircraftRef.current.rotation.y = THREE.MathUtils.lerp(aircraftRef.current.rotation.y, targetRotY, 0.05);
 
-        // Barrel Roll Interaction (Immutable fix)
+        // Barrel Roll Interaction
         if (isRolling) {
           const elapsed = time - rollStartTime;
           const progress = Math.min(elapsed / duration, 1);
