@@ -145,7 +145,7 @@ export function Aircraft3D() {
       lastClickTimeRef.current = now;
 
       if (clickCountRef.current === 3) {
-        // TRIPLE TAP: ULTRA OVERDRIVE (15 Spins, Faster, Longer)
+        // TRIPLE TAP: ULTRA OVERDRIVE (15 Spins, 4.5s)
         startRoll(15, 4500, 85);
         clickCountRef.current = 0;
       } else {
@@ -190,14 +190,17 @@ export function Aircraft3D() {
           
           if (progress >= 1) {
             isRollingRef.current = false;
-            // PERSIST THE ROTATION: Add the completed spins to the permanent offset
+            // PERSIST THE ROTATION
             persistentRotationOffsetRef.current += Math.PI * 2 * rollRotationsRef.current;
             rollRotationsRef.current = 1;
           }
         }
 
         aircraftRef.current.rotation.x = THREE.MathUtils.lerp(aircraftRef.current.rotation.x, baseRotX, 0.08);
-        const lerpSpeed = isRollingRef.current ? 1 : 0.15;
+        
+        // Use a sophisticated variable lerp for the Y axis
+        // High speed during roll, gentle sophisticated settle during idle
+        const lerpSpeed = isRollingRef.current ? 1 : 0.06;
         aircraftRef.current.rotation.y = THREE.MathUtils.lerp(aircraftRef.current.rotation.y, targetRotY, lerpSpeed);
       }
 

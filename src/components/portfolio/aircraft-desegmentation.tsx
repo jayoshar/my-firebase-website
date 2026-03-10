@@ -21,6 +21,9 @@ export function AircraftDesegmentation() {
   const rollStartTimeRef = useRef<number>(0);
   const rollDurationRef = useRef<number>(950);
   const rollMultiplierRef = useRef<number>(22);
+  
+  // Kinetic momentum state
+  const currentExtraVelocityRef = useRef<number>(0);
 
   useEffect(() => {
     setMounted(true);
@@ -37,21 +40,25 @@ export function AircraftDesegmentation() {
       const now = performance.now();
       const badges = document.querySelectorAll('.orbit-skill-badge');
       
-      let currentRollVelocity = 1;
       const elapsed = now - rollStartTimeRef.current;
+      let targetExtraVelocity = 0;
       
       if (elapsed < rollDurationRef.current) {
         const p = elapsed / rollDurationRef.current;
-        // Kinetic Centrifugal Torque (Sine-Pulse)
-        // Ensure velocity boost is smooth and completes exactly with the plane
-        currentRollVelocity = 1 + (Math.sin(p * Math.PI) * rollMultiplierRef.current);
-      } else {
-        currentRollVelocity = 1;
+        // Centrifugal Torque Pulse (Sine-Pulse)
+        targetExtraVelocity = Math.sin(p * Math.PI) * rollMultiplierRef.current;
       }
 
-      // Base orbital speed: consistent across all elements
+      // Sophisticated Kinetic Decay
+      // Use a faster lerp for acceleration (0.15) and a much slower one for deceleration (0.04)
+      // This creates the "sophisticated slow down" requested
+      const lerpFactor = targetExtraVelocity > currentExtraVelocityRef.current ? 0.15 : 0.04;
+      currentExtraVelocityRef.current += (targetExtraVelocity - currentExtraVelocityRef.current) * lerpFactor;
+
+      // Base orbital speed (1.0) + the smooth kinetic momentum
+      const currentTotalVelocity = 1 + currentExtraVelocityRef.current;
       const BASE_SPEED = 0.0022;
-      globalRotationRef.current += BASE_SPEED * currentRollVelocity;
+      globalRotationRef.current += BASE_SPEED * currentTotalVelocity;
 
       badges.forEach((badge: any, index) => {
         const skill = SKILL_BADGES[index];
@@ -76,7 +83,6 @@ export function AircraftDesegmentation() {
         const opacity = z > 0 ? 1 : 0.12; 
         const zIndex = z > 0 ? 30 : 1; 
 
-        // Apply hardware-accelerated transforms
         badge.style.transform = `translate3d(${finalX}px, ${finalY}px, 0) scale(${scale})`;
         badge.style.opacity = opacity.toString();
         badge.style.zIndex = zIndex.toString();
