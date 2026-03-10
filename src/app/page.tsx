@@ -5,6 +5,7 @@ import { Navbar } from "@/components/portfolio/navbar";
 import { Hero } from "@/components/portfolio/hero";
 import { IdentityProfile } from "@/components/portfolio/identity-profile";
 import { StrategicOutput } from "@/components/portfolio/strategic-output";
+import { AircraftDesegmentation } from "@/components/portfolio/aircraft-desegmentation";
 import { CoreStack } from "@/components/portfolio/core-stack";
 import { Footer } from "@/components/portfolio/footer";
 import { ParticlesBackground } from "@/components/portfolio/particles-background";
@@ -21,6 +22,7 @@ export default function Home() {
         <Hero />
         <IdentityProfile />
         <StrategicOutput />
+        <AircraftDesegmentation />
         <CoreStack />
         <Footer />
       </div>

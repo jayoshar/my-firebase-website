@@ -1,3 +1,4 @@
+
 "use client";
 
 import { motion } from "framer-motion";
@@ -17,7 +18,6 @@ export function Hero() {
   const phrases = ["Data Analyst", "Statistical Modeler", "Data Storyteller"];
 
   useEffect(() => {
-    // Delay typing start until the main "Drop Down" animation is well underway
     const startTimeout = setTimeout(() => {
       setIsAnimationComplete(true);
     }, 1200);
@@ -62,41 +62,60 @@ export function Hero() {
       className="relative h-[100dvh] w-full flex flex-col items-center justify-center bg-transparent overflow-hidden"
     >
       <div className="section-container relative z-10 text-center flex flex-col items-center gap-10">
-        <motion.div
-          initial={{ opacity: 0, y: -80 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ 
-            duration: 1.4, 
-            ease: [0.22, 1, 0.36, 1],
-            delay: 0.3 // Slight delay so the background settles first
-          }}
-          className="space-y-4"
-        >
-          <p className="text-primary font-mono text-sm tracking-[0.4em] uppercase opacity-80">Hello, I'm</p>
-          <h1 className="h1-hero text-white">
-            JAY SHARMA
-          </h1>
-          <div className="h-10 flex items-center justify-center">
+        <div className="space-y-4">
+          <motion.p 
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 0.8, y: 0 }}
+            transition={{ delay: 0.5, duration: 0.8 }}
+            className="text-primary font-mono text-sm tracking-[0.4em] uppercase"
+          >
+            Hello, I'm
+          </motion.p>
+          
+          <div className="overflow-hidden">
+            <motion.h1 
+              initial={{ opacity: 0, y: 150 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ 
+                duration: 1.4, 
+                ease: [0.22, 1, 0.36, 1],
+                delay: 0.2
+              }}
+              className="h1-hero text-white"
+            >
+              JAY SHARMA
+            </motion.h1>
+          </div>
+
+          <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 1.4, duration: 1 }}
+            className="h-10 flex items-center justify-center"
+          >
             <p className="text-xl md:text-3xl font-light text-white/50 tracking-tight typing-cursor">
               {text}
             </p>
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
 
         <motion.div 
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 1.2, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 1, delay: 1.8, ease: [0.22, 1, 0.36, 1] }}
           className="flex flex-col sm:flex-row gap-8 justify-center w-full max-w-xl"
         >
           <MagneticButton className="flex-1">
             <Button 
               size="lg" 
-              className="w-full h-[52px] haptic-click rounded-[8px]" 
+              className="w-full h-[52px] haptic-click rounded-[8px] relative overflow-hidden group" 
               onClick={handleCTA}
               asChild
             >
-              <a href="#analyses">Explore Work</a>
+              <a href="#analyses">
+                <span className="relative z-10">Explore Work</span>
+                <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-500" />
+              </a>
             </Button>
           </MagneticButton>
           
@@ -117,11 +136,11 @@ export function Hero() {
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 2.2, duration: 1 }}
+        transition={{ delay: 2.8, duration: 1 }}
         className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20"
       >
         <a 
-          href="#analyses" 
+          href="#identity" 
           className="flex flex-col items-center gap-3 group haptic-click"
           onClick={() => Haptics.lightTap()}
         >
