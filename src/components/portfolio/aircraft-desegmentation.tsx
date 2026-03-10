@@ -16,12 +16,14 @@ export function AircraftDesegmentation() {
   const [mounted, setMounted] = useState(false);
   const requestRef = useRef<number>(null);
   const orbitDataRef = useRef<any[]>([]);
+  const rollStartTimeRef = useRef<number>(0);
+  const rollDurationRef = useRef<number>(1200);
 
   useEffect(() => {
     setMounted(true);
 
     // Initialize individual orbit data for organic movement
-    orbitDataRef.current = SKILL_BADGES.map((skill, index) => ({
+    orbitDataRef.current = SKILL_BADGES.map((skill) => ({
       name: skill.name,
       angle: (skill.angleOffset * Math.PI) / 180,
       speed: 0.0012 + Math.random() * 0.0008,
@@ -29,14 +31,33 @@ export function AircraftDesegmentation() {
       distanceY: 160 + Math.random() * 30,
     }));
 
+    const handleAircraftRoll = (e: any) => {
+      rollStartTimeRef.current = performance.now();
+      rollDurationRef.current = e.detail?.duration || 1200;
+    };
+
+    window.addEventListener('aircraft-roll', handleAircraftRoll);
+
     const animate = () => {
+      const now = performance.now();
       const badges = document.querySelectorAll('.orbit-skill-badge');
       
+      // Calculate global roll multiplier
+      let rollMultiplier = 1;
+      const elapsed = now - rollStartTimeRef.current;
+      if (elapsed < rollDurationRef.current) {
+        const p = elapsed / rollDurationRef.current;
+        // Ease-out quintic for the multiplier curve
+        const curve = 1 - Math.pow(1 - p, 5);
+        // Peaking at 20x speed boost for visual impact
+        rollMultiplier = 1 + (Math.sin(p * Math.PI) * 15);
+      }
+
       badges.forEach((badge: any, index) => {
         const data = orbitDataRef.current[index];
         if (!data) return;
 
-        data.angle += data.speed;
+        data.angle += data.speed * rollMultiplier;
 
         // Elliptical math for orbit
         const x = Math.cos(data.angle) * data.distanceX;
@@ -51,7 +72,7 @@ export function AircraftDesegmentation() {
         // Depth effects
         const scale = 1 + (z * 0.22); 
         const opacity = z > 0 ? 1 : 0.15; // Pass behind aircraft (dim heavily)
-        const zIndex = z > 0 ? 30 : 1; // Physics-based Z-index
+        const zIndex = z > 0 ? 30 : 1; 
 
         badge.style.transform = `translate(${finalX}px, ${finalY}px) scale(${scale})`;
         badge.style.opacity = opacity.toString();
@@ -65,6 +86,7 @@ export function AircraftDesegmentation() {
 
     return () => {
       if (requestRef.current) cancelAnimationFrame(requestRef.current);
+      window.removeEventListener('aircraft-roll', handleAircraftRoll);
     };
   }, []);
 

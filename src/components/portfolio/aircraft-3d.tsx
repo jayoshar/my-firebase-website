@@ -170,6 +170,8 @@ export function Aircraft3D() {
       if (!isRolling) {
         isRolling = true;
         rollStartTime = performance.now();
+        // Dispatch event for skill badges synchronization
+        window.dispatchEvent(new CustomEvent('aircraft-roll', { detail: { duration } }));
       }
     };
     containerRef.current.addEventListener('click', handleMouseClick);
@@ -183,12 +185,11 @@ export function Aircraft3D() {
         aircraftRef.current.position.y = Math.sin(elapsedTime * 1.2) * 0.2;
         aircraftRef.current.rotation.z = Math.sin(elapsedTime * 0.8) * 0.03;
 
-        // Mouse Parallax
-        const targetRotX = -Math.PI * 0.05 + (mouseY * 0.3);
-        const targetRotY = mouseX * 0.5;
+        // Base Target Rotation (Parallax)
+        const baseRotX = -Math.PI * 0.05 + (mouseY * 0.3);
+        const baseRotY = mouseX * 0.5;
         
-        aircraftRef.current.rotation.x = THREE.MathUtils.lerp(aircraftRef.current.rotation.x, targetRotX, 0.05);
-        aircraftRef.current.rotation.y = THREE.MathUtils.lerp(aircraftRef.current.rotation.y, targetRotY, 0.05);
+        let targetRotY = baseRotY;
 
         // Barrel Roll Interaction
         if (isRolling) {
@@ -197,15 +198,18 @@ export function Aircraft3D() {
           
           // Easing function (Quintic)
           const p = progress < 0.5 
-            ? 16 * progress * progress * progress * progress * progress 
+            ? 16 * Math.pow(progress, 5) 
             : 1 - Math.pow(-2 * progress + 2, 5) / 2;
 
-          aircraftRef.current.rotation.y += p * Math.PI * 2;
+          targetRotY = baseRotY + (p * Math.PI * 2);
           
           if (progress >= 1) {
             isRolling = false;
           }
         }
+
+        aircraftRef.current.rotation.x = THREE.MathUtils.lerp(aircraftRef.current.rotation.x, baseRotX, 0.05);
+        aircraftRef.current.rotation.y = THREE.MathUtils.lerp(aircraftRef.current.rotation.y, targetRotY, 0.1);
       }
 
       if (rendererRef.current && sceneRef.current && cameraRef.current) {
@@ -229,7 +233,7 @@ export function Aircraft3D() {
       <div ref={containerRef} className="w-full h-full cursor-pointer" />
       <div className="absolute inset-0 pointer-events-none border border-primary/5 rounded-[12px]">
         <div className="absolute top-4 left-4 font-mono text-[9px] text-primary/40 uppercase tracking-[0.3em]">
-          SYSTEM_CORE: STEALTH_VECTOR_V2
+          SYSTEM_CORE: STEALTH_VECTOR_V3
         </div>
       </div>
     </div>
