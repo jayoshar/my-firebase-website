@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useEffect, useCallback } from "react";
@@ -42,7 +41,7 @@ const PROJECTS = [
 ];
 
 export function StrategicOutput() {
-  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, duration: 30 });
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, duration: 40 });
   const [selectedIndex, setSelectedIndex] = useState(0);
 
   const onSelect = useCallback(() => {
@@ -101,25 +100,7 @@ export function StrategicOutput() {
                 SELECTED <br /><span className="text-white/10 italic font-light">ANALYSES</span>
               </motion.h2>
             </div>
-            
-            <div className="flex gap-4 pb-4">
-              <Button 
-                variant="outline" 
-                size="icon" 
-                onClick={scrollPrev}
-                className="h-12 w-12 rounded-full border-white/10 hover:border-primary/50 transition-colors"
-              >
-                <ArrowLeft className="h-5 w-5" />
-              </Button>
-              <Button 
-                variant="outline" 
-                size="icon" 
-                onClick={scrollNext}
-                className="h-12 w-12 rounded-full border-white/10 hover:border-primary/50 transition-colors"
-              >
-                <ArrowRight className="h-5 w-5" />
-              </Button>
-            </div>
+            {/* Navigation buttons moved below for a seamless integrated look */}
           </div>
         </div>
 
@@ -192,16 +173,42 @@ export function StrategicOutput() {
           </div>
         </div>
 
-        {/* Progress Indicators */}
-        <div className="mt-12 flex justify-center gap-3">
-          {PROJECTS.map((_, idx) => (
-            <button
-              key={idx}
-              onClick={() => scrollTo(idx)}
-              className={`h-1.5 transition-all duration-500 rounded-full ${selectedIndex === idx ? 'w-12 bg-primary' : 'w-2 bg-white/10'}`}
-              aria-label={`Go to slide ${idx + 1}`}
-            />
-          ))}
+        {/* Seamless Navigation merged below */}
+        <div className="mt-16 flex flex-col md:flex-row items-center justify-between gap-8 border-t border-white/[0.05] pt-12">
+          <div className="flex items-center gap-3">
+            {PROJECTS.map((_, idx) => (
+              <button
+                key={idx}
+                onClick={() => scrollTo(idx)}
+                className={`h-1.5 transition-all duration-500 rounded-full ${selectedIndex === idx ? 'w-12 bg-primary' : 'w-2 bg-white/10'}`}
+                aria-label={`Go to slide ${idx + 1}`}
+              />
+            ))}
+          </div>
+
+          <div className="flex items-center gap-4">
+            <span className="font-mono text-[10px] text-white/20 tracking-[0.4em] uppercase mr-4">
+              {String(selectedIndex + 1).padStart(2, '0')} // {String(PROJECTS.length).padStart(2, '0')}
+            </span>
+            <Button 
+              variant="outline" 
+              size="icon" 
+              onClick={scrollPrev}
+              className="h-14 w-14 rounded-full border-white/10 hover:border-primary/50 transition-all active:scale-95"
+              aria-label="Previous analysis"
+            >
+              <ArrowLeft className="h-5 w-5" />
+            </Button>
+            <Button 
+              variant="outline" 
+              size="icon" 
+              onClick={scrollNext}
+              className="h-14 w-14 rounded-full border-white/10 hover:border-primary/50 transition-all active:scale-95"
+              aria-label="Next analysis"
+            >
+              <ArrowRight className="h-5 w-5" />
+            </Button>
+          </div>
         </div>
       </div>
     </section>
