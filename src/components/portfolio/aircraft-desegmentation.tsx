@@ -66,8 +66,8 @@ export function AircraftDesegmentation() {
   const requestRef = useRef<number>(null);
   const sectionRef = useRef<HTMLDivElement>(null);
   
-  // Trigger entry roll when in view
-  const isInView = useInView(sectionRef, { once: true, amount: 0.4 });
+  // Set once: false to trigger entry effects every time
+  const isInView = useInView(sectionRef, { once: false, amount: 0.4 });
   
   const globalRotationRef = useRef<number>(0);
   const rollStartTimeRef = useRef<number>(0);
@@ -79,7 +79,7 @@ export function AircraftDesegmentation() {
     setMounted(true);
 
     if (isInView) {
-      // Trigger a "Sonic Entry" barrel roll on first appearance
+      // Trigger a "Sonic Entry" barrel roll every time it comes into view
       window.dispatchEvent(new CustomEvent('aircraft-roll', { 
         detail: { duration: 1500, multiplier: 32 } 
       }));
@@ -160,7 +160,7 @@ export function AircraftDesegmentation() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: false }}
             className="tech-label"
           >
             Stealth Analytics // Technical_Desegmentation
@@ -168,7 +168,7 @@ export function AircraftDesegmentation() {
           <motion.h2 
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
+            viewport={{ once: false }}
             transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
             className="h2-section text-center"
           >
@@ -177,7 +177,7 @@ export function AircraftDesegmentation() {
           <motion.p 
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
+            viewport={{ once: false }}
             transition={{ delay: 0.3 }}
             className="text-white/40 max-w-2xl mx-auto text-lg font-light leading-relaxed text-center"
           >
@@ -185,11 +185,11 @@ export function AircraftDesegmentation() {
           </motion.p>
         </div>
 
-        {/* 3D Container with Sophisticated Materialization Effect */}
+        {/* 3D Container with Sophisticated Materialization Effect triggered every view */}
         <motion.div 
           initial={{ opacity: 0, scale: 0.8, filter: "blur(20px)" }}
           whileInView={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-          viewport={{ once: true, amount: 0.3 }}
+          viewport={{ once: false, amount: 0.3 }}
           transition={{ 
             duration: 1.5, 
             ease: [0.22, 1, 0.36, 1],
