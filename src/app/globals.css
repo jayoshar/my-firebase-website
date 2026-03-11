@@ -99,6 +99,25 @@
   50% { transform: translateY(5px); }
 }
 
+@keyframes radar-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes radar-ping {
+  0% { transform: scale(0.8); opacity: 0.8; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+.radar-ping-effect::after {
+  content: '';
+  @apply absolute inset-0 rounded-full border border-primary/40 pointer-events-none opacity-0;
+}
+
+.radar-ping-effect:hover::after {
+  animation: radar-ping 1.5s infinite cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .chevron-bounce {
   animation: bounce-subtle 2s infinite ease-in-out;
 }
