@@ -52,6 +52,8 @@ export function ParticlesBackground() {
       originY: number;
       density: number;
       color: string;
+      jostleX: number = 0;
+      jostleY: number = 0;
 
       constructor(isStardust = false) {
         this.x = Math.random() * canvas!.width;
@@ -62,44 +64,61 @@ export function ParticlesBackground() {
         this.speedX = (Math.random() * 0.4 - 0.2) * (isStardust ? 0.5 : 1);
         this.speedY = (Math.random() * 0.4 - 0.2) * (isStardust ? 0.5 : 1);
         this.density = Math.random() * 30 + 10;
-        this.color = isStardust ? "rgba(59, 130, 246, 0.05)" : "rgba(59, 130, 246, 0.2)";
+        this.color = isStardust ? "rgba(59, 130, 246, 0.08)" : "rgba(59, 130, 246, 0.25)";
       }
 
-      update() {
-        // Basic movement
+      update(now: number) {
+        // Base movement
         this.originX += this.speedX;
         this.originY += this.speedY;
 
-        // Wrap around for the original paths
+        // Wrap around
         if (this.originX > canvas!.width) this.originX = 0;
         else if (this.originX < 0) this.originX = canvas!.width;
         if (this.originY > canvas!.height) this.originY = 0;
         else if (this.originY < 0) this.originY = canvas!.height;
 
-        // Mouse Repulsion Logic
-        let dx = mouseRef.current.x - this.originX;
-        let dy = mouseRef.current.y - this.originY;
-        let distance = Math.sqrt(dx * dx + dy * dy);
-        let forceDirectionX = dx / distance;
-        let forceDirectionY = dy / distance;
-        let maxDistance = 150;
-        let force = (maxDistance - distance) / maxDistance;
-        let directionX = forceDirectionX * force * this.density;
-        let directionY = forceDirectionY * force * this.density;
+        // Reset jostle
+        this.jostleX *= 0.95;
+        this.jostleY *= 0.95;
 
+        // Nexus Wave Influence
+        nexusPoints.current.forEach(point => {
+          const elapsed = now - point.startTime;
+          const duration = 1500;
+          const progress = Math.max(0, Math.min(1, elapsed / duration));
+          const waveRadius = point.maxRadius * (1 - Math.pow(1 - progress, 5));
+          
+          const dx = this.originX - point.x;
+          const dy = this.originY - point.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          
+          // If particle is near the wavefront
+          if (Math.abs(dist - waveRadius) < 30) {
+            const push = (1 - Math.abs(dist - waveRadius) / 30) * (1 - progress) * 15;
+            this.jostleX += (dx / dist) * push;
+            this.jostleY += (dy / dist) * push;
+          }
+        });
+
+        // Mouse Repulsion
+        let dx = mouseRef.current.x - (this.originX + this.jostleX);
+        let dy = mouseRef.current.y - (this.originY + this.jostleY);
+        let distance = Math.sqrt(dx * dx + dy * dy);
+        let maxDistance = 180;
+        
         if (distance < maxDistance) {
-          this.x -= directionX;
-          this.y -= directionY;
+          let force = (maxDistance - distance) / maxDistance;
+          let directionX = (dx / distance) * force * this.density;
+          let directionY = (dy / distance) * force * this.density;
+          this.x = (this.originX + this.jostleX) - directionX;
+          this.y = (this.originY + this.jostleY) - directionY;
         } else {
-          // Spring back to origin
-          if (this.x !== this.originX) {
-            let dx = this.x - this.originX;
-            this.x -= dx / 15;
-          }
-          if (this.y !== this.originY) {
-            let dy = this.y - this.originY;
-            this.y -= dy / 15;
-          }
+          // Elastic spring back
+          const targetX = this.originX + this.jostleX;
+          const targetY = this.originY + this.jostleY;
+          this.x += (targetX - this.x) * 0.1;
+          this.y += (targetY - this.y) * 0.1;
         }
       }
 
@@ -115,8 +134,8 @@ export function ParticlesBackground() {
     const init = () => {
       particles = [];
       stardust = [];
-      const numberOfParticles = (canvas.width * canvas.height) / 15000;
-      const numberOfStardust = (canvas.width * canvas.height) / 40000;
+      const numberOfParticles = (canvas.width * canvas.height) / 12000;
+      const numberOfStardust = (canvas.width * canvas.height) / 35000;
       
       for (let i = 0; i < numberOfParticles; i++) {
         particles.push(new Particle());
@@ -128,34 +147,32 @@ export function ParticlesBackground() {
 
     const handleGlobalClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
-      const isInteractive = target.closest('button, a, .haptic-click, .interactive-target');
-      if (isInteractive && !target.classList.contains('z-0')) return;
+      const isInteractive = target.closest('button, a, .interactive-target');
+      if (isInteractive) return;
 
       const rect = canvas.getBoundingClientRect();
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
 
-      // Add High-Fidelity Nexus Ripple
       nexusPoints.current.push({
         x,
         y,
         startTime: performance.now(),
-        maxRadius: 220 + Math.random() * 100,
-        color: '59, 130, 246'
+        maxRadius: 350 + Math.random() * 150,
+        color: '59, 130, 246' // Aerospace Blue
       });
 
-      // Add Cinematic Burst
-      for (let i = 0; i < 20; i++) {
+      for (let i = 0; i < 25; i++) {
         const angle = Math.random() * Math.PI * 2;
-        const force = Math.random() * 6 + 2;
+        const force = Math.random() * 8 + 3;
         burstParticles.current.push({
           x,
           y,
           vx: Math.cos(angle) * force,
           vy: Math.sin(angle) * force,
           life: 1.0,
-          alpha: 0.8,
-          size: Math.random() * 1.5 + 0.5
+          alpha: 0.9,
+          size: Math.random() * 2 + 0.5
         });
       }
     };
@@ -178,36 +195,34 @@ export function ParticlesBackground() {
 
         if (progress >= 1) return false;
 
-        const ease = 1 - Math.pow(1 - progress, 5); // Quintic Out
-        const radius = Math.max(0.1, point.maxRadius * ease);
         const opacity = 1 - progress;
-
-        // Stage 1: Primary Precision Wave
-        ctx.strokeStyle = `rgba(${point.color}, ${opacity * 0.3})`;
-        ctx.lineWidth = 1;
+        
+        // Stage 1: Primary Shockwave (Cyan/Blue)
+        const pRadius = point.maxRadius * (1 - Math.pow(1 - progress, 5));
+        ctx.strokeStyle = `rgba(0, 242, 255, ${opacity * 0.35})`;
+        ctx.lineWidth = 1.5;
         ctx.beginPath();
-        ctx.arc(point.x, point.y, radius, 0, Math.PI * 2);
+        ctx.arc(point.x, point.y, Math.max(0.1, pRadius), 0, Math.PI * 2);
         ctx.stroke();
 
-        // Stage 2: Secondary Harmonic Wave
-        if (progress > 0.08) {
-          const sProgress = Math.max(0, Math.min(1, (progress - 0.08) / 0.92));
-          const sEase = 1 - Math.pow(1 - sProgress, 4);
-          const sRadius = Math.max(0.1, radius * 0.85 * sEase);
-          ctx.strokeStyle = `rgba(${point.color}, ${opacity * 0.15})`;
+        // Stage 2: Harmonic Echo (Blue/Purple)
+        if (progress > 0.1) {
+          const sProgress = Math.max(0, Math.min(1, (progress - 0.1) / 0.9));
+          const sRadius = pRadius * 0.85 * (1 - Math.pow(1 - sProgress, 4));
+          ctx.strokeStyle = `rgba(59, 130, 246, ${opacity * 0.2})`;
+          ctx.lineWidth = 1;
           ctx.beginPath();
-          ctx.arc(point.x, point.y, sRadius, 0, Math.PI * 2);
+          ctx.arc(point.x, point.y, Math.max(0.1, sRadius), 0, Math.PI * 2);
           ctx.stroke();
         }
 
-        // Stage 3: Visual Echo
-        if (progress > 0.15) {
-          const eProgress = Math.max(0, Math.min(1, (progress - 0.15) / 0.85));
-          const eEase = 1 - Math.pow(1 - eProgress, 3);
-          const eRadius = Math.max(0.1, radius * 0.6 * eEase);
-          ctx.strokeStyle = `rgba(${point.color}, ${opacity * 0.08})`;
+        // Stage 3: Visual Decay Grid Echo
+        if (progress > 0.2) {
+          const eProgress = Math.max(0, Math.min(1, (progress - 0.2) / 0.8));
+          const eRadius = pRadius * 0.7 * (1 - Math.pow(1 - eProgress, 3));
+          ctx.strokeStyle = `rgba(139, 92, 246, ${opacity * 0.1})`;
           ctx.beginPath();
-          ctx.arc(point.x, point.y, eRadius, 0, Math.PI * 2);
+          ctx.arc(point.x, point.y, Math.max(0.1, eRadius), 0, Math.PI * 2);
           ctx.stroke();
         }
 
@@ -220,10 +235,10 @@ export function ParticlesBackground() {
       burstParticles.current = burstParticles.current.filter(p => {
         p.x += p.vx;
         p.y += p.vy;
-        p.vx *= 0.92; // Friction
-        p.vy *= 0.92;
-        p.life -= 0.012;
-        p.alpha -= 0.012;
+        p.vx *= 0.94;
+        p.vy *= 0.94;
+        p.life -= 0.015;
+        p.alpha -= 0.015;
 
         if (p.life <= 0) return false;
 
@@ -243,18 +258,17 @@ export function ParticlesBackground() {
           const dy = particles[a].y - particles[b].y;
           const distance = Math.sqrt(dx * dx + dy * dy);
 
-          if (distance < 160) {
-            // Neural-Link Visual Language
-            const baseAlpha = 0.08 * (1 - distance / 160);
+          if (distance < 180) {
+            const baseAlpha = 0.12 * (1 - distance / 180);
             
-            // Influence alpha by mouse proximity
+            // Mouse Proximity influence on connection brightness
             let mdx = mouseRef.current.x - (particles[a].x + particles[b].x) / 2;
             let mdy = mouseRef.current.y - (particles[a].y + particles[b].y) / 2;
             let mDist = Math.sqrt(mdx * mdx + mdy * mdy);
-            let mouseInfluence = mDist < 150 ? (1 - mDist / 150) * 0.1 : 0;
+            let mouseInfluence = mDist < 200 ? (1 - mDist / 200) * 0.15 : 0;
 
             ctx.strokeStyle = `rgba(255, 255, 255, ${baseAlpha + mouseInfluence})`;
-            ctx.lineWidth = 0.6;
+            ctx.lineWidth = 0.8;
             ctx.beginPath();
             ctx.moveTo(particles[a].x, particles[a].y);
             ctx.lineTo(particles[b].x, particles[b].y);
@@ -265,19 +279,16 @@ export function ParticlesBackground() {
     };
 
     const animate = (time: number) => {
-      // Deep Obsidian Background Clear
       ctx.fillStyle = "#050505";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       
-      // Draw Stardust Layer (Parallax Background)
       for (let i = 0; i < stardust.length; i++) {
-        stardust[i].update();
+        stardust[i].update(time);
         stardust[i].draw();
       }
 
-      // Draw Main Particle Neural Network
       for (let i = 0; i < particles.length; i++) {
-        particles[i].update();
+        particles[i].update(time);
         particles[i].draw();
       }
       
