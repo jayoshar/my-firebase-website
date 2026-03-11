@@ -36,6 +36,7 @@
   body {
     @apply bg-background text-foreground antialiased selection:bg-primary selection:text-white;
     background-color: #050505;
+    line-height: 1.2;
   }
 }
 
@@ -56,12 +57,12 @@
   }
 
   .h1-hero {
-    @apply text-display-1 uppercase;
+    @apply text-[3rem] font-black uppercase;
     line-height: 1.2;
   }
 
   .h2-section {
-    @apply text-display-2 uppercase;
+    @apply text-[2rem] font-black uppercase;
     line-height: 1.2;
   }
 

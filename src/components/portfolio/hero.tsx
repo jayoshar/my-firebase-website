@@ -2,55 +2,11 @@
 
 import { motion } from "framer-motion";
 import { MagneticButton } from "./magnetic-button";
-import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Haptics } from "@/lib/haptics";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, ArrowRight } from "lucide-react";
 
 export function Hero() {
-  const [text, setText] = useState("");
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [loopNum, setLoopNum] = useState(0);
-  const [typingSpeed, setTypingSpeed] = useState(150);
-  const [isAnimationComplete, setIsAnimationComplete] = useState(false);
-
-  const phrases = ["Data Analyst", "Statistical Modeler", "Data Storyteller"];
-
-  useEffect(() => {
-    const startTimeout = setTimeout(() => {
-      setIsAnimationComplete(true);
-    }, 1200);
-
-    return () => clearTimeout(startTimeout);
-  }, []);
-
-  useEffect(() => {
-    if (!isAnimationComplete) return;
-
-    const handleTyping = () => {
-      const i = loopNum % phrases.length;
-      const fullText = phrases[i];
-
-      setText(
-        isDeleting
-          ? fullText.substring(0, text.length - 1)
-          : fullText.substring(0, text.length + 1)
-      );
-
-      setTypingSpeed(isDeleting ? 75 : 150);
-
-      if (!isDeleting && text === fullText) {
-        setTimeout(() => setIsDeleting(true), 2000);
-      } else if (isDeleting && text === "") {
-        setIsDeleting(false);
-        setLoopNum(loopNum + 1);
-      }
-    };
-
-    const timer = setTimeout(handleTyping, typingSpeed);
-    return () => clearTimeout(timer);
-  }, [text, isDeleting, loopNum, typingSpeed, isAnimationComplete]);
-
   const handleCTA = () => {
     Haptics.solidClick();
   };
@@ -58,62 +14,56 @@ export function Hero() {
   return (
     <section 
       id="home" 
-      className="relative min-h-[100dvh] w-full flex flex-col items-center justify-center bg-transparent overflow-hidden"
+      className="relative min-h-screen w-full flex flex-col items-center justify-center bg-transparent overflow-hidden py-20"
     >
-      <div className="section-container relative z-10 text-center flex flex-col items-center gap-12">
-        <div className="space-y-4">
+      <div className="section-container relative z-10 text-center flex flex-col items-center max-w-4xl">
+        <div className="space-y-0">
           <motion.p 
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 0.5, y: 0 }}
-            transition={{ delay: 0.6, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="tech-label text-primary"
+            transition={{ delay: 0.6, duration: 0.8 }}
+            className="font-mono text-[10px] tracking-[0.5em] text-primary uppercase mb-6"
           >
-            Tactical // Strategic Clarity
+            STRATEGIC_ANALYST // ARCHIVE_2026
           </motion.p>
           
-          <div className="overflow-hidden">
-            <motion.h1 
-              initial={{ opacity: 0, y: 200 }} 
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ 
-                duration: 1.4, 
-                ease: [0.22, 1, 0.36, 1],
-                delay: 0.1
-              }}
-              className="h1-hero text-white"
-            >
-              JAY SHARMA
-            </motion.h1>
-          </div>
+          <motion.h1 
+            initial={{ opacity: 0, y: 20 }} 
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="text-[3rem] font-black text-white leading-tight tracking-tighter uppercase mb-6"
+          >
+            I turn complex data into{" "}
+            <span className="text-spectrum italic inline-block px-8 pb-4">
+              strategic clarity
+            </span>.
+          </motion.h1>
 
-          <motion.div 
+          <motion.p 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 1.4, duration: 0.8 }}
-            className="h-10 flex items-center justify-center"
+            transition={{ delay: 0.4, duration: 0.8 }}
+            className="text-[2rem] font-light text-white/40 tracking-tight leading-snug mb-6"
           >
-            <p className="text-xl md:text-3xl font-light text-white/40 tracking-tight typing-cursor">
-              {text}
-            </p>
-          </motion.div>
+            Specializing in Bayesian predictive modeling and high-fidelity data storytelling.
+          </motion.p>
         </div>
 
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 1.8, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-col sm:flex-row gap-8 justify-center w-full max-w-xl"
+          transition={{ duration: 0.8, delay: 0.6 }}
+          className="flex flex-col sm:flex-row gap-6 justify-center w-full max-w-lg mt-6"
         >
           <MagneticButton className="flex-1">
             <Button 
               size="lg" 
-              className="w-full h-[56px] rounded-[8px] relative overflow-hidden group bg-primary hover:bg-primary/90" 
+              className="w-full h-[56px] rounded-[8px] bg-primary hover:bg-primary/90 text-[1rem] font-bold tracking-[0.1em] uppercase group" 
               onClick={handleCTA}
               asChild
             >
               <a href="#analyses">
-                <span className="relative z-10 text-sm font-black tracking-[0.2em] uppercase">Explore Output</span>
-                <div className="absolute inset-0 bg-white/10 translate-y-full group-hover:translate-y-0 transition-transform duration-500" />
+                SEE PROJECTS <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
               </a>
             </Button>
           </MagneticButton>
@@ -122,11 +72,11 @@ export function Hero() {
             <Button 
               variant="outline" 
               size="lg" 
-              className="w-full h-[56px] rounded-[8px] border-white/10" 
+              className="w-full h-[56px] rounded-[8px] border-white/10 text-[1rem] font-bold tracking-[0.1em] uppercase" 
               onClick={handleCTA}
               asChild
             >
-              <a href="#identity" className="text-sm font-black tracking-[0.2em] uppercase">Identity Profile</a>
+              <a href="#identity">IDENTITY PROFILE</a>
             </Button>
           </MagneticButton>
         </motion.div>
@@ -135,18 +85,14 @@ export function Hero() {
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 2.5, duration: 1 }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20"
+        transition={{ delay: 1.2, duration: 1 }}
+        className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 hidden md:block"
       >
         <a 
           href="#identity" 
           className="flex flex-col items-center gap-3 group"
           onClick={() => Haptics.lightTap()}
-          aria-label="Scroll to identity profile"
         >
-          <span className="tech-label text-white/20 group-hover:text-primary transition-colors duration-300">
-            Scanning_Profile
-          </span>
           <div className="mouse-icon">
             <div className="mouse-wheel" />
           </div>
