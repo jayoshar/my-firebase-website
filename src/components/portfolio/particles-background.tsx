@@ -133,9 +133,12 @@ export function ParticlesBackground() {
         if (progress >= 1) return false;
         if (progress < 0) return true; // Hold until startTime is reached
 
+        // Safety Clamp Progress
+        progress = Math.max(0, Math.min(1, progress));
+
         const ease = 1 - Math.pow(1 - progress, 4); // Quintic Out
-        const radius = Math.max(0.1, point.maxRadius * ease);
-        const opacity = Math.max(0, 1 - progress);
+        const radius = Math.max(0.1, point.maxRadius * ease); // Safety Clamp Radius
+        const opacity = Math.max(0, 1 - progress); // Safety Clamp Opacity
 
         ctx.strokeStyle = `rgba(${point.color}, ${opacity * 0.4})`;
         ctx.lineWidth = 1;
@@ -147,7 +150,7 @@ export function ParticlesBackground() {
 
         // Secondary Delayed Ring
         if (progress > 0.1) {
-          const innerProgress = (progress - 0.1) / 0.9;
+          const innerProgress = Math.max(0, Math.min(1, (progress - 0.1) / 0.9));
           const innerEase = 1 - Math.pow(1 - innerProgress, 4);
           const innerRadius = Math.max(0.1, radius * 0.7 * innerEase);
           
