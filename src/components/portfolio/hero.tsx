@@ -46,7 +46,7 @@ function DecodingText({ text }: { text: string }) {
   }, [text]);
 
   return (
-    <span className="inline-block px-8 pb-4">
+    <span className="text-spectrum font-black">
       {displayText}
     </span>
   );
@@ -99,7 +99,7 @@ export function Hero() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.4 }}
-                className="text-2xl md:text-3xl font-light text-white/30 tracking-[0.3em] font-headline min-h-[1.5em]"
+                className="text-2xl md:text-4xl tracking-[0.3em] font-headline min-h-[1.5em]"
               >
                 <DecodingText text={ROLES[roleIndex]} />
               </motion.div>
