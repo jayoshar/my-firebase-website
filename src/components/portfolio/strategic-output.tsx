@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useCallback } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import useEmblaCarousel from "embla-carousel-react";
 import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
@@ -84,7 +84,7 @@ export function StrategicOutput() {
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="font-mono text-[10px] text-primary tracking-[0.6em] uppercase"
+            className="tech-label"
           >
             STRATEGIC_OUTPUT // CASE_STUDIES
           </motion.p>
@@ -95,7 +95,7 @@ export function StrategicOutput() {
                 whileInView={{ y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-                className="h2-section text-white leading-[1.2]"
+                className="h2-section"
               >
                 SELECTED <br /><span className="text-white/10 italic font-light inline-block px-8 pb-4">ANALYSES</span>
               </motion.h2>

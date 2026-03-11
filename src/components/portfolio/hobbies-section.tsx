@@ -46,7 +46,7 @@ export function HobbiesSection() {
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="font-mono text-[10px] text-primary tracking-[0.6em] uppercase"
+            className="tech-label"
           >
             TACTICAL_SUBSYSTEMS // OFF_DUTY
           </motion.p>
@@ -56,7 +56,7 @@ export function HobbiesSection() {
               whileInView={{ y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-              className="text-[2rem] font-black uppercase text-white leading-[1.2]"
+              className="h2-section"
             >
               <span className="inline-block px-8 pb-4">PERSONAL</span> <br /><span className="text-spectrum italic font-light inline-block px-8 pb-4">RECONNAISSANCE</span>
             </motion.h2>

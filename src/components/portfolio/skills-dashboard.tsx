@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Code2, Database, Layout, Globe, Cpu, BarChart2 } from "lucide-react";
+import { Database, Cpu, BarChart2 } from "lucide-react";
 
 const CATEGORIES = [
   {
@@ -27,11 +27,11 @@ const CATEGORIES = [
 export function SkillsDashboard() {
   return (
     <section id="skills" className="py-32 relative bg-white/[0.02] border-y border-white/5">
-      <div className="container mx-auto px-6 max-w-[1200px]">
+      <div className="section-container">
         <div className="max-w-4xl mb-24">
-          <p className="font-technical text-primary mb-4">Core Stack</p>
-          <h2 className="text-5xl md:text-7xl font-heading font-black tracking-tighter uppercase leading-none">
-            The Foundation: <br /><span className="text-primary">Analytical Precision</span>
+          <p className="tech-label">Core Stack</p>
+          <h2 className="h2-section">
+            The Foundation: <br /><span className="text-spectrum">Analytical Precision</span>
           </h2>
         </div>
 
@@ -43,23 +43,23 @@ export function SkillsDashboard() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ delay: idx * 0.1 }}
-              className="p-10 luxury-glass hover:bg-white/[0.04] group"
+              className="p-10 liquid-glass hover:bg-white/[0.04] group"
             >
               <div className="space-y-8">
                 <div className="flex items-center gap-4">
-                  <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+                  <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary border border-primary/20">
                     <cat.icon className="h-5 w-5" />
                   </div>
-                  <h3 className="text-xl font-heading font-bold">{cat.name}</h3>
+                  <h3 className="text-xl font-bold uppercase tracking-tight text-white">{cat.name}</h3>
                 </div>
 
-                <p className="text-muted-foreground text-sm font-light leading-relaxed">
+                <p className="text-white/40 text-sm font-light leading-relaxed">
                   {cat.desc}
                 </p>
                 
                 <div className="flex flex-wrap gap-2 pt-4">
                   {cat.techs.map(tech => (
-                    <span key={tech} className="px-3 py-1.5 rounded-md bg-white/5 text-[10px] text-white/60 font-mono border border-white/5 group-hover:border-primary/20 transition-colors">
+                    <span key={tech} className="px-3 py-1.5 rounded-md bg-white/5 text-[10px] text-white/60 font-mono border border-white/5 group-hover:border-primary/20 transition-colors uppercase tracking-widest">
                       {tech}
                     </span>
                   ))}

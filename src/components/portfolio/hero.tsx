@@ -86,7 +86,7 @@ export function Hero() {
             initial={{ opacity: 0, scale: 0.95 }} 
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-            className="text-[clamp(3.5rem,14vw,10rem)] font-black text-white leading-[1.2] tracking-[-0.05em] uppercase mb-12"
+            className="text-[clamp(3.5rem,14vw,10rem)] font-black text-white leading-[0.85] tracking-[-0.05em] uppercase mb-12"
           >
             <span className="inline-block px-8 pb-4">JAY SHARMA</span>
           </motion.h1>
