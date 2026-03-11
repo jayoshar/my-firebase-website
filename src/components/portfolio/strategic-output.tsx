@@ -100,15 +100,39 @@ export function StrategicOutput() {
                 SELECTED <br /><span className="text-white/10 italic font-light">ANALYSES</span>
               </motion.h2>
             </div>
-            {/* Navigation buttons moved below for a seamless integrated look */}
+
+            {/* Integrated Navigation in Header */}
+            <div className="flex items-center gap-4">
+              <span className="font-mono text-[10px] text-white/20 tracking-[0.4em] uppercase mr-4 hidden md:inline">
+                {String(selectedIndex + 1).padStart(2, '0')} // {String(PROJECTS.length).padStart(2, '0')}
+              </span>
+              <Button 
+                variant="outline" 
+                size="icon" 
+                onClick={scrollPrev}
+                className="h-12 w-12 rounded-full border-white/10 hover:border-primary/50 transition-all active:scale-95"
+                aria-label="Previous analysis"
+              >
+                <ArrowLeft className="h-5 w-5" />
+              </Button>
+              <Button 
+                variant="outline" 
+                size="icon" 
+                onClick={scrollNext}
+                className="h-12 w-12 rounded-full border-white/10 hover:border-primary/50 transition-all active:scale-95"
+                aria-label="Next analysis"
+              >
+                <ArrowRight className="h-5 w-5" />
+              </Button>
+            </div>
           </div>
         </div>
 
-        <div className="embla overflow-hidden" ref={emblaRef}>
+        <div className="embla overflow-hidden rounded-[12px] border border-white/[0.05]" ref={emblaRef}>
           <div className="embla__container flex">
             {PROJECTS.map((project, idx) => (
-              <div key={project.id} className="embla__slide flex-[0_0_100%] min-w-0 px-4">
-                <div className="relative h-[600px] w-full rounded-[12px] overflow-hidden border border-white/[0.05] group">
+              <div key={project.id} className="embla__slide flex-[0_0_100%] min-w-0">
+                <div className="relative h-[600px] w-full overflow-hidden group">
                   {/* Background Image with Scale Parallax */}
                   <div className="absolute inset-0 transition-transform duration-[2000ms] ease-out group-hover:scale-105">
                     {project.image && (
@@ -173,42 +197,16 @@ export function StrategicOutput() {
           </div>
         </div>
 
-        {/* Seamless Navigation merged below */}
-        <div className="mt-16 flex flex-col md:flex-row items-center justify-between gap-8 border-t border-white/[0.05] pt-12">
-          <div className="flex items-center gap-3">
-            {PROJECTS.map((_, idx) => (
-              <button
-                key={idx}
-                onClick={() => scrollTo(idx)}
-                className={`h-1.5 transition-all duration-500 rounded-full ${selectedIndex === idx ? 'w-12 bg-primary' : 'w-2 bg-white/10'}`}
-                aria-label={`Go to slide ${idx + 1}`}
-              />
-            ))}
-          </div>
-
-          <div className="flex items-center gap-4">
-            <span className="font-mono text-[10px] text-white/20 tracking-[0.4em] uppercase mr-4">
-              {String(selectedIndex + 1).padStart(2, '0')} // {String(PROJECTS.length).padStart(2, '0')}
-            </span>
-            <Button 
-              variant="outline" 
-              size="icon" 
-              onClick={scrollPrev}
-              className="h-14 w-14 rounded-full border-white/10 hover:border-primary/50 transition-all active:scale-95"
-              aria-label="Previous analysis"
-            >
-              <ArrowLeft className="h-5 w-5" />
-            </Button>
-            <Button 
-              variant="outline" 
-              size="icon" 
-              onClick={scrollNext}
-              className="h-14 w-14 rounded-full border-white/10 hover:border-primary/50 transition-all active:scale-95"
-              aria-label="Next analysis"
-            >
-              <ArrowRight className="h-5 w-5" />
-            </Button>
-          </div>
+        {/* Integrated Progress Indicator just below the slider */}
+        <div className="mt-8 flex justify-center items-center gap-3">
+          {PROJECTS.map((_, idx) => (
+            <button
+              key={idx}
+              onClick={() => scrollTo(idx)}
+              className={`h-1.5 transition-all duration-500 rounded-full ${selectedIndex === idx ? 'w-12 bg-primary' : 'w-2 bg-white/10'}`}
+              aria-label={`Go to slide ${idx + 1}`}
+            />
+          ))}
         </div>
       </div>
     </section>
