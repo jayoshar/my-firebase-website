@@ -41,25 +41,26 @@
 }
 
 @layer components {
+  /* Standard Liquid Glass */
   .liquid-glass {
-    @apply backdrop-blur-[40px] shadow-[0_20px_50px_rgba(0,0,0,0.5)];
+    @apply backdrop-blur-[24px] shadow-[0_15px_35px_rgba(0,0,0,0.5)];
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* High-Fidelity Extensive Liquid Glass (Optimized for Navbar/Primary UI) */
+  .liquid-glass-extensive {
+    @apply backdrop-blur-[40px] shadow-[0_10px_50px_rgba(0,0,0,0.6),inset_0_0_20px_rgba(255,255,255,0.05)];
     background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
     border: 1px solid rgba(255, 255, 255, 0.15);
     transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  /* Extensive Glass Effect for primary UI elements */
-  .liquid-glass-extensive {
-    @apply backdrop-blur-[80px] shadow-[0_30px_70px_rgba(0,0,0,0.7),inset_0_0_30px_rgba(255,255,255,0.1)];
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
   .liquid-glass:hover, .liquid-glass-extensive:hover {
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 100%);
-    border-color: rgba(255, 255, 255, 0.3);
-    box-shadow: 0 40px 80px rgba(0,0,0,0.8);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.03) 100%);
+    border-color: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.7);
   }
 
   /* High-Precision Spectrum Text: Forced Inline-Block with Safety Padding for Italic Glyphs */
@@ -73,13 +74,13 @@
 
   .h1-hero {
     @apply text-[clamp(3.5rem,14vw,10rem)] font-black uppercase text-white inline-block px-8 pb-4;
-    line-height: 1.2;
+    line-height: 0.85;
     letter-spacing: -0.05em;
   }
 
   .h2-section {
     @apply text-[clamp(2.5rem,8vw,5rem)] font-black uppercase text-white inline-block px-8 pb-4;
-    line-height: 1.2;
+    line-height: 1;
     letter-spacing: -0.04em;
   }
 
