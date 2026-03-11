@@ -19,13 +19,13 @@ export function Navbar() {
   };
 
   return (
-    <nav className="fixed top-4 left-4 right-4 z-[100] h-16 flex items-center liquid-glass rounded-full px-8">
+    <nav className="fixed top-4 left-4 right-4 z-[100] h-16 flex items-center liquid-glass-extensive rounded-full px-8">
       <div className="section-container flex items-center justify-between">
         <motion.a 
           href="#home"
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
-          className="font-headline text-lg font-black tracking-[0.5em] text-white hover:text-primary transition-colors cursor-pointer uppercase"
+          className="font-headline text-lg font-black tracking-[0.5em] text-white hover:text-primary transition-colors cursor-pointer uppercase inline-block px-8 pb-4"
           onClick={handleLinkClick}
           aria-label="Home"
         >
