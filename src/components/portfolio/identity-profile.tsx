@@ -1,3 +1,4 @@
+
 "use client";
 
 import { motion } from "framer-motion";
@@ -53,15 +54,6 @@ export function IdentityProfile() {
           </motion.div>
         </div>
       </div>
-
-      <motion.div 
-        initial={{ opacity: 0, x: 100 }}
-        whileInView={{ opacity: 0.015, x: 0 }}
-        transition={{ duration: 2.5, ease: "easeOut" }}
-        className="absolute -right-20 top-1/2 -translate-y-1/2 text-[24rem] font-black text-white select-none pointer-events-none"
-      >
-        STRAT
-      </motion.div>
     </section>
   );
 }
