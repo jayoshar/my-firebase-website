@@ -23,32 +23,32 @@ export function ContactPanel() {
   return (
     <section id="contact" className="py-32 scroll-mt-32">
       <div className="section-container">
-        <div className="max-w-5xl mx-auto rounded-[12px] overflow-hidden bg-white/[0.02] border border-white/5">
+        <div className="max-w-5xl mx-auto rounded-[24px] overflow-hidden liquid-glass !shadow-none">
           <div className="grid lg:grid-cols-5">
-            <div className="lg:col-span-2 p-12 bg-primary/5 space-y-12">
+            <div className="lg:col-span-2 p-12 bg-white/5 space-y-12 border-r border-white/10">
               <div className="space-y-4">
-                <h2 className="text-4xl font-bold text-white">Let's connect.</h2>
-                <p className="text-muted-foreground font-light">
+                <h2 className="text-4xl font-black text-white uppercase tracking-tighter">Let's connect.</h2>
+                <p className="text-white/40 font-light leading-relaxed">
                   Have a project in mind? Reach out and let's build something amazing together.
                 </p>
               </div>
 
               <div className="space-y-8">
-                <div className="flex items-center gap-4">
-                  <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
+                <div className="flex items-center gap-4 group">
+                  <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary border border-primary/20 group-hover:bg-primary group-hover:text-white transition-all">
                     <Mail className="h-6 w-6" />
                   </div>
                   <div>
-                    <p className="text-xs text-muted-foreground uppercase tracking-widest">Email</p>
+                    <p className="text-[10px] font-mono text-white/30 uppercase tracking-widest">Email</p>
                     <p className="font-bold text-white">hello@jaysharma.dev</p>
                   </div>
                 </div>
-                <div className="flex items-center gap-4">
-                  <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
+                <div className="flex items-center gap-4 group">
+                  <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary border border-primary/20 group-hover:bg-primary group-hover:text-white transition-all">
                     <MapPin className="h-6 w-6" />
                   </div>
                   <div>
-                    <p className="text-xs text-muted-foreground uppercase tracking-widest">Location</p>
+                    <p className="text-[10px] font-mono text-white/30 uppercase tracking-widest">Location</p>
                     <p className="font-bold text-white">Mumbai, India</p>
                   </div>
                 </div>
@@ -68,23 +68,23 @@ export function ContactPanel() {
                   >
                     <div className="grid md:grid-cols-2 gap-6">
                       <div className="space-y-2">
-                        <label className="text-sm font-medium text-white/60" htmlFor="name">Name</label>
-                        <Input id="name" placeholder="Your Name" className="bg-white/5 border-white/10 text-white placeholder:text-white/20" required />
+                        <label className="text-[10px] font-mono text-white/40 uppercase tracking-widest" htmlFor="name">Name</label>
+                        <Input id="name" placeholder="Your Name" className="bg-white/5 border-white/10 text-white placeholder:text-white/20 focus:bg-white/10" required />
                       </div>
                       <div className="space-y-2">
-                        <label className="text-sm font-medium text-white/60" htmlFor="email">Email</label>
-                        <Input id="email" type="email" placeholder="email@example.com" className="bg-white/5 border-white/10 text-white placeholder:text-white/20" required />
+                        <label className="text-[10px] font-mono text-white/40 uppercase tracking-widest" htmlFor="email">Email</label>
+                        <Input id="email" type="email" placeholder="email@example.com" className="bg-white/5 border-white/10 text-white placeholder:text-white/20 focus:bg-white/10" required />
                       </div>
                     </div>
                     <div className="space-y-2">
-                      <label className="text-sm font-medium text-white/60" htmlFor="message">Message</label>
-                      <Textarea id="message" placeholder="How can I help you?" className="min-h-[150px] rounded-[8px] bg-white/5 border-white/10 text-white placeholder:text-white/20" required />
+                      <label className="text-[10px] font-mono text-white/40 uppercase tracking-widest" htmlFor="message">Message</label>
+                      <Textarea id="message" placeholder="How can I help you?" className="min-h-[150px] rounded-[12px] bg-white/5 border-white/10 text-white placeholder:text-white/20 focus:bg-white/10" required />
                     </div>
                     <Button 
                       type="submit" 
                       disabled={loading}
                       size="lg"
-                      className="w-full bg-primary hover:bg-primary/90 text-white font-bold"
+                      className="w-full bg-primary hover:bg-primary/90 text-white font-bold rounded-[12px] shadow-[0_10px_30px_rgba(59,130,246,0.3)]"
                     >
                       {loading ? "Sending..." : "Send Message"}
                       <Send className="ml-2 h-5 w-5" />
@@ -97,14 +97,14 @@ export function ContactPanel() {
                     animate={{ opacity: 1, scale: 1 }}
                     className="h-full flex flex-col items-center justify-center text-center space-y-6 py-12"
                   >
-                    <div className="h-20 w-20 rounded-full bg-green-500/20 border-2 border-green-500 flex items-center justify-center text-green-500">
+                    <div className="h-20 w-20 rounded-full bg-green-500/20 border-2 border-green-500 flex items-center justify-center text-green-500 shadow-[0_0_30px_rgba(34,197,94,0.3)]">
                       <CheckCircle2 className="h-10 w-10" />
                     </div>
-                    <h3 className="text-3xl font-bold text-white">Message Sent!</h3>
-                    <p className="text-muted-foreground max-w-xs mx-auto">
+                    <h3 className="text-3xl font-black text-white uppercase tracking-tighter">Message Sent!</h3>
+                    <p className="text-white/40 max-w-xs mx-auto leading-relaxed">
                       Thanks for reaching out. I'll get back to you as soon as possible.
                     </p>
-                    <Button variant="outline" onClick={() => setIsSubmitted(false)}>Send Another</Button>
+                    <Button variant="outline" onClick={() => setIsSubmitted(false)} className="rounded-[12px]">Send Another</Button>
                   </motion.div>
                 )}
               </AnimatePresence>

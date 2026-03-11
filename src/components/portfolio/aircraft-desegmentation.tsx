@@ -153,7 +153,7 @@ export function AircraftDesegmentation() {
           </p>
         </div>
 
-        <div className="relative aspect-square lg:aspect-[16/9] w-full border border-white/[0.05] bg-white/[0.01] overflow-hidden flex items-center justify-center p-8 rounded-[12px]">
+        <div className="relative aspect-square lg:aspect-[16/9] w-full liquid-glass overflow-hidden flex items-center justify-center p-8 rounded-[24px]">
           <div className="absolute inset-0 z-10">
             <Aircraft3D />
           </div>
@@ -181,12 +181,12 @@ export function AircraftDesegmentation() {
             ))}
           </div>
 
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff02_1px,transparent_1px),linear-gradient(to_bottom,#ffffff02_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none" />
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff02_1px,transparent_1px),linear-gradient(to_bottom,#ffffff02_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none opacity-20" />
         </div>
       </div>
 
       <Dialog open={!!selectedSkill} onOpenChange={() => setSelectedSkill(null)}>
-        <DialogContent className="liquid-glass border-primary/20 bg-[#050505]/95 backdrop-blur-[40px] text-white max-w-md">
+        <DialogContent className="liquid-glass border-primary/20 bg-[#050505]/95 backdrop-blur-[60px] text-white max-w-md rounded-[24px]">
           <DialogHeader>
             <div className="flex items-center gap-4 mb-4">
               <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary border border-primary/20">

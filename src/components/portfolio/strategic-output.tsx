@@ -109,7 +109,7 @@ export function StrategicOutput() {
                 variant="outline" 
                 size="icon" 
                 onClick={scrollPrev}
-                className="h-12 w-12 rounded-full border-white/10 hover:border-primary/50 transition-all active:scale-95"
+                className="h-12 w-12 rounded-full active:scale-95"
                 aria-label="Previous analysis"
               >
                 <ArrowLeft className="h-5 w-5" />
@@ -118,7 +118,7 @@ export function StrategicOutput() {
                 variant="outline" 
                 size="icon" 
                 onClick={scrollNext}
-                className="h-12 w-12 rounded-full border-white/10 hover:border-primary/50 transition-all active:scale-95"
+                className="h-12 w-12 rounded-full active:scale-95"
                 aria-label="Next analysis"
               >
                 <ArrowRight className="h-5 w-5" />
@@ -127,22 +127,22 @@ export function StrategicOutput() {
           </div>
         </div>
 
-        <div className="embla overflow-hidden rounded-[12px] border border-white/[0.05]" ref={emblaRef}>
+        <div className="embla overflow-hidden rounded-[24px] liquid-glass !shadow-none" ref={emblaRef}>
           <div className="embla__container flex">
             {PROJECTS.map((project, idx) => (
               <div key={project.id} className="embla__slide flex-[0_0_100%] min-w-0">
-                <div className="relative h-[600px] w-full overflow-hidden group">
-                  <div className="absolute inset-0 transition-transform duration-[2000ms] ease-out group-hover:scale-105">
+                <div className="relative h-[650px] w-full overflow-hidden group">
+                  <div className="absolute inset-0 transition-transform duration-[2000ms] ease-out group-hover:scale-110">
                     {project.image && (
                       <Image 
                         src={project.image} 
                         alt={project.title} 
                         fill 
-                        className="object-cover opacity-40 brightness-[0.4]"
+                        className="object-cover opacity-60 brightness-[0.3]"
                         data-ai-hint="analytical data visualization"
                       />
                     )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent opacity-80" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent opacity-90" />
                   </div>
 
                   <div className="absolute inset-0 p-8 md:p-16 flex flex-col justify-end">
@@ -165,20 +165,20 @@ export function StrategicOutput() {
                         </div>
                       </div>
 
-                      <p className="text-white/40 font-light text-lg md:text-2xl leading-[1.2] max-w-2xl">
+                      <p className="text-white/60 font-light text-lg md:text-2xl leading-[1.3] max-w-2xl">
                         {project.description}
                       </p>
 
                       <div className="flex flex-wrap items-center gap-10">
                         <div className="flex gap-4">
                           {project.tech.map(t => (
-                            <span key={t} className="text-[10px] font-mono text-white/20 tracking-[0.3em] uppercase">
+                            <span key={t} className="text-[10px] font-mono text-white/30 tracking-[0.3em] uppercase">
                               [{t}]
                             </span>
                           ))}
                         </div>
                         <Button 
-                          className="h-14 px-8 bg-primary hover:bg-primary/90 text-white font-bold tracking-[0.1em] uppercase group/btn"
+                          className="h-14 px-8 bg-primary hover:bg-primary/90 text-white font-bold tracking-[0.1em] uppercase group/btn rounded-[12px] shadow-[0_10px_30px_rgba(59,130,246,0.3)]"
                         >
                           DEPLOY_FRAMEWORK <ArrowUpRight className="ml-2 h-4 w-4 transition-transform group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1" />
                         </Button>
@@ -186,19 +186,19 @@ export function StrategicOutput() {
                     </div>
                   </div>
 
-                  <div className="absolute -top-40 -right-40 w-96 h-96 bg-primary/5 opacity-[0.03] blur-[120px] rounded-full" />
+                  <div className="absolute -top-40 -right-40 w-96 h-96 bg-primary/5 opacity-[0.05] blur-[120px] rounded-full" />
                 </div>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="mt-8 flex justify-center items-center gap-3">
+        <div className="mt-12 flex justify-center items-center gap-4">
           {PROJECTS.map((_, idx) => (
             <button
               key={idx}
               onClick={() => scrollTo(idx)}
-              className={`h-1.5 transition-all duration-500 rounded-full ${selectedIndex === idx ? 'w-12 bg-primary' : 'w-2 bg-white/10'}`}
+              className={`h-2 transition-all duration-700 rounded-full ${selectedIndex === idx ? 'w-16 bg-primary shadow-[0_0_15px_rgba(59,130,246,0.8)]' : 'w-4 bg-white/10'}`}
               aria-label={`Go to slide ${idx + 1}`}
             />
           ))}
