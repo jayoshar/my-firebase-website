@@ -20,7 +20,6 @@ export function InteractiveDemo() {
 
   return (
     <section id="demo" className="py-32 bg-foreground/5 relative overflow-hidden">
-      {/* Background Decor */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#8881_1px,transparent_1px),linear-gradient(to_bottom,#8881_1px,transparent_1px)] bg-[size:60px_60px] opacity-[0.03] pointer-events-none" />
       
       <div className="section-container relative z-10">
@@ -34,7 +33,7 @@ export function InteractiveDemo() {
               <h2 className="text-5xl md:text-7xl font-heading font-bold tracking-tighter leading-[1.2]">
                 DATA <br /><span className="text-spectrum italic inline-block px-8 pb-4">DYNAMICS</span>
               </h2>
-              <p className="text-muted-foreground font-light leading-relaxed text-lg max-w-sm">
+              <p className="text-muted-foreground font-light leading-[1.2] text-lg max-w-sm">
                 High-fidelity volatility modeling. This dashboard demonstrates the bridge between raw telemetry and strategic awareness.
               </p>
             </div>

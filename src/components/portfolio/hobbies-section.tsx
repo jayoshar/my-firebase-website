@@ -38,7 +38,6 @@ const HOBBIES = [
 export function HobbiesSection() {
   return (
     <section id="hobbies" className="py-32 relative overflow-hidden bg-black border-y border-white/[0.03]">
-      {/* Background Decor */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(59,130,246,0.03)_0%,transparent_70%)] pointer-events-none" />
       
       <div className="section-container relative z-10">
@@ -57,12 +56,12 @@ export function HobbiesSection() {
               whileInView={{ y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-              className="h2-section text-white"
+              className="h2-section text-white leading-[1.2]"
             >
               PERSONAL <br /><span className="text-spectrum italic font-light px-8 pb-4 inline-block">RECONNAISSANCE</span>
             </motion.h2>
           </div>
-          <p className="text-white/40 max-w-xl text-lg font-light leading-relaxed">
+          <p className="text-white/40 max-w-xl text-lg font-light leading-[1.2]">
             When not engaged in analytical rigor, I optimize various personal subsystems to maintain peak cognitive performance.
           </p>
         </div>
@@ -111,7 +110,6 @@ export function HobbiesSection() {
         </div>
       </div>
 
-      {/* Aesthetic Accents */}
       <div className="absolute -bottom-20 -right-20 w-96 h-96 bg-primary/5 opacity-[0.03] blur-[120px] rounded-full" />
     </section>
   );

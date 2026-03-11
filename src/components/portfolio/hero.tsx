@@ -31,7 +31,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 20 }} 
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-[3rem] font-black text-white leading-tight tracking-tighter uppercase mb-6"
+            className="text-[3rem] font-black text-white leading-[1.2] tracking-tighter uppercase mb-6"
           >
             I turn complex data into{" "}
             <span className="text-spectrum italic inline-block px-8 pb-4">
@@ -43,7 +43,7 @@ export function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.4, duration: 0.8 }}
-            className="text-[2rem] font-light text-white/40 tracking-tight leading-snug mb-6"
+            className="text-[2rem] font-light text-white/40 tracking-tight leading-[1.2] mb-6"
           >
             Specializing in Bayesian predictive modeling and high-fidelity data storytelling.
           </motion.p>

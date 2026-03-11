@@ -18,9 +18,9 @@ export function IdentityProfile() {
               <p className="tech-label text-primary">
                 IDENTITY PROFILE // ARCHIVE_2026
               </p>
-              <h2 className="h1-hero text-white">
+              <h2 className="h1-hero text-white leading-[1.2]">
                 ANALYTICAL <br />
-                <span className="text-spectrum italic font-medium tracking-normal inline-block px-8 pb-6">PRECISION</span>.
+                <span className="text-spectrum italic font-medium tracking-normal inline-block px-8 pb-4">PRECISION</span>.
               </h2>
             </motion.div>
           </div>
@@ -32,7 +32,7 @@ export function IdentityProfile() {
             transition={{ delay: 0.4, duration: 1, ease: [0.22, 1, 0.36, 1] }}
             className="max-w-4xl"
           >
-            <div className="overflow-hidden pb-8 -mb-8">
+            <div className="overflow-hidden">
               <motion.p 
                 initial={{ y: 50 }}
                 whileInView={{ y: 0 }}
@@ -40,11 +40,11 @@ export function IdentityProfile() {
                 className="text-2xl md:text-5xl font-light text-white/90 leading-[1.2] tracking-tight"
               >
                 Turning{" "}
-                <span className="text-spectrum font-medium italic inline-block px-6 pb-6">
+                <span className="text-spectrum font-medium italic inline-block px-8 pb-4">
                   complexity
                 </span>{" "}
                 into{" "}
-                <span className="text-spectrum font-medium italic inline-block px-6 pb-6">
+                <span className="text-spectrum font-medium italic inline-block px-8 pb-4">
                   clarity
                 </span>{" "}
                 through rigorous statistical modeling and editorial precision.

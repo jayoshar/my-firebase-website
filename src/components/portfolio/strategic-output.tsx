@@ -95,13 +95,12 @@ export function StrategicOutput() {
                 whileInView={{ y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-                className="h2-section text-white"
+                className="h2-section text-white leading-[1.2]"
               >
-                SELECTED <br /><span className="text-white/10 italic font-light">ANALYSES</span>
+                SELECTED <br /><span className="text-white/10 italic font-light inline-block px-8 pb-4">ANALYSES</span>
               </motion.h2>
             </div>
 
-            {/* Integrated Navigation in Header */}
             <div className="flex items-center gap-4">
               <span className="font-mono text-[10px] text-white/20 tracking-[0.4em] uppercase mr-4 hidden md:inline">
                 {String(selectedIndex + 1).padStart(2, '0')} // {String(PROJECTS.length).padStart(2, '0')}
@@ -133,7 +132,6 @@ export function StrategicOutput() {
             {PROJECTS.map((project, idx) => (
               <div key={project.id} className="embla__slide flex-[0_0_100%] min-w-0">
                 <div className="relative h-[600px] w-full overflow-hidden group">
-                  {/* Background Image with Scale Parallax */}
                   <div className="absolute inset-0 transition-transform duration-[2000ms] ease-out group-hover:scale-105">
                     {project.image && (
                       <Image 
@@ -147,7 +145,6 @@ export function StrategicOutput() {
                     <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent opacity-80" />
                   </div>
 
-                  {/* Content Overlay */}
                   <div className="absolute inset-0 p-8 md:p-16 flex flex-col justify-end">
                     <div className="max-w-3xl space-y-10 relative z-10">
                       <div className="flex items-start gap-6">
@@ -162,13 +159,13 @@ export function StrategicOutput() {
                           <Badge variant="outline" className="border-primary/20 bg-primary/10 text-primary font-mono text-[10px] tracking-[0.2em] px-4 py-1.5 rounded-none uppercase font-black">
                             {project.metric}
                           </Badge>
-                          <h3 className="text-4xl md:text-6xl font-black text-white tracking-tighter uppercase leading-[0.9]">
+                          <h3 className="text-4xl md:text-6xl font-black text-white tracking-tighter uppercase leading-[1.2]">
                             {project.title}
                           </h3>
                         </div>
                       </div>
 
-                      <p className="text-white/40 font-light text-lg md:text-2xl leading-relaxed max-w-2xl">
+                      <p className="text-white/40 font-light text-lg md:text-2xl leading-[1.2] max-w-2xl">
                         {project.description}
                       </p>
 
@@ -189,7 +186,6 @@ export function StrategicOutput() {
                     </div>
                   </div>
 
-                  {/* Spectrum Glow Corner */}
                   <div className="absolute -top-40 -right-40 w-96 h-96 bg-primary/5 opacity-[0.03] blur-[120px] rounded-full" />
                 </div>
               </div>
@@ -197,7 +193,6 @@ export function StrategicOutput() {
           </div>
         </div>
 
-        {/* Integrated Progress Indicator just below the slider */}
         <div className="mt-8 flex justify-center items-center gap-3">
           {PROJECTS.map((_, idx) => (
             <button

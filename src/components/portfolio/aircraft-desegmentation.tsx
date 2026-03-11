@@ -91,7 +91,6 @@ export function AircraftDesegmentation() {
         targetExtraVelocity = Math.sin(p * Math.PI) * rollMultiplierRef.current;
       }
 
-      // Sophisticated momentum decay
       const lerpFactor = targetExtraVelocity > currentExtraVelocityRef.current ? 0.15 : 0.04;
       currentExtraVelocityRef.current += (targetExtraVelocity - currentExtraVelocityRef.current) * lerpFactor;
 
@@ -202,7 +201,7 @@ export function AircraftDesegmentation() {
                 </Badge>
               </div>
             </div>
-            <DialogDescription className="text-white/60 font-light leading-relaxed text-base pt-2">
+            <DialogDescription className="text-white/60 font-light leading-[1.2] text-base pt-2">
               {selectedSkill?.description}
             </DialogDescription>
           </DialogHeader>
