@@ -57,10 +57,12 @@
 
   .h1-hero {
     @apply text-display-1 uppercase;
+    line-height: 1.1; /* Standardized to prevent character clipping */
   }
 
   .h2-section {
     @apply text-display-2 uppercase;
+    line-height: 1.2;
   }
 
   .tech-label {

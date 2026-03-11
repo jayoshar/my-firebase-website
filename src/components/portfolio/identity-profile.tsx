@@ -20,7 +20,7 @@ export function IdentityProfile() {
               </p>
               <h2 className="h1-hero text-white">
                 ANALYTICAL <br />
-                <span className="text-spectrum italic px-2">PRECISION</span>.
+                <span className="text-spectrum italic pl-2 pr-10 inline-block tracking-normal">PRECISION</span>.
               </h2>
             </motion.div>
           </div>
