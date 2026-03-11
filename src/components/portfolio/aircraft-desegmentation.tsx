@@ -146,7 +146,7 @@ export function AircraftDesegmentation() {
         <div className="mb-24 space-y-6 text-center">
           <div className="tech-label opacity-40 text-white/40 font-mono text-[10px] tracking-[0.4em] uppercase">Stealth Analytics // Technical_Desegmentation</div>
           <h2 className="text-5xl md:text-8xl font-headline font-bold tracking-[-0.05em] text-white uppercase text-center leading-[1.2]">
-            STEALTH <br /><span className="text-spectrum italic font-light px-8 pb-4 inline-block">ANALYTICS</span>
+            STEALTH <br /><span className="text-spectrum italic font-light inline-block px-8 pb-4">ANALYTICS</span>
           </h2>
           <p className="text-white/40 max-w-2xl mx-auto text-lg font-light leading-relaxed text-center">
             Technical competencies orbit the F-22 Raptor core in a synchronized gravitational data field. Trigger overdrive with a triple-tap for super-sonic performance.
