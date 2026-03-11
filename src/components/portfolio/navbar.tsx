@@ -19,8 +19,11 @@ export function Navbar() {
   };
 
   return (
-    <nav className="fixed top-4 left-4 right-4 z-[100] h-16 flex items-center liquid-glass-extensive rounded-full px-8">
-      <div className="section-container flex items-center justify-between">
+    <nav className="fixed top-4 left-4 right-4 z-[100] h-16 flex items-center px-8">
+      {/* Decoupled Background Layer - Prevents text distortion */}
+      <div className="absolute inset-0 liquid-glass-extensive rounded-full -z-10" />
+      
+      <div className="section-container flex items-center justify-between relative z-10">
         <motion.a 
           href="#home"
           initial={{ opacity: 0, x: -20 }}
@@ -38,7 +41,7 @@ export function Navbar() {
               <a 
                 key={link.name}
                 href={link.href}
-                className="text-[9px] font-mono tracking-[0.3em] uppercase text-white/40 hover:text-white transition-all haptic-hover"
+                className="text-[9px] font-mono tracking-[0.3em] uppercase text-white/40 hover:text-white transition-all haptic-hover inline-block px-8 pb-4"
                 onClick={handleLinkClick}
               >
                 {link.name}

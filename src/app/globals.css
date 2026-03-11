@@ -41,25 +41,24 @@
 }
 
 @layer components {
-  /* Standard Liquid Glass */
+  /* Standard Liquid Glass - Optimized for Clarity */
   .liquid-glass {
-    @apply backdrop-blur-[24px] shadow-[0_15px_35px_rgba(0,0,0,0.5)];
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    @apply backdrop-blur-[20px] shadow-[0_15px_35px_rgba(0,0,0,0.5)];
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
     transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  /* High-Fidelity Extensive Liquid Glass (Optimized for Navbar/Primary UI) */
+  /* High-Fidelity Extensive Liquid Glass (Optical Clarity) */
   .liquid-glass-extensive {
-    @apply backdrop-blur-[40px] shadow-[0_10px_50px_rgba(0,0,0,0.6),inset_0_0_20px_rgba(255,255,255,0.05)];
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    @apply backdrop-blur-[40px] shadow-[0_10px_50px_rgba(0,0,0,0.6),inset_0_0_20px_rgba(255,255,255,0.03)];
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
   }
 
-  .liquid-glass:hover, .liquid-glass-extensive:hover {
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.03) 100%);
-    border-color: rgba(255, 255, 255, 0.25);
+  .liquid-glass:hover {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%);
+    border-color: rgba(255, 255, 255, 0.2);
     box-shadow: 0 30px 60px rgba(0,0,0,0.7);
   }
 
