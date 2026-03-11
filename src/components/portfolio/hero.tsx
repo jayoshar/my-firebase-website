@@ -66,14 +66,14 @@ export function Hero() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 0.5, y: 0 }}
             transition={{ delay: 0.6, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="text-primary font-mono text-sm tracking-[0.5em] uppercase"
+            className="tech-label text-primary"
           >
             Tactical // Strategic Clarity
           </motion.p>
           
           <div className="overflow-hidden">
             <motion.h1 
-              initial={{ opacity: 0, y: -150 }} 
+              initial={{ opacity: 0, y: 200 }} 
               animate={{ opacity: 1, y: 0 }}
               transition={{ 
                 duration: 1.4, 
@@ -107,7 +107,7 @@ export function Hero() {
           <MagneticButton className="flex-1">
             <Button 
               size="lg" 
-              className="w-full h-[56px] haptic-click rounded-[8px] relative overflow-hidden group bg-primary hover:bg-primary/90" 
+              className="w-full h-[56px] rounded-[8px] relative overflow-hidden group bg-primary hover:bg-primary/90" 
               onClick={handleCTA}
               asChild
             >
@@ -122,7 +122,7 @@ export function Hero() {
             <Button 
               variant="outline" 
               size="lg" 
-              className="w-full h-[56px] haptic-click rounded-[8px] border-white/10" 
+              className="w-full h-[56px] rounded-[8px] border-white/10" 
               onClick={handleCTA}
               asChild
             >
@@ -132,7 +132,6 @@ export function Hero() {
         </motion.div>
       </div>
 
-      {/* Absolute Viewport Locked Scroll Indicator */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -141,11 +140,11 @@ export function Hero() {
       >
         <a 
           href="#identity" 
-          className="flex flex-col items-center gap-3 group haptic-click"
+          className="flex flex-col items-center gap-3 group"
           onClick={() => Haptics.lightTap()}
           aria-label="Scroll to identity profile"
         >
-          <span className="text-[10px] font-mono tracking-[0.4em] uppercase text-white/20 group-hover:text-primary transition-colors duration-300">
+          <span className="tech-label text-white/20 group-hover:text-primary transition-colors duration-300">
             Scanning_Profile
           </span>
           <div className="mouse-icon">

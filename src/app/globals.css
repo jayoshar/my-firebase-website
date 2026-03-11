@@ -3,7 +3,6 @@
 @tailwind utilities;
 
 @layer base {
-  /* Strict CSS Reset for Layout Alignment */
   *, *::before, *::after {
     box-sizing: border-box;
     margin: 0;
@@ -30,25 +29,17 @@
     --border: 0 0% 12%;
     --input: 0 0% 12%;
     --ring: 217 91% 60%;
-    --radius: 8px; /* Standard Button/Input Radius */
+    --radius: 8px;
     --card-radius: 12px;
   }
 
   body {
     @apply bg-background text-foreground antialiased selection:bg-primary selection:text-white;
     background-color: #050505;
-    font-family: 'Inter', sans-serif;
-    overflow-x: hidden;
-  }
-
-  html {
-    @apply scroll-smooth;
-    scroll-padding-top: 5rem;
   }
 }
 
 @layer components {
-  /* Intense Liquid Glass Effect - F-22 Canopy Inspired */
   .liquid-glass {
     @apply backdrop-blur-[40px] shadow-[0_20px_50px_rgba(0,0,0,0.5)];
     background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%);
@@ -56,19 +47,8 @@
     transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  .liquid-glass:hover {
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
-    border: 1px solid rgba(59, 130, 246, 0.3);
-    box-shadow: 0 25px 60px rgba(59, 130, 246, 0.12);
-  }
-
-  /* F-22 Holographic Spectrum Gradient */
   .text-spectrum {
     @apply bg-clip-text text-transparent bg-gradient-to-r from-[#00f2ff] via-[#3B82F6] via-[#8b5cf6] to-[#f43f5e];
-  }
-
-  .border-spectrum {
-    border-image: linear-gradient(to right, #00f2ff, #3B82F6, #8b5cf6, #f43f5e) 1;
   }
 
   .section-container {
@@ -76,14 +56,17 @@
   }
 
   .h1-hero {
-    @apply text-6xl md:text-8xl lg:text-9xl font-black tracking-tighter leading-[0.85] uppercase;
+    @apply text-display-1 uppercase;
   }
 
   .h2-section {
-    @apply text-4xl md:text-6xl lg:text-7xl font-black tracking-tighter leading-none uppercase;
+    @apply text-display-2 uppercase;
   }
 
-  /* Custom Scroll Indicator Styles */
+  .tech-label {
+    @apply font-mono text-technical uppercase;
+  }
+
   .mouse-icon {
     width: 26px;
     height: 42px;
@@ -91,10 +74,6 @@
     border-radius: 24px;
     position: relative;
     @apply transition-colors duration-300;
-  }
-
-  .mouse-icon:hover {
-    @apply border-primary/40;
   }
 
   .mouse-wheel {

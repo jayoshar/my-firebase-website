@@ -15,10 +15,10 @@ export function IdentityProfile() {
               transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
               className="space-y-6"
             >
-              <p className="font-mono text-[10px] text-primary tracking-[0.6em] uppercase">
+              <p className="tech-label text-primary">
                 IDENTITY PROFILE // ARCHIVE_2026
               </p>
-              <h2 className="text-6xl md:text-[11rem] font-black tracking-tighter leading-[0.8] max-w-6xl text-white">
+              <h2 className="h1-hero text-white">
                 ANALYTICAL <br />
                 <span className="text-spectrum italic">PRECISION</span>.
               </h2>
