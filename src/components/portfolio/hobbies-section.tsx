@@ -1,3 +1,4 @@
+
 "use client";
 
 import { motion } from "framer-motion";
@@ -59,7 +60,7 @@ export function HobbiesSection() {
               transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
               className="h2-section text-white"
             >
-              PERSONAL <br /><span className="text-spectrum italic font-light">RECONNAISSANCE</span>
+              PERSONAL <br /><span className="text-spectrum italic font-light px-2 pb-2 inline-block">RECONNAISSANCE</span>
             </motion.h2>
           </div>
           <p className="text-white/40 max-w-xl text-lg font-light leading-relaxed">
