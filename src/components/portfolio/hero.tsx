@@ -7,19 +7,44 @@ import { Button } from "@/components/ui/button";
 import { Haptics } from "@/lib/haptics";
 import { ChevronDown, ArrowRight } from "lucide-react";
 
+const ROLES = [
+  "Data Analyst",
+  "Strategic Architect",
+  "Systems Optimizer",
+  "Technical Lead",
+  "Precision Strategist"
+];
+
 export function Hero() {
-  const [typedText, setTypedText] = useState("");
-  const fullText = "Strategic Analyst";
-  
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [displayText, setDisplayText] = useState("");
+  const [isDeleting, setIsDeleting] = useState(false);
+
   useEffect(() => {
-    let i = 0;
-    const interval = setInterval(() => {
-      setTypedText(fullText.slice(0, i));
-      i++;
-      if (i > fullText.length) clearInterval(interval);
-    }, 100);
-    return () => clearInterval(interval);
-  }, []);
+    const currentRole = ROLES[roleIndex];
+    
+    // Sophisticated typing logic with variable speeds
+    const timer = setTimeout(() => {
+      if (!isDeleting) {
+        if (displayText.length < currentRole.length) {
+          setDisplayText(currentRole.slice(0, displayText.length + 1));
+        } else {
+          // Tactical pause at the end of typing a role
+          setTimeout(() => setIsDeleting(true), 2500);
+        }
+      } else {
+        if (displayText.length > 0) {
+          setDisplayText(displayText.slice(0, displayText.length - 1));
+        } else {
+          // Transition to the next role in the sequence
+          setIsDeleting(false);
+          setRoleIndex((prev) => (prev + 1) % ROLES.length);
+        }
+      }
+    }, isDeleting ? 40 : 100);
+
+    return () => clearTimeout(timer);
+  }, [displayText, isDeleting, roleIndex]);
 
   const handleCTA = () => {
     Haptics.solidClick();
@@ -54,10 +79,10 @@ export function Hero() {
             <motion.span 
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 0.4, duration: 0.8 }}
-              className="text-2xl md:text-3xl font-light text-white/30 tracking-widest typing-cursor font-headline"
+              transition={{ duration: 0.8 }}
+              className="text-2xl md:text-3xl font-light text-white/30 tracking-widest typing-cursor font-headline min-h-[1.5em]"
             >
-              {typedText}
+              {displayText}
             </motion.span>
           </div>
         </div>
