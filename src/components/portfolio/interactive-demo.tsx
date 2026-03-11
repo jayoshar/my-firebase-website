@@ -31,8 +31,8 @@ export function InteractiveDemo() {
                 <Activity className="h-4 w-4" />
                 <span className="text-[10px] font-heading font-bold tracking-[0.3em]">DYNAMIC ANALYTICS</span>
               </div>
-              <h2 className="text-5xl md:text-7xl font-heading font-bold tracking-tighter leading-[0.9]">
-                DATA <br /><span className="text-primary italic">DYNAMICS</span>
+              <h2 className="text-5xl md:text-7xl font-heading font-bold tracking-tighter leading-[1.2]">
+                DATA <br /><span className="text-spectrum italic inline-block px-8 pb-4">DYNAMICS</span>
               </h2>
               <p className="text-muted-foreground font-light leading-relaxed text-lg max-w-sm">
                 High-fidelity volatility modeling. This dashboard demonstrates the bridge between raw telemetry and strategic awareness.

@@ -15,9 +15,9 @@ export default {
         mono: ['JetBrains Mono', 'monospace'],
       },
       fontSize: {
-        'display-1': ['clamp(4rem, 12vw, 10rem)', { lineHeight: '1.0', letterSpacing: '-0.05em', fontWeight: '900' }],
-        'display-2': ['clamp(3rem, 8vw, 7rem)', { lineHeight: '1.1', letterSpacing: '-0.04em', fontWeight: '900' }],
-        'technical': ['10px', { lineHeight: '1', letterSpacing: '0.4em', fontWeight: '700' }],
+        'display-1': ['clamp(4rem, 12vw, 10rem)', { lineHeight: '1.2', letterSpacing: '-0.05em', fontWeight: '900' }],
+        'display-2': ['clamp(3rem, 8vw, 7rem)', { lineHeight: '1.2', letterSpacing: '-0.04em', fontWeight: '900' }],
+        'technical': ['10px', { lineHeight: '1.2', letterSpacing: '0.4em', fontWeight: '700' }],
       },
       colors: {
         background: 'hsl(var(--background))',

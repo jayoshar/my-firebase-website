@@ -1,4 +1,3 @@
-
 "use client";
 
 import { motion } from "framer-motion";
@@ -21,7 +20,7 @@ export function IdentityProfile() {
               </p>
               <h2 className="h1-hero text-white">
                 ANALYTICAL <br />
-                <span className="text-spectrum italic pl-4 pr-12 pb-6 inline-block tracking-normal">PRECISION</span>.
+                <span className="text-spectrum italic font-medium tracking-normal inline-block px-8 pb-6">PRECISION</span>.
               </h2>
             </motion.div>
           </div>
@@ -38,14 +37,14 @@ export function IdentityProfile() {
                 initial={{ y: 50 }}
                 whileInView={{ y: 0 }}
                 transition={{ duration: 0.8, delay: 0.6 }}
-                className="text-2xl md:text-5xl font-light text-white/90 leading-[1.8] tracking-tight"
+                className="text-2xl md:text-5xl font-light text-white/90 leading-[1.2] tracking-tight"
               >
                 Turning{" "}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6366f1] via-[#8b5cf6] to-[#d946ef] font-medium italic px-6 pb-6 inline-block">
+                <span className="text-spectrum font-medium italic inline-block px-6 pb-6">
                   complexity
                 </span>{" "}
                 into{" "}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00f2ff] via-[#3B82F6] to-[#00f2ff] font-medium italic px-6 pb-6 inline-block">
+                <span className="text-spectrum font-medium italic inline-block px-6 pb-6">
                   clarity
                 </span>{" "}
                 through rigorous statistical modeling and editorial precision.
