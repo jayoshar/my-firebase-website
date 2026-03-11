@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { MagneticButton } from "./magnetic-button";
 import { Button } from "@/components/ui/button";
 import { Haptics } from "@/lib/haptics";
-import { ChevronDown, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 const ROLES = [
   "DATA ANALYST",
@@ -50,7 +50,7 @@ function DecodingText({ text }: { text: string }) {
       {displayText}
       <motion.span 
         animate={{ opacity: [1, 0] }}
-        transition={{ duration: 0.5, repeat: Infinity, ease: "linear" }}
+        transition={{ duration: 0.8, repeat: Infinity, ease: "linear" }}
         className="ml-2 inline-block w-[3px] h-[0.8em] bg-primary align-middle shadow-[0_0_10px_rgba(59,130,246,0.8)]"
       />
     </span>
@@ -85,7 +85,7 @@ export function Hero() {
             className="flex items-center justify-center gap-3 mb-6"
           >
             <div className="h-[1px] w-12 bg-primary/40" />
-            <p className="font-mono text-[10px] tracking-[0.5em] text-primary uppercase">
+            <p className="font-mono text-[10px] tracking-[0.5em] text-primary uppercase inline-block px-8 pb-4">
               TACTICAL // STRATEGIC CLARITY
             </p>
             <div className="h-[1px] w-12 bg-primary/40" />
@@ -149,24 +149,6 @@ export function Hero() {
           </MagneticButton>
         </motion.div>
       </div>
-
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5, duration: 1 }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 hidden md:flex flex-col items-center gap-3 group cursor-pointer"
-        onClick={() => {
-          const el = document.getElementById('identity');
-          if (el) el.scrollIntoView({ behavior: 'smooth' });
-          Haptics.lightTap();
-        }}
-      >
-        <p className="font-mono text-[8px] tracking-[0.4em] text-white/20 uppercase">SCANNING_PROFILE</p>
-        <div className="mouse-icon group-hover:border-primary/60 liquid-glass !bg-transparent">
-          <div className="mouse-wheel" />
-        </div>
-        <ChevronDown className="h-3 w-3 text-white/10 group-hover:text-primary transition-colors duration-300 chevron-bounce" />
-      </motion.div>
     </section>
   );
 }
