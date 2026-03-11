@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { MagneticButton } from "./magnetic-button";
 import { Button } from "@/components/ui/button";
@@ -7,6 +8,19 @@ import { Haptics } from "@/lib/haptics";
 import { ChevronDown, ArrowRight } from "lucide-react";
 
 export function Hero() {
+  const [typedText, setTypedText] = useState("");
+  const fullText = "Strategic Analyst";
+  
+  useEffect(() => {
+    let i = 0;
+    const interval = setInterval(() => {
+      setTypedText(fullText.slice(0, i));
+      i++;
+      if (i > fullText.length) clearInterval(interval);
+    }, 100);
+    return () => clearInterval(interval);
+  }, []);
+
   const handleCTA = () => {
     Haptics.solidClick();
   };
@@ -16,7 +30,7 @@ export function Hero() {
       id="home" 
       className="relative min-h-screen w-full flex flex-col items-center justify-center bg-transparent overflow-hidden py-20"
     >
-      <div className="section-container relative z-10 text-center flex flex-col items-center max-w-4xl">
+      <div className="section-container relative z-10 text-center flex flex-col items-center max-w-6xl px-4">
         <div className="space-y-0">
           <motion.p 
             initial={{ opacity: 0, y: 10 }}
@@ -24,46 +38,45 @@ export function Hero() {
             transition={{ delay: 0.6, duration: 0.8 }}
             className="font-mono text-[10px] tracking-[0.5em] text-primary uppercase mb-6"
           >
-            STRATEGIC_ANALYST // ARCHIVE_2026
+            TACTICAL // STRATEGIC CLARITY
           </motion.p>
           
           <motion.h1 
-            initial={{ opacity: 0, y: 20 }} 
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-[3rem] font-black text-white leading-[1.2] tracking-tighter uppercase mb-6"
+            initial={{ opacity: 0, scale: 0.95 }} 
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+            className="text-[clamp(3.5rem,14vw,10rem)] font-black text-white leading-[0.85] tracking-[-0.05em] uppercase mb-12"
           >
-            I turn complex data into{" "}
-            <span className="text-spectrum italic inline-block px-8 pb-4">
-              strategic clarity
-            </span>.
+            JAY SHARMA
           </motion.h1>
 
-          <motion.p 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.4, duration: 0.8 }}
-            className="text-[2rem] font-light text-white/40 tracking-tight leading-[1.2] mb-6"
-          >
-            Specializing in Bayesian predictive modeling and high-fidelity data storytelling.
-          </motion.p>
+          <div className="h-12 flex items-center justify-center mb-12">
+            <motion.span 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.4, duration: 0.8 }}
+              className="text-2xl md:text-3xl font-light text-white/30 tracking-widest typing-cursor font-headline"
+            >
+              {typedText}
+            </motion.span>
+          </div>
         </div>
 
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-          className="flex flex-col sm:flex-row gap-6 justify-center w-full max-w-lg mt-6"
+          transition={{ duration: 0.8, delay: 0.8 }}
+          className="flex flex-col sm:flex-row gap-6 justify-center w-full max-w-xl mt-4"
         >
           <MagneticButton className="flex-1">
             <Button 
               size="lg" 
-              className="w-full h-[56px] rounded-[8px] bg-primary hover:bg-primary/90 text-[1rem] font-bold tracking-[0.1em] uppercase group" 
+              className="w-full h-[60px] rounded-[8px] bg-primary hover:bg-primary/90 text-[11px] font-bold tracking-[0.2em] uppercase group" 
               onClick={handleCTA}
               asChild
             >
               <a href="#analyses">
-                SEE PROJECTS <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                EXPLORE OUTPUT <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
               </a>
             </Button>
           </MagneticButton>
@@ -72,7 +85,7 @@ export function Hero() {
             <Button 
               variant="outline" 
               size="lg" 
-              className="w-full h-[56px] rounded-[8px] border-white/10 text-[1rem] font-bold tracking-[0.1em] uppercase" 
+              className="w-full h-[60px] rounded-[8px] border-white/10 text-[11px] font-bold tracking-[0.2em] uppercase bg-white/5 backdrop-blur-sm" 
               onClick={handleCTA}
               asChild
             >
@@ -85,19 +98,18 @@ export function Hero() {
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1.2, duration: 1 }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 hidden md:block"
+        transition={{ delay: 1.5, duration: 1 }}
+        className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 hidden md:flex flex-col items-center gap-3 group cursor-pointer"
+        onClick={() => {
+          document.getElementById('identity')?.scrollIntoView({ behavior: 'smooth' });
+          Haptics.lightTap();
+        }}
       >
-        <a 
-          href="#identity" 
-          className="flex flex-col items-center gap-3 group"
-          onClick={() => Haptics.lightTap()}
-        >
-          <div className="mouse-icon">
-            <div className="mouse-wheel" />
-          </div>
-          <ChevronDown className="h-4 w-4 text-white/10 group-hover:text-primary transition-colors duration-300 chevron-bounce" />
-        </a>
+        <p className="font-mono text-[8px] tracking-[0.4em] text-white/20 uppercase">SCANNING_PROFILE</p>
+        <div className="mouse-icon">
+          <div className="mouse-wheel" />
+        </div>
+        <ChevronDown className="h-3 w-3 text-white/10 group-hover:text-primary transition-colors duration-300 chevron-bounce" />
       </motion.div>
     </section>
   );
