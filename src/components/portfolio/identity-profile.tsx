@@ -40,11 +40,11 @@ export function IdentityProfile() {
                 className="text-2xl md:text-5xl font-light text-white/90 leading-[1.8] tracking-tight"
               >
                 Turning{" "}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6366f1] via-[#8b5cf6] to-[#d946ef] font-medium italic">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6366f1] via-[#8b5cf6] to-[#d946ef] font-medium italic px-2 inline-block">
                   complexity
                 </span>{" "}
                 into{" "}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00f2ff] via-[#3B82F6] to-[#00f2ff] font-medium italic">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00f2ff] via-[#3B82F6] to-[#00f2ff] font-medium italic px-2 inline-block">
                   clarity
                 </span>{" "}
                 through rigorous statistical modeling and editorial precision.

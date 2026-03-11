@@ -57,7 +57,7 @@
 
   .h1-hero {
     @apply text-display-1 uppercase;
-    line-height: 1.1; /* Standardized to prevent character clipping */
+    line-height: 1.2; /* Increased to prevent character clipping at the edges */
   }
 
   .h2-section {
