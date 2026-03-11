@@ -50,8 +50,8 @@ function DecodingText({ text }: { text: string }) {
     <span className="relative inline-block px-8 pb-4 text-white font-black tracking-[0.25em] uppercase">
       {displayText}
       <motion.span 
-        animate={{ opacity: [1, 0] }}
-        transition={{ duration: 0.5, repeat: Infinity, ease: "steps(2)" }}
+        animate={{ opacity: [1, 0, 1] }}
+        transition={{ duration: 0.8, repeat: Infinity, times: [0, 0.5, 1], ease: "linear" }}
         className="ml-2 inline-block w-[3px] h-[0.8em] bg-primary align-middle shadow-[0_0_10px_rgba(59,130,246,0.8)]"
       />
     </span>
@@ -158,7 +158,8 @@ export function Hero() {
         transition={{ delay: 1.5, duration: 1 }}
         className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 hidden md:flex flex-col items-center gap-3 group cursor-pointer"
         onClick={() => {
-          document.getElementById('identity')?.scrollIntoView({ behavior: 'smooth' });
+          const el = document.getElementById('identity');
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
           Haptics.lightTap();
         }}
       >
