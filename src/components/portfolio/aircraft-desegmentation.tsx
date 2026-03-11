@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { motion, useInView } from "framer-motion";
 import { Aircraft3D } from "./aircraft-3d";
 import { 
   Dialog, 
@@ -63,6 +64,10 @@ export function AircraftDesegmentation() {
   const [selectedSkill, setSelectedSkill] = useState<typeof SKILL_BADGES[0] | null>(null);
   const badgeRefs = useRef<(HTMLDivElement | null)[]>([]);
   const requestRef = useRef<number>(null);
+  const sectionRef = useRef<HTMLDivElement>(null);
+  
+  // Trigger entry roll when in view
+  const isInView = useInView(sectionRef, { once: true, amount: 0.4 });
   
   const globalRotationRef = useRef<number>(0);
   const rollStartTimeRef = useRef<number>(0);
@@ -72,6 +77,13 @@ export function AircraftDesegmentation() {
 
   useEffect(() => {
     setMounted(true);
+
+    if (isInView) {
+      // Trigger a "Sonic Entry" barrel roll on first appearance
+      window.dispatchEvent(new CustomEvent('aircraft-roll', { 
+        detail: { duration: 1500, multiplier: 32 } 
+      }));
+    }
 
     const handleAircraftRoll = (e: any) => {
       rollStartTimeRef.current = performance.now();
@@ -88,6 +100,7 @@ export function AircraftDesegmentation() {
       
       if (elapsed < rollDurationRef.current) {
         const p = elapsed / rollDurationRef.current;
+        // Quintic ease for the velocity multiplier
         targetExtraVelocity = Math.sin(p * Math.PI) * rollMultiplierRef.current;
       }
 
@@ -133,7 +146,7 @@ export function AircraftDesegmentation() {
       if (requestRef.current) cancelAnimationFrame(requestRef.current);
       window.removeEventListener('aircraft-roll', handleAircraftRoll);
     };
-  }, []);
+  }, [isInView]);
 
   const handleSkillClick = (skill: typeof SKILL_BADGES[0]) => {
     Haptics.solidClick();
@@ -141,19 +154,55 @@ export function AircraftDesegmentation() {
   };
 
   return (
-    <section id="engineering" className="py-32 px-6 relative overflow-hidden bg-black border-y border-white/5">
+    <section id="engineering" ref={sectionRef} className="py-32 px-6 relative overflow-hidden bg-black border-y border-white/5">
       <div className="section-container">
         <div className="mb-24 space-y-6 text-center">
-          <div className="tech-label">Stealth Analytics // Technical_Desegmentation</div>
-          <h2 className="h2-section text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="tech-label"
+          >
+            Stealth Analytics // Technical_Desegmentation
+          </motion.div>
+          <motion.h2 
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+            className="h2-section text-center"
+          >
             <span className="inline-block px-8 pb-4">STEALTH</span> <br /><span className="text-spectrum italic font-light inline-block px-8 pb-4">ANALYTICS</span>
-          </h2>
-          <p className="text-white/40 max-w-2xl mx-auto text-lg font-light leading-relaxed text-center">
+          </motion.h2>
+          <motion.p 
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.3 }}
+            className="text-white/40 max-w-2xl mx-auto text-lg font-light leading-relaxed text-center"
+          >
             Technical competencies orbit the F-22 Raptor core in a synchronized gravitational data field. Trigger overdrive with a triple-tap for super-sonic performance.
-          </p>
+          </motion.p>
         </div>
 
-        <div className="relative aspect-square lg:aspect-[16/9] w-full liquid-glass overflow-hidden flex items-center justify-center p-8 rounded-[24px]">
+        {/* 3D Container with Sophisticated Materialization Effect */}
+        <motion.div 
+          initial={{ opacity: 0, scale: 0.8, filter: "blur(20px)" }}
+          whileInView={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ 
+            duration: 1.5, 
+            ease: [0.22, 1, 0.36, 1],
+            filter: { duration: 2 } 
+          }}
+          className="relative aspect-square lg:aspect-[16/9] w-full liquid-glass overflow-hidden flex items-center justify-center p-8 rounded-[24px]"
+        >
+          {/* Internal Radar Grid Overlay */}
+          <div className="absolute inset-0 z-[5] pointer-events-none opacity-10">
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(0,242,255,0.15)_0%,transparent_70%)]" />
+            <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:20px_20px]" />
+          </div>
+
           <div className="absolute inset-0 z-10">
             <Aircraft3D />
           </div>
@@ -182,7 +231,7 @@ export function AircraftDesegmentation() {
           </div>
 
           <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff02_1px,transparent_1px),linear-gradient(to_bottom,#ffffff02_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none opacity-20" />
-        </div>
+        </motion.div>
       </div>
 
       <Dialog open={!!selectedSkill} onOpenChange={() => setSelectedSkill(null)}>
