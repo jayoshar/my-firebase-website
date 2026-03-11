@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
@@ -46,8 +47,13 @@ function DecodingText({ text }: { text: string }) {
   }, [text]);
 
   return (
-    <span className="text-spectrum font-black">
+    <span className="relative inline-block px-8 pb-4 text-white font-black tracking-[0.25em] uppercase">
       {displayText}
+      <motion.span 
+        animate={{ opacity: [1, 0] }}
+        transition={{ duration: 0.5, repeat: Infinity, ease: "steps(2)" }}
+        className="ml-2 inline-block w-[3px] h-[0.8em] bg-primary align-middle shadow-[0_0_10px_rgba(59,130,246,0.8)]"
+      />
     </span>
   );
 }
@@ -73,14 +79,18 @@ export function Hero() {
     >
       <div className="section-container relative z-10 text-center flex flex-col items-center max-w-6xl px-4">
         <div className="space-y-0">
-          <motion.p 
+          <motion.div
             initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 0.5, y: 0 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6, duration: 0.8 }}
-            className="font-mono text-[10px] tracking-[0.5em] text-primary uppercase mb-6"
+            className="flex items-center justify-center gap-3 mb-6"
           >
-            TACTICAL // STRATEGIC CLARITY
-          </motion.p>
+            <div className="h-[1px] w-12 bg-primary/40" />
+            <p className="font-mono text-[10px] tracking-[0.5em] text-primary uppercase">
+              TACTICAL // STRATEGIC CLARITY
+            </p>
+            <div className="h-[1px] w-12 bg-primary/40" />
+          </motion.div>
           
           <motion.h1 
             initial={{ opacity: 0, scale: 0.95 }} 
@@ -91,16 +101,18 @@ export function Hero() {
             <span className="inline-block px-8 pb-4">JAY SHARMA</span>
           </motion.h1>
 
-          <div className="h-16 flex items-center justify-center mb-12">
+          <div className="h-20 flex items-center justify-center mb-12">
             <AnimatePresence mode="wait">
               <motion.div
                 key={roleIndex}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.4 }}
-                className="text-2xl md:text-4xl tracking-[0.3em] font-headline min-h-[1.5em]"
+                initial={{ opacity: 0, scale: 0.98 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 1.02 }}
+                transition={{ duration: 0.3 }}
+                className="relative flex items-center justify-center"
               >
+                {/* Tactical Highlight Aura */}
+                <div className="absolute inset-0 bg-primary/5 blur-[40px] rounded-full pointer-events-none" />
                 <DecodingText text={ROLES[roleIndex]} />
               </motion.div>
             </AnimatePresence>
@@ -151,7 +163,7 @@ export function Hero() {
         }}
       >
         <p className="font-mono text-[8px] tracking-[0.4em] text-white/20 uppercase">SCANNING_PROFILE</p>
-        <div className="mouse-icon">
+        <div className="mouse-icon group-hover:border-primary/60">
           <div className="mouse-wheel" />
         </div>
         <ChevronDown className="h-3 w-3 text-white/10 group-hover:text-primary transition-colors duration-300 chevron-bounce" />
