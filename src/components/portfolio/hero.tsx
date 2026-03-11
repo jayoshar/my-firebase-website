@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
@@ -163,9 +164,6 @@ export function Hero() {
         className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 cursor-pointer group z-20"
         onClick={handleScrollDescend}
       >
-        <span className="font-mono text-[8px] text-white/20 tracking-[0.4em] uppercase inline-block px-8 pb-4">
-          SCANNING_PROFILE // SCROLL_DESCEND
-        </span>
         <div className="mouse-icon group-hover:border-primary/60 transition-colors">
           <div className="mouse-wheel" />
         </div>
