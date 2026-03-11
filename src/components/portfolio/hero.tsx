@@ -71,6 +71,11 @@ export function Hero() {
     Haptics.solidClick();
   }, []);
 
+  const handleScrollDescend = () => {
+    document.getElementById('identity')?.scrollIntoView({ behavior: 'smooth' });
+    Haptics.lightTap();
+  };
+
   return (
     <section 
       id="home" 
@@ -149,6 +154,22 @@ export function Hero() {
           </MagneticButton>
         </motion.div>
       </div>
+
+      {/* Tactical Scroll Indicator - Positioned at bottom of fold */}
+      <motion.div 
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.5, duration: 1 }}
+        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 cursor-pointer group z-20"
+        onClick={handleScrollDescend}
+      >
+        <span className="font-mono text-[8px] text-white/20 tracking-[0.4em] uppercase inline-block px-8 pb-4">
+          SCANNING_PROFILE // SCROLL_DESCEND
+        </span>
+        <div className="mouse-icon group-hover:border-primary/60 transition-colors">
+          <div className="mouse-wheel" />
+        </div>
+      </motion.div>
     </section>
   );
 }

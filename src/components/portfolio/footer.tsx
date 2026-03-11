@@ -20,7 +20,7 @@ export function Footer() {
     <footer id="legal" className="bg-[#050505] border-t border-white/5 pt-32 pb-12 relative overflow-hidden">
       <div className="section-container flex flex-col items-center gap-16">
         
-        {/* Tactical Return to Apex Trigger */}
+        {/* Tactical Return to Apex Trigger - Positioned perfectly at bottom */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -31,7 +31,7 @@ export function Footer() {
           <p className="font-mono text-[8px] tracking-[0.4em] text-white/20 uppercase inline-block px-8 pb-4">
             SYSTEM_RESET // RETURN_TO_APEX
           </p>
-          <div className="mouse-icon group-hover:border-primary/60 liquid-glass !bg-transparent scale-90 transition-all duration-500 group-hover:scale-100">
+          <div className="mouse-icon group-hover:border-primary/60 liquid-glass !bg-transparent scale-90 transition-all duration-500 group-hover:scale-100 flex items-center justify-center">
             <div className="mouse-wheel !top-auto !bottom-2 animate-bounce bg-primary shadow-[0_0_10px_rgba(59,130,246,0.8)]" />
           </div>
           <ChevronUp className="h-4 w-4 text-white/10 group-hover:text-primary transition-colors duration-300 chevron-bounce mt-2" />
