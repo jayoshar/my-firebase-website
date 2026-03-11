@@ -1,3 +1,4 @@
+
 "use client";
 
 import { motion } from "framer-motion";
@@ -20,7 +21,7 @@ export function IdentityProfile() {
               </p>
               <h2 className="h1-hero text-white">
                 ANALYTICAL <br />
-                <span className="text-spectrum italic pl-2 pr-10 pb-2 inline-block tracking-normal">PRECISION</span>.
+                <span className="text-spectrum italic pl-4 pr-12 pb-6 inline-block tracking-normal">PRECISION</span>.
               </h2>
             </motion.div>
           </div>
@@ -32,7 +33,7 @@ export function IdentityProfile() {
             transition={{ delay: 0.4, duration: 1, ease: [0.22, 1, 0.36, 1] }}
             className="max-w-4xl"
           >
-            <div className="overflow-hidden pb-4 -mb-4">
+            <div className="overflow-hidden pb-8 -mb-8">
               <motion.p 
                 initial={{ y: 50 }}
                 whileInView={{ y: 0 }}
@@ -40,11 +41,11 @@ export function IdentityProfile() {
                 className="text-2xl md:text-5xl font-light text-white/90 leading-[1.8] tracking-tight"
               >
                 Turning{" "}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6366f1] via-[#8b5cf6] to-[#d946ef] font-medium italic px-2 pb-2 inline-block">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6366f1] via-[#8b5cf6] to-[#d946ef] font-medium italic px-6 pb-6 inline-block">
                   complexity
                 </span>{" "}
                 into{" "}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00f2ff] via-[#3B82F6] to-[#00f2ff] font-medium italic px-2 pb-2 inline-block">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00f2ff] via-[#3B82F6] to-[#00f2ff] font-medium italic px-6 pb-6 inline-block">
                   clarity
                 </span>{" "}
                 through rigorous statistical modeling and editorial precision.

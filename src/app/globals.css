@@ -1,3 +1,4 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -57,7 +58,7 @@
 
   .h1-hero {
     @apply text-display-1 uppercase;
-    line-height: 1.2; /* Increased to prevent character clipping at the edges */
+    line-height: 1.2;
   }
 
   .h2-section {
