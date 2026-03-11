@@ -10,6 +10,7 @@ export function Navbar() {
     { name: "Analyses", href: "#analyses" },
     { name: "Demo", href: "#demo" },
     { name: "Skills", href: "#skills" },
+    { name: "Hobbies", href: "#hobbies" },
     { name: "Contact", href: "#contact" },
   ];
 

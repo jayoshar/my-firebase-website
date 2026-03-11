@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect } from "react";
@@ -9,6 +8,7 @@ import { StrategicOutput } from "@/components/portfolio/strategic-output";
 import { AircraftDesegmentation } from "@/components/portfolio/aircraft-desegmentation";
 import { InteractiveDemo } from "@/components/portfolio/interactive-demo";
 import { SkillsDashboard } from "@/components/portfolio/skills-dashboard";
+import { HobbiesSection } from "@/components/portfolio/hobbies-section";
 import { ContactPanel } from "@/components/portfolio/contact-panel";
 import { Footer } from "@/components/portfolio/footer";
 import { ParticlesBackground } from "@/components/portfolio/particles-background";
@@ -36,6 +36,7 @@ export default function Home() {
         <AircraftDesegmentation />
         <InteractiveDemo />
         <SkillsDashboard />
+        <HobbiesSection />
         <ContactPanel />
         <Footer />
       </div>
