@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { MagneticButton } from "./magnetic-button";
 import { Button } from "@/components/ui/button";
@@ -20,15 +20,18 @@ const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789$#@&";
 
 /**
  * @fileOverview Creative Scramble Name component for the Hero section.
- * Features a system-decode entry and a holographic glitch interaction on hover.
+ * Features a monospaced stabilized grid to prevent layout shift during scramble.
  */
 function ScrambleName({ text }: { text: string }) {
   const [displayText, setDisplayText] = useState(text);
   const [isHovering, setIsHovering] = useState(false);
+  const animationRef = useRef<NodeJS.Timeout | null>(null);
 
   const scramble = useCallback(() => {
     let iteration = 0;
-    const interval = setInterval(() => {
+    if (animationRef.current) clearInterval(animationRef.current);
+
+    animationRef.current = setInterval(() => {
       setDisplayText(
         text
           .split("")
@@ -43,7 +46,7 @@ function ScrambleName({ text }: { text: string }) {
       );
 
       if (iteration >= text.length) {
-        clearInterval(interval);
+        if (animationRef.current) clearInterval(animationRef.current);
       }
 
       iteration += 1 / 3;
@@ -52,11 +55,14 @@ function ScrambleName({ text }: { text: string }) {
 
   useEffect(() => {
     scramble();
+    return () => {
+      if (animationRef.current) clearInterval(animationRef.current);
+    };
   }, [scramble]);
 
   return (
     <div 
-      className="relative group cursor-default"
+      className="relative group cursor-default flex justify-center w-full min-h-[1.2em]"
       onMouseEnter={() => {
         setIsHovering(true);
         scramble();
@@ -64,26 +70,27 @@ function ScrambleName({ text }: { text: string }) {
       }}
       onMouseLeave={() => setIsHovering(false)}
     >
+      {/* Stabilized Container using font-mono to ensure zero width-jitter */}
       <motion.h1 
-        initial={{ opacity: 0, scale: 0.95 }}
+        initial={{ opacity: 0, scale: 0.98 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-        className="text-[clamp(3.5rem,14vw,10rem)] font-black text-white leading-[0.85] tracking-[-0.05em] uppercase mb-12 relative z-10"
+        className="text-[clamp(3rem,12vw,8.5rem)] font-mono font-black text-white leading-[0.85] tracking-tight uppercase mb-12 relative z-10 whitespace-nowrap"
       >
         <span className="inline-block px-8 pb-4">
           {displayText}
         </span>
       </motion.h1>
 
-      {/* Holographic Glitch Layers - Only visible on interaction */}
+      {/* Holographic Glitch Layers - Absolute positioning keeps them locked to the main text */}
       <AnimatePresence>
         {isHovering && (
-          <>
+          <div className="absolute inset-0 pointer-events-none flex justify-center">
             <motion.h1
               initial={{ opacity: 0, x: -5, y: 2 }}
               animate={{ opacity: 0.4, x: -12, y: 4 }}
               exit={{ opacity: 0, x: 0, y: 0 }}
-              className="absolute inset-0 text-[clamp(3.5rem,14vw,10rem)] font-black text-primary leading-[0.85] tracking-[-0.05em] uppercase mb-12 pointer-events-none blur-[1px]"
+              className="text-[clamp(3rem,12vw,8.5rem)] font-mono font-black text-primary leading-[0.85] tracking-tight uppercase mb-12 blur-[1px] whitespace-nowrap"
             >
               <span className="inline-block px-8 pb-4">{displayText}</span>
             </motion.h1>
@@ -91,11 +98,11 @@ function ScrambleName({ text }: { text: string }) {
               initial={{ opacity: 0, x: 5, y: -2 }}
               animate={{ opacity: 0.4, x: 12, y: -4 }}
               exit={{ opacity: 0, x: 0, y: 0 }}
-              className="absolute inset-0 text-[clamp(3.5rem,14vw,10rem)] font-black text-[#f43f5e] leading-[0.85] tracking-[-0.05em] uppercase mb-12 pointer-events-none blur-[1px]"
+              className="absolute inset-0 text-[clamp(3rem,12vw,8.5rem)] font-mono font-black text-[#f43f5e] leading-[0.85] tracking-tight uppercase mb-12 blur-[1px] whitespace-nowrap flex justify-center"
             >
               <span className="inline-block px-8 pb-4">{displayText}</span>
             </motion.h1>
-          </>
+          </div>
         )}
       </AnimatePresence>
     </div>
@@ -131,7 +138,7 @@ function DecodingText({ text }: { text: string }) {
   }, [text]);
 
   return (
-    <span className="relative inline-block px-8 pb-4 text-white font-black tracking-[0.25em] uppercase text-xl md:text-3xl">
+    <span className="relative inline-block px-8 pb-4 text-white font-black tracking-[0.25em] uppercase text-xl md:text-3xl font-mono">
       {displayText}
       <motion.span 
         animate={{ opacity: [1, 0, 1] }}
@@ -170,7 +177,7 @@ export function Hero() {
       className="relative min-h-screen w-full flex flex-col items-center justify-center bg-transparent overflow-hidden py-20"
     >
       <div className="section-container relative z-10 text-center flex flex-col items-center max-w-6xl px-4">
-        <div className="space-y-0">
+        <div className="space-y-0 w-full flex flex-col items-center">
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -186,7 +193,7 @@ export function Hero() {
           
           <ScrambleName text="JAY SHARMA" />
 
-          <div className="h-20 flex items-center justify-center mb-12">
+          <div className="h-24 flex items-center justify-center mb-12">
             <AnimatePresence mode="wait">
               <motion.div
                 key={roleIndex}
