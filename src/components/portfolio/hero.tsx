@@ -1,54 +1,70 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useState, useCallback } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { MagneticButton } from "./magnetic-button";
 import { Button } from "@/components/ui/button";
 import { Haptics } from "@/lib/haptics";
 import { ChevronDown, ArrowRight } from "lucide-react";
 
 const ROLES = [
-  "Data Analyst",
-  "Strategic Insights Lead",
-  "Systems Optimizer",
-  "Quantitative Architect",
-  "BI Specialist"
+  "DATA ANALYST",
+  "STRATEGIC INSIGHTS",
+  "SYSTEMS OPTIMIZER",
+  "QUANT ARCHITECT",
+  "BI SPECIALIST"
 ];
+
+const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789$#@&";
+
+function DecodingText({ text }: { text: string }) {
+  const [displayText, setDisplayText] = useState("");
+
+  useEffect(() => {
+    let iteration = 0;
+    const interval = setInterval(() => {
+      setDisplayText(
+        text
+          .split("")
+          .map((char, index) => {
+            if (index < iteration) {
+              return text[index];
+            }
+            return CHARS[Math.floor(Math.random() * CHARS.length)];
+          })
+          .join("")
+      );
+
+      if (iteration >= text.length) {
+        clearInterval(interval);
+      }
+
+      iteration += 1 / 3;
+    }, 30);
+
+    return () => clearInterval(interval);
+  }, [text]);
+
+  return (
+    <span className="inline-block px-8 pb-4">
+      {displayText}
+    </span>
+  );
+}
 
 export function Hero() {
   const [roleIndex, setRoleIndex] = useState(0);
-  const [displayText, setDisplayText] = useState("");
-  const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
-    const currentRole = ROLES[roleIndex];
-    
-    // Sophisticated typing logic with variable speeds
-    const timer = setTimeout(() => {
-      if (!isDeleting) {
-        if (displayText.length < currentRole.length) {
-          setDisplayText(currentRole.slice(0, displayText.length + 1));
-        } else {
-          // Tactical pause at the end of typing a role
-          setTimeout(() => setIsDeleting(true), 2500);
-        }
-      } else {
-        if (displayText.length > 0) {
-          setDisplayText(displayText.slice(0, displayText.length - 1));
-        } else {
-          // Transition to the next role in the sequence
-          setIsDeleting(false);
-          setRoleIndex((prev) => (prev + 1) % ROLES.length);
-        }
-      }
-    }, isDeleting ? 40 : 100);
+    const timer = setInterval(() => {
+      setRoleIndex((prev) => (prev + 1) % ROLES.length);
+    }, 4000);
+    return () => clearInterval(timer);
+  }, []);
 
-    return () => clearTimeout(timer);
-  }, [displayText, isDeleting, roleIndex]);
-
-  const handleCTA = () => {
+  const handleCTA = useCallback(() => {
     Haptics.solidClick();
-  };
+  }, []);
 
   return (
     <section 
@@ -70,20 +86,24 @@ export function Hero() {
             initial={{ opacity: 0, scale: 0.95 }} 
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-            className="text-[clamp(3.5rem,14vw,10rem)] font-black text-white leading-[1.0] tracking-[-0.05em] uppercase mb-12"
+            className="text-[clamp(3.5rem,14vw,10rem)] font-black text-white leading-[1.2] tracking-[-0.05em] uppercase mb-12"
           >
-            JAY SHARMA
+            <span className="inline-block px-8 pb-4">JAY SHARMA</span>
           </motion.h1>
 
-          <div className="h-12 flex items-center justify-center mb-12">
-            <motion.span 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.8 }}
-              className="text-2xl md:text-3xl font-light text-white/30 tracking-widest typing-cursor font-headline min-h-[1.5em]"
-            >
-              {displayText}
-            </motion.span>
+          <div className="h-16 flex items-center justify-center mb-12">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={roleIndex}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.4 }}
+                className="text-2xl md:text-3xl font-light text-white/30 tracking-[0.3em] font-headline min-h-[1.5em]"
+              >
+                <DecodingText text={ROLES[roleIndex]} />
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
 

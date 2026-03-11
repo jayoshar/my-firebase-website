@@ -18,8 +18,8 @@ export function IdentityProfile() {
               <p className="tech-label text-primary">
                 IDENTITY PROFILE // ARCHIVE_2026
               </p>
-              <h2 className="h1-hero text-white leading-[1.2]">
-                ANALYTICAL <br />
+              <h2 className="text-[3rem] font-black uppercase text-white leading-[1.2]">
+                <span className="inline-block px-8 pb-4">ANALYTICAL</span> <br />
                 <span className="text-spectrum italic font-medium tracking-normal inline-block px-8 pb-4">PRECISION</span>.
               </h2>
             </motion.div>
