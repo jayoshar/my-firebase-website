@@ -7,7 +7,6 @@ import { MagneticButton } from "./magnetic-button";
 import { Button } from "@/components/ui/button";
 import { Haptics } from "@/lib/haptics";
 import { ArrowRight, Code2, Database, BrainCircuit, LineChart, Activity, Cpu } from "lucide-react";
-import { Aircraft3D } from "./aircraft-3d";
 
 const ROLES = [
   "DATA ANALYST",
@@ -263,11 +262,8 @@ export function Hero() {
           transition={{ delay: 0.2, duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
           className="relative aspect-square w-full lg:h-[600px] flex items-center justify-center"
         >
-          {/* F-22 Aircraft - Center Position */}
-          <div className="absolute inset-0 z-10">
-            <Aircraft3D />
-          </div>
-
+          {/* VETERAN FIX: Removed Aircraft3D from Hero per request */}
+          
           {/* Orbiting Competencies - Revolutionary Technical Subsystem */}
           <div className="absolute inset-0 z-20 pointer-events-none flex items-center justify-center">
             {SKILL_ORBITS.map((skill, index) => (
