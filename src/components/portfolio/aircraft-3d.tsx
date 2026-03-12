@@ -5,7 +5,7 @@ import * as THREE from 'three';
 
 /**
  * @fileOverview High-fidelity Realistic Holographic Spectrum F-22 Raptor.
- * Optimizations: WebGL Pixel Ratio Capping, Memory Disposal, and Enhanced Kinetic Locking.
+ * Optimizations: WebGL Pixel Ratio Capping, Memory Disposal, and Ultra-Smooth Kinetic Locking.
  */
 
 export function Aircraft3D() {
@@ -47,11 +47,10 @@ export function Aircraft3D() {
     const renderer = new THREE.WebGLRenderer({ 
       antialias: true, 
       alpha: true,
-      powerPreference: 'high-performance'
+      powerPreference: 'high-performance',
+      precision: 'highp'
     });
     renderer.setSize(containerRef.current.clientWidth, containerRef.current.clientHeight);
-    
-    // VETERAN FIX: Cap pixel ratio to 2 to prevent Retina display melt
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     
     containerRef.current.appendChild(renderer.domElement);
@@ -173,6 +172,7 @@ export function Aircraft3D() {
       const elapsedTime = clock.getElapsedTime();
       
       if (aircraftRef.current) {
+        // High-precision floating motion
         aircraftRef.current.position.y = Math.sin(elapsedTime * 1.5) * 0.25;
         aircraftRef.current.rotation.z = Math.sin(elapsedTime * 1.1) * 0.04;
 
@@ -184,6 +184,7 @@ export function Aircraft3D() {
           const elapsedRoll = time - rollStartTimeRef.current;
           const progress = Math.min(elapsedRoll / rollDurationRef.current, 1);
           
+          // Smooth quintic in-out easing for "butter" feel
           const p = progress < 0.5 
             ? 16 * Math.pow(progress, 5) 
             : 1 - Math.pow(-2 * progress + 2, 5) / 2;
@@ -197,8 +198,9 @@ export function Aircraft3D() {
           }
         }
 
-        aircraftRef.current.rotation.x = THREE.MathUtils.lerp(aircraftRef.current.rotation.x, baseRotX, 0.08);
-        const lerpSpeed = isRollingRef.current ? 1 : 0.06;
+        // Extremely fluent lerp factors
+        aircraftRef.current.rotation.x = THREE.MathUtils.lerp(aircraftRef.current.rotation.x, baseRotX, 0.12);
+        const lerpSpeed = isRollingRef.current ? 1 : 0.08;
         aircraftRef.current.rotation.y = THREE.MathUtils.lerp(aircraftRef.current.rotation.y, targetRotY, lerpSpeed);
       }
 
@@ -210,7 +212,6 @@ export function Aircraft3D() {
     requestRef.current = requestAnimationFrame(animate);
 
     return () => {
-      // VETERAN FIX: Memory Disposal
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('mousemove', handleMouseMove);
       if (containerRef.current) containerRef.current.removeEventListener('click', handleMouseClick);
@@ -230,7 +231,7 @@ export function Aircraft3D() {
 
   return (
     <div 
-      className="relative w-full h-full flex items-center justify-center"
+      className="relative w-full h-full flex items-center justify-center will-change-transform"
       aria-label="Interactive 3D Stealth Aircraft symbolizing precision engineering"
       role="img"
     >

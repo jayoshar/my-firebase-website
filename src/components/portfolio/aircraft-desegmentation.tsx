@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -98,6 +97,7 @@ export function AircraftDesegmentation() {
         const opacity = z > 0 ? 1 : 0.12; 
         const zIndex = z > 0 ? 30 : 1; 
 
+        // Use translate3d for GPU acceleration and zero jitter
         badge.style.transform = `translate3d(${finalX}px, ${finalY}px, 0) scale(${scale})`;
         badge.style.opacity = opacity.toString();
         badge.style.zIndex = zIndex.toString();
@@ -122,7 +122,7 @@ export function AircraftDesegmentation() {
           initial={{ opacity: 0, y: 50, filter: "blur(20px)" }}
           whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           viewport={{ once: false, amount: 0.3 }}
-          transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
           className="mb-12 space-y-6 text-center"
         >
           <div className="tech-label">
@@ -141,7 +141,7 @@ export function AircraftDesegmentation() {
           whileInView={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
           viewport={{ once: false, amount: 0.3 }}
           transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
-          className="relative aspect-square lg:aspect-[16/7] w-full overflow-hidden flex items-center justify-center p-8"
+          className="relative aspect-square lg:aspect-[16/7] w-full overflow-hidden flex items-center justify-center p-8 will-change-transform"
         >
           {/* Centered Aircraft Architecture */}
           <div className="absolute inset-0 z-10 flex items-center justify-center opacity-40">
@@ -155,13 +155,12 @@ export function AircraftDesegmentation() {
               <div
                 key={skill.name}
                 ref={el => { badgeRefs.current[index] = el; }}
-                className="absolute pointer-events-auto cursor-pointer"
+                className="absolute pointer-events-auto cursor-pointer will-change-transform"
                 onClick={() => handleSkillClick(skill)}
                 onMouseEnter={() => Haptics.lightTap()}
                 style={{
-                  willChange: 'transform, opacity',
                   zIndex: 1,
-                  transition: 'opacity 0.4s ease'
+                  transition: 'opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1)'
                 }}
               >
                 <div className="dark-glass-badge px-6 py-2.5 rounded-full whitespace-nowrap hover:border-primary/60 transition-colors group">

@@ -34,8 +34,8 @@ export function SkillsDashboard() {
           initial={{ opacity: 0, y: 50, filter: "blur(15px)" }}
           whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           viewport={{ once: false, amount: 0.3 }}
-          transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-          className="max-w-4xl mb-12"
+          transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+          className="max-w-4xl mb-12 will-change-transform"
         >
           <p className="tech-label inline-block px-8 pb-4">Core Stack</p>
           <h2 className="h2-section">
@@ -51,8 +51,8 @@ export function SkillsDashboard() {
                 initial={{ opacity: 0, scale: 0.9, y: 30, filter: "blur(20px)" }}
                 whileInView={{ opacity: 1, scale: 1, y: 0, filter: "blur(0px)" }}
                 viewport={{ once: false, amount: 0.2 }}
-                transition={{ delay: idx * 0.1, duration: 1, ease: [0.22, 1, 0.36, 1] }}
-                className="h-full p-8 liquid-glass hover:bg-white/[0.04] group cursor-pointer"
+                transition={{ delay: idx * 0.1, duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+                className="h-full p-8 liquid-glass hover:bg-white/[0.04] group cursor-pointer will-change-transform"
                 onClick={() => Haptics.solidClick()}
                 onMouseEnter={() => Haptics.lightTap()}
               >

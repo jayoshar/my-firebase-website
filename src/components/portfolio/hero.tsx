@@ -20,13 +20,13 @@ const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789$#@&";
 function ScrambleName({ text }: { text: string }) {
   const [displayText, setDisplayText] = useState(text);
   const [isHovering, setIsHovering] = useState(false);
-  const animationRef = useRef<NodeJS.Timeout | null>(null);
+  const animationRef = useRef<number | null>(null);
 
   const scramble = useCallback(() => {
     let iteration = 0;
-    if (animationRef.current) clearInterval(animationRef.current);
+    if (animationRef.current) cancelAnimationFrame(animationRef.current);
 
-    animationRef.current = setInterval(() => {
+    const animate = () => {
       setDisplayText(
         text
           .split("")
@@ -38,23 +38,25 @@ function ScrambleName({ text }: { text: string }) {
           .join("")
       );
 
-      if (iteration >= text.length) {
-        if (animationRef.current) clearInterval(animationRef.current);
+      if (iteration < text.length) {
+        iteration += 0.35; // Fine-tuned for butter-smooth cadence
+        animationRef.current = requestAnimationFrame(animate);
       }
-      iteration += 1 / 3;
-    }, 30);
+    };
+    
+    animationRef.current = requestAnimationFrame(animate);
   }, [text]);
 
   useEffect(() => {
     scramble();
     return () => {
-      if (animationRef.current) clearInterval(animationRef.current);
+      if (animationRef.current) cancelAnimationFrame(animationRef.current);
     };
   }, [scramble]);
 
   return (
     <div 
-      className="relative group cursor-default flex flex-col items-center w-full min-h-[1.2em] font-mono"
+      className="relative group cursor-default flex flex-col items-center w-full min-h-[1.2em] font-mono will-change-transform"
       onMouseEnter={() => {
         setIsHovering(true);
         scramble();
@@ -65,7 +67,7 @@ function ScrambleName({ text }: { text: string }) {
       <motion.h1 
         initial={{ opacity: 0, y: 20, filter: "blur(20px)" }}
         animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-        transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
         className="text-[clamp(2.5rem,8vw,6rem)] font-black text-white leading-[0.85] tracking-tight uppercase mb-8 relative z-10 whitespace-nowrap text-center"
       >
         <span className="inline-block px-8 pb-4">{displayText}</span>
@@ -78,6 +80,7 @@ function ScrambleName({ text }: { text: string }) {
               initial={{ opacity: 0, x: -5, y: 2 }}
               animate={{ opacity: 0.4, x: -12, y: 4 }}
               exit={{ opacity: 0, x: 0, y: 0 }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
               className="text-[clamp(2.5rem,8vw,6rem)] font-black text-primary leading-[0.85] tracking-tight uppercase mb-8 blur-[1px] whitespace-nowrap text-center"
             >
               <span className="inline-block px-8 pb-4">{displayText}</span>
@@ -91,10 +94,11 @@ function ScrambleName({ text }: { text: string }) {
 
 function DecodingText({ text }: { text: string }) {
   const [displayText, setDisplayText] = useState("");
+  const animationRef = useRef<number | null>(null);
 
   useEffect(() => {
     let iteration = 0;
-    const interval = setInterval(() => {
+    const animate = () => {
       setDisplayText(
         text
           .split("")
@@ -104,10 +108,14 @@ function DecodingText({ text }: { text: string }) {
           })
           .join("")
       );
-      if (iteration >= text.length) clearInterval(interval);
-      iteration += 1 / 3;
-    }, 40);
-    return () => clearInterval(interval);
+      if (iteration < text.length) {
+        iteration += 0.35;
+        animationRef.current = requestAnimationFrame(animate);
+      }
+    };
+    
+    animationRef.current = requestAnimationFrame(animate);
+    return () => { if (animationRef.current) cancelAnimationFrame(animationRef.current); };
   }, [text]);
 
   return (
@@ -142,13 +150,12 @@ export function Hero() {
       className="relative min-h-screen w-full flex flex-col items-center justify-center bg-[#080808] overflow-hidden"
     >
       <div className="section-container relative z-10 flex flex-col items-center text-center">
-        {/* Centered Content */}
         <motion.div
           initial={{ opacity: 0, y: 50, filter: "blur(30px)" }}
           whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           viewport={{ once: false, amount: 0.1 }}
           transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
-          className="max-w-4xl space-y-4 flex flex-col items-center"
+          className="max-w-4xl space-y-4 flex flex-col items-center will-change-transform"
         >
           <div className="flex items-center gap-3 mb-6">
             <div className="h-[1px] w-12 bg-primary/40" />
@@ -167,7 +174,7 @@ export function Hero() {
                 initial={{ opacity: 0, filter: "blur(10px)" }}
                 animate={{ opacity: 1, filter: "blur(0px)" }}
                 exit={{ opacity: 0, filter: "blur(10px)" }}
-                transition={{ duration: 0.4 }}
+                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
                 className="relative"
               >
                 <div className="absolute inset-0 bg-primary/10 blur-[60px] rounded-full pointer-events-none" />
@@ -209,13 +216,12 @@ export function Hero() {
         </motion.div>
       </div>
 
-      {/* Decorative Glow Background */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(59,130,246,0.05)_0%,transparent_70%)] pointer-events-none" />
 
       <motion.div 
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 2, duration: 1 }}
+        transition={{ delay: 2, duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
         className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 cursor-pointer group z-20"
         onClick={() => {
           const target = document.getElementById('identity');
