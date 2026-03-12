@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
-import { Aircraft3D } from "./aircraft-3d";
 import { 
   Dialog, 
   DialogContent, 
@@ -68,44 +67,14 @@ export function AircraftDesegmentation() {
   const isInView = useInView(sectionRef, { once: false, amount: 0.4 });
   
   const globalRotationRef = useRef<number>(0);
-  const rollStartTimeRef = useRef<number>(0);
-  const rollDurationRef = useRef<number>(950);
-  const rollMultiplierRef = useRef<number>(22);
   const currentExtraVelocityRef = useRef<number>(0);
 
   useEffect(() => {
     setMounted(true);
 
-    if (isInView) {
-      window.dispatchEvent(new CustomEvent('aircraft-roll', { 
-        detail: { duration: 1500, multiplier: 32 } 
-      }));
-    }
-
-    const handleAircraftRoll = (e: any) => {
-      rollStartTimeRef.current = performance.now();
-      rollDurationRef.current = e.detail?.duration || 950;
-      rollMultiplierRef.current = e.detail?.multiplier || 22;
-    };
-
-    window.addEventListener('aircraft-roll', handleAircraftRoll);
-
     const animate = () => {
-      const now = performance.now();
-      const elapsed = now - rollStartTimeRef.current;
-      let targetExtraVelocity = 0;
-      
-      if (elapsed < rollDurationRef.current) {
-        const p = elapsed / rollDurationRef.current;
-        targetExtraVelocity = Math.sin(p * Math.PI) * rollMultiplierRef.current;
-      }
-
-      const lerpFactor = targetExtraVelocity > currentExtraVelocityRef.current ? 0.15 : 0.04;
-      currentExtraVelocityRef.current += (targetExtraVelocity - currentExtraVelocityRef.current) * lerpFactor;
-
-      const currentTotalVelocity = 1 + currentExtraVelocityRef.current;
       const BASE_SPEED = 0.0022;
-      globalRotationRef.current += BASE_SPEED * currentTotalVelocity;
+      globalRotationRef.current += BASE_SPEED;
 
       badgeRefs.current.forEach((badge, index) => {
         if (!badge) return;
@@ -113,8 +82,8 @@ export function AircraftDesegmentation() {
         if (!skill) return;
 
         const angle = globalRotationRef.current + (skill.angleOffset * Math.PI) / 180;
-        const distanceX = 380;
-        const distanceY = 160;
+        const distanceX = 420;
+        const distanceY = 180;
         
         const x = Math.cos(angle) * distanceX;
         const y = Math.sin(angle) * distanceY;
@@ -137,12 +106,8 @@ export function AircraftDesegmentation() {
     };
 
     requestRef.current = requestAnimationFrame(animate);
-
-    return () => {
-      if (requestRef.current) cancelAnimationFrame(requestRef.current);
-      window.removeEventListener('aircraft-roll', handleAircraftRoll);
-    };
-  }, [isInView]);
+    return () => { if (requestRef.current) cancelAnimationFrame(requestRef.current); };
+  }, []);
 
   const handleSkillClick = (skill: typeof SKILL_BADGES[0]) => {
     Haptics.solidClick();
@@ -150,7 +115,7 @@ export function AircraftDesegmentation() {
   };
 
   return (
-    <section id="engineering" ref={sectionRef} className="section-padding relative overflow-hidden bg-black border-y border-white/5">
+    <section id="engineering" ref={sectionRef} className="section-padding relative overflow-hidden bg-[#080808] border-y border-white/5">
       <div className="section-container">
         <motion.div 
           initial={{ opacity: 0, y: 50, filter: "blur(20px)" }}
@@ -166,26 +131,17 @@ export function AircraftDesegmentation() {
             <span className="inline-block px-8 pb-4">STEALTH</span> <br /><span className="text-spectrum italic font-light inline-block px-8 pb-4">ANALYTICS</span>
           </h2>
           <p className="text-white/40 max-w-2xl mx-auto text-lg font-light leading-relaxed text-center">
-            Technical competencies orbit the F-22 Raptor core in a synchronized gravitational data field. Trigger overdrive with a triple-tap for super-sonic performance.
+            Technical competencies orbit the core analytical field. Click any badge to initiate a deep-dive data extraction.
           </p>
         </motion.div>
 
         <motion.div 
-          initial={{ opacity: 0, scale: 0.8, filter: "blur(20px)" }}
+          initial={{ opacity: 0, scale: 0.9, filter: "blur(20px)" }}
           whileInView={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
           viewport={{ once: false, amount: 0.3 }}
           transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
-          className="relative aspect-square lg:aspect-[16/9] w-full liquid-glass overflow-hidden flex items-center justify-center p-8 rounded-[24px]"
+          className="relative aspect-square lg:aspect-[16/6] w-full overflow-hidden flex items-center justify-center p-8"
         >
-          <div className="absolute inset-0 z-[5] pointer-events-none opacity-10">
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(0,242,255,0.15)_0%,transparent_70%)]" />
-            <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:20px_20px]" />
-          </div>
-
-          <div className="absolute inset-0 z-10">
-            <Aircraft3D />
-          </div>
-
           <div className="absolute inset-0 z-20 pointer-events-none flex items-center justify-center">
             {mounted && SKILL_BADGES.map((skill, index) => (
               <div
@@ -200,7 +156,7 @@ export function AircraftDesegmentation() {
                   transition: 'opacity 0.4s ease'
                 }}
               >
-                <div className="liquid-glass px-6 py-2.5 rounded-full border border-primary/20 whitespace-nowrap shadow-2xl backdrop-blur-[12px] hover:border-primary/60 transition-colors group">
+                <div className="dark-glass-badge px-6 py-2.5 rounded-full whitespace-nowrap hover:border-primary/60 transition-colors group">
                   <span className="font-mono text-[10px] font-bold text-white tracking-[0.3em] uppercase group-hover:text-primary transition-colors">
                     {skill.name}
                   </span>
@@ -212,7 +168,7 @@ export function AircraftDesegmentation() {
       </div>
 
       <Dialog open={!!selectedSkill} onOpenChange={() => setSelectedSkill(null)}>
-        <DialogContent className="liquid-glass border-primary/20 bg-[#050505]/95 backdrop-blur-[60px] text-white max-w-md rounded-[24px]">
+        <DialogContent className="liquid-glass border-primary/20 bg-[#080808]/95 backdrop-blur-[60px] text-white max-w-md rounded-[24px]">
           <DialogHeader>
             <div className="flex items-center gap-4 mb-4">
               <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary border border-primary/20">
@@ -220,7 +176,7 @@ export function AircraftDesegmentation() {
               </div>
               <div>
                 <DialogTitle className="text-2xl font-black tracking-tighter uppercase text-white">
-                  {selectedSkill?.name}
+                  <span className="inline-block px-8 pb-4">{selectedSkill?.name}</span>
                 </DialogTitle>
                 <Badge variant="outline" className="border-primary/20 text-primary text-[9px] font-mono tracking-widest uppercase mt-1">
                   Core Technical Stack

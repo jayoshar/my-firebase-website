@@ -10,11 +10,11 @@
   }
 
   :root {
-    --background: 0 0% 2%;
+    --background: 0 0% 3%;
     --foreground: 0 0% 98%;
     --card: 0 0% 4%;
     --card-foreground: 0 0% 98%;
-    --popover: 0 0% 2%;
+    --popover: 0 0% 3%;
     --popover-foreground: 0 0% 98%;
     --primary: 217 91% 60%;
     --primary-foreground: 0 0% 100%;
@@ -33,11 +33,15 @@
     --card-radius: 12px;
   }
 
+  html, body {
+    overflow-x: hidden;
+    width: 100%;
+    background-color: #080808;
+  }
+
   body {
     @apply bg-background text-foreground antialiased selection:bg-primary selection:text-white;
-    background-color: #050505;
     line-height: 1.2;
-    overflow-x: hidden;
   }
 }
 
@@ -48,6 +52,18 @@
     background: linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%);
     border: 1px solid rgba(255, 255, 255, 0.08);
     transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Veteran Dark Glassmorphism */
+  .dark-glass-badge {
+    @apply backdrop-blur-[12px] shadow-2xl;
+    background: rgba(15, 15, 15, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .dark-glass-badge span {
+    text-shadow: 0 2px 4px rgba(0,0,0,0.9);
   }
 
   .liquid-glass-extensive {
@@ -62,7 +78,7 @@
   }
 
   .section-padding {
-    @apply py-20; /* Standardized 80px */
+    @apply py-20;
   }
 
   /* High-Precision Typographic Stabilization */
@@ -140,7 +156,7 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #050505;
+  background: #080808;
 }
 
 ::-webkit-scrollbar-thumb {

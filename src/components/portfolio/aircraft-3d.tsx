@@ -5,7 +5,7 @@ import * as THREE from 'three';
 
 /**
  * @fileOverview High-fidelity Realistic Holographic Spectrum F-22 Raptor.
- * Features: Precision stealth geometry, additive rotation locking, and multi-tap interaction modes.
+ * Optimizations: WebGL Pixel Ratio Capping, Memory Disposal, and Enhanced Kinetic Locking.
  */
 
 export function Aircraft3D() {
@@ -44,9 +44,16 @@ export function Aircraft3D() {
     camera.position.z = 15;
     cameraRef.current = camera;
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    const renderer = new THREE.WebGLRenderer({ 
+      antialias: true, 
+      alpha: true,
+      powerPreference: 'high-performance'
+    });
     renderer.setSize(containerRef.current.clientWidth, containerRef.current.clientHeight);
+    
+    // VETERAN FIX: Cap pixel ratio to 2 to prevent Retina display melt
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    
     containerRef.current.appendChild(renderer.domElement);
     rendererRef.current = renderer;
 
@@ -145,16 +152,13 @@ export function Aircraft3D() {
       lastClickTimeRef.current = now;
 
       if (clickCountRef.current === 3) {
-        // TRIPLE TAP: ULTRA OVERDRIVE (15 Spins, 4.5s)
         startRoll(15, 4500, 85);
         clickCountRef.current = 0;
       } else {
         clickTimeoutRef.current = setTimeout(() => {
           if (clickCountRef.current === 1 && !isRollingRef.current) {
-            // SINGLE TAP: 1 Spin
             startRoll(1, 950, 22);
           } else if (clickCountRef.current === 2 && !isRollingRef.current) {
-            // DOUBLE TAP: 2 Spins
             startRoll(2, 1800, 38);
           }
           clickCountRef.current = 0;
@@ -172,7 +176,6 @@ export function Aircraft3D() {
         aircraftRef.current.position.y = Math.sin(elapsedTime * 1.5) * 0.25;
         aircraftRef.current.rotation.z = Math.sin(elapsedTime * 1.1) * 0.04;
 
-        // Base Tracking incorporating the persistent offset
         const baseRotX = -Math.PI * 0.05 + (mouseY * 0.4);
         const baseRotY = persistentRotationOffsetRef.current + (mouseX * 0.6);
         let targetRotY = baseRotY;
@@ -181,7 +184,6 @@ export function Aircraft3D() {
           const elapsedRoll = time - rollStartTimeRef.current;
           const progress = Math.min(elapsedRoll / rollDurationRef.current, 1);
           
-          // Quintic easing for effortless velocity
           const p = progress < 0.5 
             ? 16 * Math.pow(progress, 5) 
             : 1 - Math.pow(-2 * progress + 2, 5) / 2;
@@ -190,16 +192,12 @@ export function Aircraft3D() {
           
           if (progress >= 1) {
             isRollingRef.current = false;
-            // PERSIST THE ROTATION
             persistentRotationOffsetRef.current += Math.PI * 2 * rollRotationsRef.current;
             rollRotationsRef.current = 1;
           }
         }
 
         aircraftRef.current.rotation.x = THREE.MathUtils.lerp(aircraftRef.current.rotation.x, baseRotX, 0.08);
-        
-        // Use a sophisticated variable lerp for the Y axis
-        // High speed during roll, gentle sophisticated settle during idle
         const lerpSpeed = isRollingRef.current ? 1 : 0.06;
         aircraftRef.current.rotation.y = THREE.MathUtils.lerp(aircraftRef.current.rotation.y, targetRotY, lerpSpeed);
       }
@@ -212,18 +210,31 @@ export function Aircraft3D() {
     requestRef.current = requestAnimationFrame(animate);
 
     return () => {
+      // VETERAN FIX: Memory Disposal
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('mousemove', handleMouseMove);
       if (containerRef.current) containerRef.current.removeEventListener('click', handleMouseClick);
       if (clickTimeoutRef.current) clearTimeout(clickTimeoutRef.current);
       if (requestRef.current) cancelAnimationFrame(requestRef.current);
-      if (rendererRef.current) rendererRef.current.dispose();
+      
+      f22Geom.dispose();
+      lineMaterial.dispose();
+      meshMaterial.dispose();
+      
+      if (rendererRef.current) {
+        rendererRef.current.dispose();
+        rendererRef.current.forceContextLoss();
+      }
     };
   }, []);
 
   return (
-    <div className="relative w-full h-full flex items-center justify-center">
-      <div ref={containerRef} className="w-full h-full cursor-pointer" />
+    <div 
+      className="relative w-full h-full flex items-center justify-center"
+      aria-label="Interactive 3D Stealth Aircraft symbolizing precision engineering"
+      role="img"
+    >
+      <div ref={containerRef} className="w-full h-full cursor-pointer pointer-events-auto" />
       <div className="absolute inset-0 pointer-events-none border border-primary/5 rounded-[12px]">
         <div className="absolute top-4 left-4 font-mono text-[9px] text-primary/60 uppercase tracking-[0.3em]">
           CORESYS_V5: SPECTRUM_ACTIVE

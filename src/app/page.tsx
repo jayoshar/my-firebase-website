@@ -11,11 +11,9 @@ import { SkillsDashboard } from "@/components/portfolio/skills-dashboard";
 import { HobbiesSection } from "@/components/portfolio/hobbies-section";
 import { ContactPanel } from "@/components/portfolio/contact-panel";
 import { Footer } from "@/components/portfolio/footer";
-import { ParticlesBackground } from "@/components/portfolio/particles-background";
 import { CustomCursor } from "@/components/portfolio/custom-cursor";
 
 export default function Home() {
-  // Ensure the page always starts at the top on reload
   useEffect(() => {
     if ('scrollRestoration' in window.history) {
       window.history.scrollRestoration = 'manual';
@@ -24,9 +22,10 @@ export default function Home() {
   }, []);
 
   return (
-    <main className="relative min-h-screen bg-[#050505] text-white overflow-x-hidden selection:bg-primary selection:text-white">
+    <main className="relative min-h-screen bg-[#080808] text-white overflow-x-hidden selection:bg-primary selection:text-white">
       <CustomCursor />
-      <ParticlesBackground />
+      
+      {/* VETERAN FIX: Remove particles for pristine dark void backdrop */}
       <Navbar />
       
       <div className="relative z-10">
