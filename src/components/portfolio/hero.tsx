@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState, useCallback, useRef } from "react";
@@ -6,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { MagneticButton } from "./magnetic-button";
 import { Button } from "@/components/ui/button";
 import { Haptics } from "@/lib/haptics";
-import { ArrowRight, Code2, Database, BrainCircuit, LineChart, Activity, Cpu } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 const ROLES = [
   "DATA ANALYST",
@@ -14,15 +13,6 @@ const ROLES = [
   "SYSTEMS OPTIMIZER",
   "QUANT ARCHITECT",
   "BI SPECIALIST"
-];
-
-const SKILL_ORBITS = [
-  { name: "Python", angleOffset: 0, icon: Code2 },
-  { name: "SQL", angleOffset: 60, icon: Database },
-  { name: "Bayesian", angleOffset: 120, icon: BrainCircuit },
-  { name: "Tableau", angleOffset: 180, icon: LineChart },
-  { name: "Data Ops", angleOffset: 240, icon: Activity },
-  { name: "R Stats", angleOffset: 300, icon: Cpu },
 ];
 
 const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789$#@&";
@@ -134,49 +124,12 @@ function DecodingText({ text }: { text: string }) {
 
 export function Hero() {
   const [roleIndex, setRoleIndex] = useState(0);
-  const badgeRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const requestRef = useRef<number>(null);
-  const globalRotationRef = useRef<number>(0);
 
   useEffect(() => {
     const timer = setInterval(() => {
       setRoleIndex((prev) => (prev + 1) % ROLES.length);
     }, 4000);
-
-    const animateOrbits = () => {
-      const BASE_SPEED = 0.0018;
-      globalRotationRef.current += BASE_SPEED;
-
-      badgeRefs.current.forEach((badge, index) => {
-        if (!badge) return;
-        const skill = SKILL_ORBITS[index];
-        if (!skill) return;
-
-        const angle = globalRotationRef.current + (skill.angleOffset * Math.PI) / 180;
-        const distanceX = 280;
-        const distanceY = 120;
-        
-        const x = Math.cos(angle) * distanceX;
-        const y = Math.sin(angle) * distanceY;
-        const z = Math.sin(angle); 
-
-        const scale = 1 + (z * 0.2); 
-        const opacity = z > 0 ? 1 : 0.15; 
-        const zIndex = z > 0 ? 30 : 1; 
-
-        badge.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${scale})`;
-        badge.style.opacity = opacity.toString();
-        badge.style.zIndex = zIndex.toString();
-      });
-
-      requestRef.current = requestAnimationFrame(animateOrbits);
-    };
-
-    requestRef.current = requestAnimationFrame(animateOrbits);
-    return () => {
-      clearInterval(timer);
-      if (requestRef.current) cancelAnimationFrame(requestRef.current);
-    };
+    return () => clearInterval(timer);
   }, []);
 
   const handleCTA = useCallback(() => {
@@ -254,7 +207,7 @@ export function Hero() {
           </div>
         </motion.div>
 
-        {/* Right Column: Centerpiece Visual with Orbiting Skills */}
+        {/* Right Column: High-Definition Glow Empty Visual */}
         <motion.div
           initial={{ opacity: 0, scale: 0.8, filter: "blur(40px)" }}
           whileInView={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
@@ -262,31 +215,7 @@ export function Hero() {
           transition={{ delay: 0.2, duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
           className="relative aspect-square w-full lg:h-[600px] flex items-center justify-center"
         >
-          {/* VETERAN FIX: Removed Aircraft3D from Hero per request */}
-          
-          {/* Orbiting Competencies - Revolutionary Technical Subsystem */}
-          <div className="absolute inset-0 z-20 pointer-events-none flex items-center justify-center">
-            {SKILL_ORBITS.map((skill, index) => (
-              <div
-                key={skill.name}
-                ref={el => { badgeRefs.current[index] = el; }}
-                className="absolute pointer-events-auto cursor-pointer"
-                onMouseEnter={() => Haptics.lightTap()}
-                style={{
-                  willChange: 'transform, opacity',
-                  transition: 'opacity 0.4s ease'
-                }}
-              >
-                <div className="dark-glass-badge px-6 py-2.5 rounded-full whitespace-nowrap hover:border-primary/60 transition-colors group">
-                  <span className="font-mono text-[10px] font-bold text-white tracking-[0.3em] uppercase group-hover:text-primary transition-colors block text-shadow-sm">
-                    {skill.name}
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* High-Definition Glow Overlay */}
+          {/* High-Definition Glow Overlay to maintain sophisticated void aesthetic */}
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(59,130,246,0.08)_0%,transparent_70%)] pointer-events-none" />
         </motion.div>
       </div>
