@@ -226,7 +226,8 @@ export function Hero() {
         transition={{ delay: 2, duration: 1 }}
         className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 cursor-pointer group z-20"
         onClick={() => {
-          document.getElementById('identity')?.scrollIntoView({ behavior: 'smooth' });
+          const target = document.getElementById('identity');
+          if (target) target.scrollIntoView({ behavior: 'smooth' });
           Haptics.lightTap();
         }}
       >
