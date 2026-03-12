@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -21,9 +22,15 @@ export function ContactPanel() {
   };
 
   return (
-    <section id="contact" className="py-32 scroll-mt-32">
+    <section id="contact" className="py-32 scroll-mt-32 overflow-hidden">
       <div className="section-container">
-        <div className="max-w-5xl mx-auto rounded-[24px] overflow-hidden liquid-glass !shadow-none">
+        <motion.div 
+          initial={{ opacity: 0, y: 80, scale: 0.95, filter: "blur(30px)" }}
+          whileInView={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+          viewport={{ once: false, amount: 0.2 }}
+          transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
+          className="max-w-5xl mx-auto rounded-[24px] overflow-hidden liquid-glass !shadow-none"
+        >
           <div className="grid lg:grid-cols-5">
             <div className="lg:col-span-2 p-12 bg-white/5 space-y-12 border-r border-white/10">
               <div className="space-y-4">
@@ -97,7 +104,7 @@ export function ContactPanel() {
                     animate={{ opacity: 1, scale: 1 }}
                     className="h-full flex flex-col items-center justify-center text-center space-y-6 py-12"
                   >
-                    <div className="h-20 w-20 rounded-full bg-green-500/20 border-2 border-green-500 flex items-center justify-center text-green-500 shadow-[0_0_30px_rgba(34,197,94,0.3)]">
+                    <div className="h-20 w-20 rounded-full bg-green-500/20 border-2 border-green-500 flex items-center justify-center text-green-500 shadow-[0_0_30_rgba(34,197,94,0.3)]">
                       <CheckCircle2 className="h-10 w-10" />
                     </div>
                     <h3 className="text-3xl font-black text-white uppercase tracking-tighter">Message Sent!</h3>
@@ -110,7 +117,7 @@ export function ContactPanel() {
               </AnimatePresence>
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

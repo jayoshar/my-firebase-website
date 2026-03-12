@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -19,16 +20,22 @@ export function InteractiveDemo() {
   const [chartType, setChartType] = useState<'bar' | 'area'>('bar');
 
   return (
-    <section id="demo" className="py-32 bg-foreground/5 relative overflow-hidden">
+    <section id="demo" className="py-32 bg-foreground/5 relative overflow-hidden border-y border-white/[0.03]">
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#8881_1px,transparent_1px),linear-gradient(to_bottom,#8881_1px,transparent_1px)] bg-[size:60px_60px] opacity-[0.03] pointer-events-none" />
       
       <div className="section-container relative z-10">
         <div className="grid lg:grid-cols-12 gap-20 items-center">
-          <div className="lg:col-span-5 space-y-10">
+          <motion.div 
+            initial={{ opacity: 0, x: -50, filter: "blur(15px)" }}
+            whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
+            viewport={{ once: false, amount: 0.3 }}
+            transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-5 space-y-10"
+          >
             <div className="space-y-6">
               <div className="flex items-center gap-3 text-primary">
                 <Activity className="h-4 w-4" />
-                <span className="text-[10px] font-heading font-bold tracking-[0.3em]">DYNAMIC ANALYTICS</span>
+                <span className="text-[10px] font-heading font-bold tracking-[0.3em] uppercase">DYNAMIC ANALYTICS</span>
               </div>
               <h2 className="text-5xl md:text-7xl font-heading font-bold tracking-tighter leading-[1.2]">
                 DATA <br /><span className="text-spectrum italic inline-block px-8 pb-4">DYNAMICS</span>
@@ -56,9 +63,15 @@ export function InteractiveDemo() {
                 TRENDLINE
               </Button>
             </div>
-          </div>
+          </motion.div>
 
-          <div className="lg:col-span-7 luxury-glass p-8 md:p-12 h-[500px] relative overflow-hidden group border border-foreground/10 bg-background/40 shadow-2xl backdrop-blur-3xl">
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.9, y: 50, filter: "blur(20px)" }}
+            whileInView={{ opacity: 1, scale: 1, y: 0, filter: "blur(0px)" }}
+            viewport={{ once: false, amount: 0.3 }}
+            transition={{ delay: 0.3, duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-7 luxury-glass p-8 md:p-12 h-[500px] relative overflow-hidden group border border-foreground/10 bg-background/40 shadow-2xl backdrop-blur-3xl"
+          >
             <div className="absolute inset-0 bg-[linear-gradient(to_right,#8881_1px,transparent_1px),linear-gradient(to_bottom,#8881_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none opacity-20" />
             
             <AnimatePresence mode="wait">
@@ -137,7 +150,7 @@ export function InteractiveDemo() {
                 </motion.div>
               )}
             </AnimatePresence>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

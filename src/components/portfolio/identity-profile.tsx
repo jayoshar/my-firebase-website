@@ -10,13 +10,13 @@ export function IdentityProfile() {
         <div className="flex flex-col gap-16">
           <div className="overflow-hidden">
             <motion.div
-              initial={{ opacity: 0, y: 100 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
+              initial={{ opacity: 0, y: 100, filter: "blur(20px)" }}
+              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              viewport={{ once: false, amount: 0.3 }}
               transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
               className="space-y-6"
             >
-              <p className="tech-label">
+              <p className="tech-label inline-block px-8 pb-4">
                 IDENTITY PROFILE // ARCHIVE_2026
               </p>
               <h2 className="h2-section">
@@ -27,19 +27,14 @@ export function IdentityProfile() {
           </div>
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.98 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
+            initial={{ opacity: 0, scale: 0.98, y: 50, filter: "blur(10px)" }}
+            whileInView={{ opacity: 1, scale: 1, y: 0, filter: "blur(0px)" }}
+            viewport={{ once: false, amount: 0.3 }}
             transition={{ delay: 0.4, duration: 1, ease: [0.22, 1, 0.36, 1] }}
             className="max-w-4xl"
           >
             <div className="overflow-hidden">
-              <motion.p 
-                initial={{ y: 50 }}
-                whileInView={{ y: 0 }}
-                transition={{ duration: 0.8, delay: 0.6 }}
-                className="text-2xl md:text-5xl font-light text-white/90 leading-[1.2] tracking-tight"
-              >
+              <p className="text-2xl md:text-5xl font-light text-white/90 leading-[1.2] tracking-tight">
                 Turning{" "}
                 <span className="text-spectrum">
                   complexity
@@ -49,7 +44,7 @@ export function IdentityProfile() {
                   clarity
                 </span>{" "}
                 through rigorous statistical modeling and editorial precision.
-              </motion.p>
+              </p>
             </div>
           </motion.div>
         </div>

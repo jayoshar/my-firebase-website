@@ -80,26 +80,21 @@ export function StrategicOutput() {
   return (
     <section id="analyses" className="py-32 bg-[#050505] relative border-y border-white/[0.03] overflow-hidden">
       <div className="section-container">
-        <div className="mb-20 space-y-6">
-          <motion.p 
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="tech-label"
-          >
+        <motion.div 
+          initial={{ opacity: 0, y: 50, filter: "blur(20px)" }}
+          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          viewport={{ once: false, amount: 0.2 }}
+          transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+          className="mb-20 space-y-6"
+        >
+          <p className="tech-label inline-block px-8 pb-4">
             STRATEGIC_OUTPUT // CASE_STUDIES
-          </motion.p>
+          </p>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
             <div className="overflow-hidden">
-              <motion.h2 
-                initial={{ y: 100 }}
-                whileInView={{ y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-                className="h2-section"
-              >
+              <h2 className="h2-section">
                 SELECTED <br /><span className="text-white/10 italic font-light inline-block px-8 pb-4">ANALYSES</span>
-              </motion.h2>
+              </h2>
             </div>
 
             <div className="flex items-center gap-4">
@@ -126,14 +121,21 @@ export function StrategicOutput() {
               </Button>
             </div>
           </div>
-        </div>
+        </motion.div>
 
-        <div className="embla overflow-hidden rounded-[24px] liquid-glass !shadow-none" ref={emblaRef}>
+        <motion.div 
+          initial={{ opacity: 0, scale: 0.95, filter: "blur(20px)" }}
+          whileInView={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+          viewport={{ once: false, amount: 0.2 }}
+          transition={{ delay: 0.3, duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
+          className="embla overflow-hidden rounded-[24px] liquid-glass !shadow-none" 
+          ref={emblaRef}
+        >
           <div className="embla__container flex">
             {PROJECTS.map((project, idx) => (
               <div key={project.id} className="embla__slide flex-[0_0_100%] min-w-0">
                 <div className="relative h-[650px] w-full overflow-hidden group">
-                  <div className="absolute inset-0 transition-transform [transition-duration:2000ms] ease-out group-hover:scale-110">
+                  <div className="absolute inset-0 [transition-duration:2000ms] ease-out group-hover:scale-110">
                     {project.image && (
                       <Image 
                         src={project.image} 
@@ -149,13 +151,9 @@ export function StrategicOutput() {
                   <div className="absolute inset-0 p-8 md:p-16 flex flex-col justify-end">
                     <div className="max-w-3xl space-y-10 relative z-10">
                       <div className="flex items-start gap-6">
-                        <motion.div 
-                          initial={{ scale: 0.8, opacity: 0 }}
-                          animate={selectedIndex === idx ? { scale: 1, opacity: 1 } : { scale: 0.8, opacity: 0 }}
-                          className="h-16 w-16 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary"
-                        >
+                        <div className="h-16 w-16 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
                           <project.icon className="h-8 w-8" />
-                        </motion.div>
+                        </div>
                         <div className="space-y-2">
                           <Badge variant="outline" className="border-primary/20 bg-primary/10 text-primary font-mono text-[10px] tracking-[0.2em] px-4 py-1.5 rounded-none uppercase font-black">
                             {project.metric}
@@ -173,7 +171,7 @@ export function StrategicOutput() {
                       <div className="flex flex-wrap items-center gap-10">
                         <div className="flex gap-4">
                           {project.tech.map(t => (
-                            <span key={t} className="text-[10px] font-mono text-white/30 tracking-[0.3em] uppercase">
+                            <span key={t} className="text-[10px] font-mono text-white/30 tracking-[0.3em] uppercase inline-block px-4 pb-2">
                               [{t}]
                             </span>
                           ))}
@@ -186,13 +184,11 @@ export function StrategicOutput() {
                       </div>
                     </div>
                   </div>
-
-                  <div className="absolute -top-40 -right-40 w-96 h-96 bg-primary/5 opacity-[0.05] blur-[120px] rounded-full" />
                 </div>
               </div>
             ))}
           </div>
-        </div>
+        </motion.div>
 
         <div className="mt-12 flex justify-center items-center gap-4">
           {PROJECTS.map((_, idx) => (

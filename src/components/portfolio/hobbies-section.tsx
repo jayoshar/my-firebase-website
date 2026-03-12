@@ -1,3 +1,4 @@
+
 "use client";
 
 import { motion } from "framer-motion";
@@ -41,39 +42,34 @@ export function HobbiesSection() {
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(59,130,246,0.03)_0%,transparent_70%)] pointer-events-none" />
       
       <div className="section-container relative z-10">
-        <div className="max-w-4xl mb-24 space-y-6">
-          <motion.p 
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="tech-label"
-          >
+        <motion.div 
+          initial={{ opacity: 0, y: 50, filter: "blur(20px)" }}
+          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          viewport={{ once: false, amount: 0.3 }}
+          transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+          className="max-w-4xl mb-24 space-y-6"
+        >
+          <p className="tech-label inline-block px-8 pb-4">
             TACTICAL_SUBSYSTEMS // OFF_DUTY
-          </motion.p>
+          </p>
           <div className="overflow-hidden">
-            <motion.h2 
-              initial={{ y: 100 }}
-              whileInView={{ y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-              className="h2-section"
-            >
+            <h2 className="h2-section">
               <span className="inline-block px-8 pb-4">PERSONAL</span> <br /><span className="text-spectrum italic font-light inline-block px-8 pb-4">RECONNAISSANCE</span>
-            </motion.h2>
+            </h2>
           </div>
-          <p className="text-white/40 max-w-xl text-lg font-light leading-[1.2]">
+          <p className="text-white/40 max-w-xl text-lg font-light leading-[1.2] inline-block px-8 pb-4">
             When not engaged in analytical rigor, I optimize various personal subsystems to maintain peak cognitive performance.
           </p>
-        </div>
+        </motion.div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
           {HOBBIES.map((hobby, idx) => (
             <motion.div
               key={hobby.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: idx * 0.1, duration: 0.6 }}
+              initial={{ opacity: 0, scale: 0.8, y: 40, filter: "blur(20px)" }}
+              whileInView={{ opacity: 1, scale: 1, y: 0, filter: "blur(0px)" }}
+              viewport={{ once: false, amount: 0.2 }}
+              transition={{ delay: idx * 0.1, duration: 1, ease: [0.22, 1, 0.36, 1] }}
               onMouseEnter={() => Haptics.lightTap()}
               onClick={() => Haptics.solidClick()}
               className="liquid-glass p-8 group hover:border-primary/40 cursor-default"

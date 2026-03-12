@@ -23,9 +23,9 @@ export function Navbar() {
   return (
     <nav className="fixed top-8 left-0 right-0 z-[100] flex justify-center px-6 pointer-events-none">
       {/* High-Precision Ribbon Container */}
-      <div className="relative w-full max-w-[1100px] h-14 flex items-center px-10 pointer-events-auto overflow-hidden">
+      <div className="relative w-full max-w-[1100px] h-14 flex items-center px-10 pointer-events-auto">
         {/* Optical Glass Ribbon - Decoupled to prevent distortion */}
-        <div className="absolute inset-0 liquid-glass-extensive rounded-full -z-10 shadow-[0_20px_60px_rgba(0,0,0,0.8)]" />
+        <div className="absolute inset-0 liquid-glass-extensive rounded-full -z-10 shadow-[0_20px_60px_rgba(0,0,0,0.8)] border border-white/10" />
         
         <div className="flex items-center justify-between w-full relative z-10">
           <motion.a 
@@ -46,7 +46,7 @@ export function Navbar() {
                 <a 
                   key={link.name}
                   href={link.href}
-                  className="text-technical text-[9px] uppercase text-white/40 hover:text-white transition-all haptic-hover inline-block px-5 pb-4"
+                  className="text-technical text-[9px] uppercase text-white/40 hover:text-white transition-all haptic-hover inline-block px-8 pb-4"
                   onClick={handleLinkClick}
                 >
                   {link.name}

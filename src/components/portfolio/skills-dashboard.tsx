@@ -1,3 +1,4 @@
+
 "use client";
 
 import { motion } from "framer-motion";
@@ -28,24 +29,30 @@ const CATEGORIES = [
 
 export function SkillsDashboard() {
   return (
-    <section id="skills" className="py-32 relative bg-white/[0.02] border-y border-white/5">
+    <section id="skills" className="py-32 relative bg-white/[0.02] border-y border-white/5 overflow-hidden">
       <div className="section-container">
-        <div className="max-w-4xl mb-24">
-          <p className="tech-label">Core Stack</p>
+        <motion.div 
+          initial={{ opacity: 0, y: 50, filter: "blur(15px)" }}
+          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          viewport={{ once: false, amount: 0.3 }}
+          transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+          className="max-w-4xl mb-24"
+        >
+          <p className="tech-label inline-block px-8 pb-4">Core Stack</p>
           <h2 className="h2-section">
             <span className="inline-block px-8 pb-4">The Foundation:</span> <br />
             <span className="text-spectrum inline-block px-8 pb-4 italic font-light">Analytical Precision</span>
           </h2>
-        </div>
+        </motion.div>
 
         <div className="grid md:grid-cols-3 gap-8">
           {CATEGORIES.map((cat, idx) => (
             <InteractiveCard key={cat.name} className="h-full">
               <motion.div
-                initial={{ opacity: 0, scale: 0.98 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.1 }}
+                initial={{ opacity: 0, scale: 0.9, y: 40, filter: "blur(20px)" }}
+                whileInView={{ opacity: 1, scale: 1, y: 0, filter: "blur(0px)" }}
+                viewport={{ once: false, amount: 0.2 }}
+                transition={{ delay: idx * 0.15, duration: 1, ease: [0.22, 1, 0.36, 1] }}
                 className="h-full p-10 liquid-glass hover:bg-white/[0.04] group cursor-pointer"
                 onClick={() => Haptics.solidClick()}
                 onMouseEnter={() => Haptics.lightTap()}
@@ -64,7 +71,7 @@ export function SkillsDashboard() {
                   
                   <div className="flex flex-wrap gap-2 pt-4">
                     {cat.techs.map(tech => (
-                      <span key={tech} className="px-3 py-1.5 rounded-md bg-white/5 text-[10px] text-white/60 font-mono border border-white/5 group-hover:border-primary/20 transition-colors uppercase tracking-widest">
+                      <span key={tech} className="px-3 py-1.5 rounded-md bg-white/5 text-[10px] text-white/60 font-mono border border-white/5 group-hover:border-primary/20 transition-colors uppercase tracking-widest inline-block px-4 pb-2">
                         {tech}
                       </span>
                     ))}
