@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect, useCallback } from "react";
@@ -132,7 +133,7 @@ export function StrategicOutput() {
             {PROJECTS.map((project, idx) => (
               <div key={project.id} className="embla__slide flex-[0_0_100%] min-w-0">
                 <div className="relative h-[650px] w-full overflow-hidden group">
-                  <div className="absolute inset-0 transition-transform duration-[2000ms] ease-out group-hover:scale-110">
+                  <div className="absolute inset-0 transition-transform [transition-duration:2000ms] ease-out group-hover:scale-110">
                     {project.image && (
                       <Image 
                         src={project.image} 
