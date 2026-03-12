@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -22,47 +21,47 @@ export function ContactPanel() {
   };
 
   return (
-    <section id="contact" className="py-32 scroll-mt-32 overflow-hidden">
+    <section id="contact" className="section-padding scroll-mt-32 overflow-hidden">
       <div className="section-container">
         <motion.div 
-          initial={{ opacity: 0, y: 80, scale: 0.95, filter: "blur(30px)" }}
+          initial={{ opacity: 0, y: 50, scale: 0.95, filter: "blur(30px)" }}
           whileInView={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
           viewport={{ once: false, amount: 0.2 }}
           transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
           className="max-w-5xl mx-auto rounded-[24px] overflow-hidden liquid-glass !shadow-none"
         >
           <div className="grid lg:grid-cols-5">
-            <div className="lg:col-span-2 p-12 bg-white/5 space-y-12 border-r border-white/10">
+            <div className="lg:col-span-2 p-10 bg-white/5 space-y-10 border-r border-white/10">
               <div className="space-y-4">
-                <h2 className="text-4xl font-black text-white uppercase tracking-tighter">Let's connect.</h2>
+                <h2 className="text-3xl font-black text-white uppercase tracking-tighter">Let's connect.</h2>
                 <p className="text-white/40 font-light leading-relaxed">
                   Have a project in mind? Reach out and let's build something amazing together.
                 </p>
               </div>
 
-              <div className="space-y-8">
+              <div className="space-y-6">
                 <div className="flex items-center gap-4 group">
-                  <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary border border-primary/20 group-hover:bg-primary group-hover:text-white transition-all">
-                    <Mail className="h-6 w-6" />
+                  <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary border border-primary/20 group-hover:bg-primary group-hover:text-white transition-all">
+                    <Mail className="h-5 w-5" />
                   </div>
                   <div>
-                    <p className="text-[10px] font-mono text-white/30 uppercase tracking-widest">Email</p>
-                    <p className="font-bold text-white">hello@jaysharma.dev</p>
+                    <p className="text-[9px] font-mono text-white/30 uppercase tracking-widest">Email</p>
+                    <p className="font-bold text-white text-sm">hello@jaysharma.dev</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-4 group">
-                  <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary border border-primary/20 group-hover:bg-primary group-hover:text-white transition-all">
-                    <MapPin className="h-6 w-6" />
+                  <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary border border-primary/20 group-hover:bg-primary group-hover:text-white transition-all">
+                    <MapPin className="h-5 w-5" />
                   </div>
                   <div>
-                    <p className="text-[10px] font-mono text-white/30 uppercase tracking-widest">Location</p>
-                    <p className="font-bold text-white">Mumbai, India</p>
+                    <p className="text-[9px] font-mono text-white/30 uppercase tracking-widest">Location</p>
+                    <p className="font-bold text-white text-sm">Mumbai, India</p>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="lg:col-span-3 p-12 relative">
+            <div className="lg:col-span-3 p-10 relative">
               <AnimatePresence mode="wait">
                 {!isSubmitted ? (
                   <motion.form 
@@ -85,16 +84,16 @@ export function ContactPanel() {
                     </div>
                     <div className="space-y-2">
                       <label className="text-[10px] font-mono text-white/40 uppercase tracking-widest" htmlFor="message">Message</label>
-                      <Textarea id="message" placeholder="How can I help you?" className="min-h-[150px] rounded-[12px] bg-white/5 border-white/10 text-white placeholder:text-white/20 focus:bg-white/10" required />
+                      <Textarea id="message" placeholder="How can I help you?" className="min-h-[120px] rounded-[12px] bg-white/5 border-white/10 text-white placeholder:text-white/20 focus:bg-white/10" required />
                     </div>
                     <Button 
                       type="submit" 
                       disabled={loading}
                       size="lg"
-                      className="w-full bg-primary hover:bg-primary/90 text-white font-bold rounded-[12px] shadow-[0_10px_30px_rgba(59,130,246,0.3)]"
+                      className="w-full h-12 bg-primary hover:bg-primary/90 text-white font-bold rounded-[12px] shadow-[0_10px_30px_rgba(59,130,246,0.3)]"
                     >
                       {loading ? "Sending..." : "Send Message"}
-                      <Send className="ml-2 h-5 w-5" />
+                      <Send className="ml-2 h-4 w-4" />
                     </Button>
                   </motion.form>
                 ) : (
@@ -102,16 +101,16 @@ export function ContactPanel() {
                     key="success"
                     initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    className="h-full flex flex-col items-center justify-center text-center space-y-6 py-12"
+                    className="h-full flex flex-col items-center justify-center text-center space-y-6 py-8"
                   >
-                    <div className="h-20 w-20 rounded-full bg-green-500/20 border-2 border-green-500 flex items-center justify-center text-green-500 shadow-[0_0_30_rgba(34,197,94,0.3)]">
-                      <CheckCircle2 className="h-10 w-10" />
+                    <div className="h-16 w-16 rounded-full bg-green-500/20 border-2 border-green-500 flex items-center justify-center text-green-500 shadow-[0_0_30_rgba(34,197,94,0.3)]">
+                      <CheckCircle2 className="h-8 w-8" />
                     </div>
-                    <h3 className="text-3xl font-black text-white uppercase tracking-tighter">Message Sent!</h3>
-                    <p className="text-white/40 max-w-xs mx-auto leading-relaxed">
+                    <h3 className="text-2xl font-black text-white uppercase tracking-tighter">Message Sent!</h3>
+                    <p className="text-white/40 max-w-xs mx-auto text-sm leading-relaxed">
                       Thanks for reaching out. I'll get back to you as soon as possible.
                     </p>
-                    <Button variant="outline" onClick={() => setIsSubmitted(false)} className="rounded-[12px]">Send Another</Button>
+                    <Button variant="outline" onClick={() => setIsSubmitted(false)} className="rounded-[12px] h-10 px-6">Send Another</Button>
                   </motion.div>
                 )}
               </AnimatePresence>

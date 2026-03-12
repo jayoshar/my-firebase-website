@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useEffect, useCallback } from "react";
@@ -78,24 +77,22 @@ export function StrategicOutput() {
   }, [emblaApi]);
 
   return (
-    <section id="analyses" className="py-32 bg-[#050505] relative border-y border-white/[0.03] overflow-hidden">
+    <section id="analyses" className="section-padding bg-[#050505] relative border-y border-white/[0.03] overflow-hidden">
       <div className="section-container">
         <motion.div 
           initial={{ opacity: 0, y: 50, filter: "blur(20px)" }}
           whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           viewport={{ once: false, amount: 0.2 }}
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-20 space-y-6"
+          className="mb-12 space-y-6"
         >
           <p className="tech-label inline-block px-8 pb-4">
             STRATEGIC_OUTPUT // CASE_STUDIES
           </p>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
-            <div className="overflow-hidden">
-              <h2 className="h2-section">
-                SELECTED <br /><span className="text-white/10 italic font-light inline-block px-8 pb-4">ANALYSES</span>
-              </h2>
-            </div>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <h2 className="h2-section">
+              SELECTED <br /><span className="text-white/10 italic font-light inline-block px-8 pb-4">ANALYSES</span>
+            </h2>
 
             <div className="flex items-center gap-4">
               <span className="font-mono text-[10px] text-white/20 tracking-[0.4em] uppercase mr-4 hidden md:inline">
@@ -124,17 +121,17 @@ export function StrategicOutput() {
         </motion.div>
 
         <motion.div 
-          initial={{ opacity: 0, scale: 0.95, filter: "blur(20px)" }}
+          initial={{ opacity: 0, scale: 0.98, filter: "blur(20px)" }}
           whileInView={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
           viewport={{ once: false, amount: 0.2 }}
-          transition={{ delay: 0.3, duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ delay: 0.2, duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
           className="embla overflow-hidden rounded-[24px] liquid-glass !shadow-none" 
           ref={emblaRef}
         >
           <div className="embla__container flex">
-            {PROJECTS.map((project, idx) => (
+            {PROJECTS.map((project) => (
               <div key={project.id} className="embla__slide flex-[0_0_100%] min-w-0">
-                <div className="relative h-[650px] w-full overflow-hidden group">
+                <div className="relative h-[600px] w-full overflow-hidden group">
                   <div className="absolute inset-0 [transition-duration:2000ms] ease-out group-hover:scale-110">
                     {project.image && (
                       <Image 
@@ -148,27 +145,27 @@ export function StrategicOutput() {
                     <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent opacity-90" />
                   </div>
 
-                  <div className="absolute inset-0 p-8 md:p-16 flex flex-col justify-end">
-                    <div className="max-w-3xl space-y-10 relative z-10">
+                  <div className="absolute inset-0 p-8 md:p-12 flex flex-col justify-end">
+                    <div className="max-w-3xl space-y-8 relative z-10">
                       <div className="flex items-start gap-6">
-                        <div className="h-16 w-16 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
-                          <project.icon className="h-8 w-8" />
+                        <div className="h-14 w-14 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
+                          <project.icon className="h-7 w-7" />
                         </div>
                         <div className="space-y-2">
                           <Badge variant="outline" className="border-primary/20 bg-primary/10 text-primary font-mono text-[10px] tracking-[0.2em] px-4 py-1.5 rounded-none uppercase font-black">
                             {project.metric}
                           </Badge>
-                          <h3 className="text-4xl md:text-6xl font-black text-white tracking-tighter uppercase leading-[1.2]">
+                          <h3 className="text-3xl md:text-5xl font-black text-white tracking-tighter uppercase leading-[1.2]">
                             {project.title}
                           </h3>
                         </div>
                       </div>
 
-                      <p className="text-white/60 font-light text-lg md:text-2xl leading-[1.3] max-w-2xl">
+                      <p className="text-white/60 font-light text-base md:text-xl leading-[1.3] max-w-2xl">
                         {project.description}
                       </p>
 
-                      <div className="flex flex-wrap items-center gap-10">
+                      <div className="flex flex-wrap items-center gap-6">
                         <div className="flex gap-4">
                           {project.tech.map(t => (
                             <span key={t} className="text-[10px] font-mono text-white/30 tracking-[0.3em] uppercase inline-block px-4 pb-2">
@@ -177,7 +174,7 @@ export function StrategicOutput() {
                           ))}
                         </div>
                         <Button 
-                          className="h-14 px-8 bg-primary hover:bg-primary/90 text-white font-bold tracking-[0.1em] uppercase group/btn rounded-[12px] shadow-[0_10px_30px_rgba(59,130,246,0.3)]"
+                          className="h-12 px-8 bg-primary hover:bg-primary/90 text-white font-bold tracking-[0.1em] uppercase group/btn rounded-[12px] shadow-[0_10px_30px_rgba(59,130,246,0.3)]"
                         >
                           DEPLOY_FRAMEWORK <ArrowUpRight className="ml-2 h-4 w-4 transition-transform group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1" />
                         </Button>
@@ -190,12 +187,12 @@ export function StrategicOutput() {
           </div>
         </motion.div>
 
-        <div className="mt-12 flex justify-center items-center gap-4">
+        <div className="mt-8 flex justify-center items-center gap-3">
           {PROJECTS.map((_, idx) => (
             <button
               key={idx}
               onClick={() => scrollTo(idx)}
-              className={`h-2 transition-all duration-700 rounded-full ${selectedIndex === idx ? 'w-16 bg-primary shadow-[0_0_15px_rgba(59,130,246,0.8)]' : 'w-4 bg-white/10'}`}
+              className={`h-1.5 transition-all duration-700 rounded-full ${selectedIndex === idx ? 'w-12 bg-primary shadow-[0_0_15px_rgba(59,130,246,0.8)]' : 'w-3 bg-white/10'}`}
               aria-label={`Go to slide ${idx + 1}`}
             />
           ))}

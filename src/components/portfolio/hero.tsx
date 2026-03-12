@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState, useCallback, useRef } from "react";
@@ -18,10 +17,6 @@ const ROLES = [
 
 const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789$#@&";
 
-/**
- * @fileOverview Creative Scramble Name component for the Hero section.
- * Features a monospaced stabilized grid to prevent layout shift during scramble.
- */
 function ScrambleName({ text }: { text: string }) {
   const [displayText, setDisplayText] = useState(text);
   const [isHovering, setIsHovering] = useState(false);
@@ -70,7 +65,6 @@ function ScrambleName({ text }: { text: string }) {
       }}
       onMouseLeave={() => setIsHovering(false)}
     >
-      {/* Stabilized Container using font-mono to ensure zero width-jitter */}
       <motion.h1 
         initial={{ opacity: 0, scale: 0.98 }}
         animate={{ opacity: 1, scale: 1 }}
@@ -82,7 +76,6 @@ function ScrambleName({ text }: { text: string }) {
         </span>
       </motion.h1>
 
-      {/* Holographic Glitch Layers - Absolute positioning keeps them locked to the main text */}
       <AnimatePresence>
         {isHovering && (
           <div className="absolute inset-0 pointer-events-none flex justify-center">
@@ -174,22 +167,23 @@ export function Hero() {
   return (
     <section 
       id="home" 
-      className="relative min-h-screen w-full flex flex-col items-center justify-center bg-transparent overflow-hidden py-20"
+      className="relative min-h-screen w-full flex flex-col items-center justify-center bg-transparent overflow-hidden"
     >
       <div className="section-container relative z-10 text-center flex flex-col items-center max-w-6xl px-4">
-        <div className="space-y-0 w-full flex flex-col items-center">
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6, duration: 0.8 }}
-            className="flex items-center justify-center gap-3 mb-6"
-          >
+        <motion.div
+          initial={{ opacity: 0, y: 30, filter: "blur(20px)" }}
+          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          viewport={{ once: false }}
+          transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+          className="space-y-0 w-full flex flex-col items-center"
+        >
+          <div className="flex items-center justify-center gap-3 mb-6">
             <div className="h-[1px] w-12 bg-primary/40" />
             <p className="font-mono text-[10px] tracking-[0.5em] text-primary uppercase inline-block px-8 pb-4">
               TACTICAL // STRATEGIC CLARITY
             </p>
             <div className="h-[1px] w-12 bg-primary/40" />
-          </motion.div>
+          </div>
           
           <ScrambleName text="JAY SHARMA" />
 
@@ -208,42 +202,36 @@ export function Hero() {
               </motion.div>
             </AnimatePresence>
           </div>
-        </div>
 
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.8 }}
-          className="flex flex-col sm:flex-row gap-6 justify-center w-full max-w-xl mt-4"
-        >
-          <MagneticButton className="flex-1">
-            <Button 
-              size="lg" 
-              className="w-full h-[60px] rounded-[12px] bg-primary hover:bg-primary/90 text-[11px] font-bold tracking-[0.2em] uppercase group shadow-[0_10px_30px_rgba(59,130,246,0.3)]" 
-              onClick={handleCTA}
-              asChild
-            >
-              <a href="#analyses">
-                EXPLORE OUTPUT <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </a>
-            </Button>
-          </MagneticButton>
-          
-          <MagneticButton className="flex-1">
-            <Button 
-              variant="outline" 
-              size="lg" 
-              className="w-full h-[60px] rounded-[12px] text-[11px] font-bold tracking-[0.2em] uppercase" 
-              onClick={handleCTA}
-              asChild
-            >
-              <a href="#identity">IDENTITY PROFILE</a>
-            </Button>
-          </MagneticButton>
+          <div className="flex flex-col sm:flex-row gap-6 justify-center w-full max-w-xl mt-4">
+            <MagneticButton className="flex-1">
+              <Button 
+                size="lg" 
+                className="w-full h-[60px] rounded-[12px] bg-primary hover:bg-primary/90 text-[11px] font-bold tracking-[0.2em] uppercase group shadow-[0_10px_30px_rgba(59,130,246,0.3)]" 
+                onClick={handleCTA}
+                asChild
+              >
+                <a href="#analyses">
+                  EXPLORE OUTPUT <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </a>
+              </Button>
+            </MagneticButton>
+            
+            <MagneticButton className="flex-1">
+              <Button 
+                variant="outline" 
+                size="lg" 
+                className="w-full h-[60px] rounded-[12px] text-[11px] font-bold tracking-[0.2em] uppercase" 
+                onClick={handleCTA}
+                asChild
+              >
+                <a href="#identity">IDENTITY PROFILE</a>
+              </Button>
+            </MagneticButton>
+          </div>
         </motion.div>
       </div>
 
-      {/* Tactical Scroll Indicator - Positioned at bottom of fold */}
       <motion.div 
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
