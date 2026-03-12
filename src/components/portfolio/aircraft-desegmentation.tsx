@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -12,6 +13,7 @@ import {
 import { Haptics } from "@/lib/haptics";
 import { Badge } from "@/components/ui/badge";
 import { Database, Code2, LineChart, BrainCircuit, Activity, Cpu } from "lucide-react";
+import { Aircraft3D } from "./aircraft-3d";
 
 const SKILL_BADGES = [
   { 
@@ -67,7 +69,6 @@ export function AircraftDesegmentation() {
   const isInView = useInView(sectionRef, { once: false, amount: 0.4 });
   
   const globalRotationRef = useRef<number>(0);
-  const currentExtraVelocityRef = useRef<number>(0);
 
   useEffect(() => {
     setMounted(true);
@@ -140,8 +141,15 @@ export function AircraftDesegmentation() {
           whileInView={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
           viewport={{ once: false, amount: 0.3 }}
           transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
-          className="relative aspect-square lg:aspect-[16/6] w-full overflow-hidden flex items-center justify-center p-8"
+          className="relative aspect-square lg:aspect-[16/7] w-full overflow-hidden flex items-center justify-center p-8"
         >
+          {/* Centered Aircraft Architecture */}
+          <div className="absolute inset-0 z-10 flex items-center justify-center opacity-40">
+            <div className="w-full h-full max-w-2xl">
+              <Aircraft3D />
+            </div>
+          </div>
+
           <div className="absolute inset-0 z-20 pointer-events-none flex items-center justify-center">
             {mounted && SKILL_BADGES.map((skill, index) => (
               <div
@@ -157,7 +165,7 @@ export function AircraftDesegmentation() {
                 }}
               >
                 <div className="dark-glass-badge px-6 py-2.5 rounded-full whitespace-nowrap hover:border-primary/60 transition-colors group">
-                  <span className="font-mono text-[10px] font-bold text-white tracking-[0.3em] uppercase group-hover:text-primary transition-colors">
+                  <span className="font-mono text-[10px] font-bold text-white tracking-[0.3em] uppercase group-hover:text-primary transition-colors block text-shadow-sm">
                     {skill.name}
                   </span>
                 </div>

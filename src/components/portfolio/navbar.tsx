@@ -11,7 +11,7 @@ export function Navbar() {
     { name: "Identity", href: "#identity" },
     { name: "Analyses", href: "#analyses" },
     { name: "Demo", href: "#demo" },
-    { name: "Skills", href: "#skills" },
+    { name: "Skills", href: "#engineering" },
     { name: "Hobbies", href: "#hobbies" },
     { name: "Contact", href: "#contact" },
   ];
@@ -22,9 +22,9 @@ export function Navbar() {
 
   return (
     <nav className="fixed top-8 left-0 right-0 z-[100] flex justify-center px-6 pointer-events-none">
-      {/* High-Precision Ribbon Container */}
-      <div className="relative w-full max-w-[1100px] h-14 flex items-center px-10 pointer-events-auto">
-        {/* Optical Glass Ribbon - Decoupled to prevent distortion */}
+      {/* High-Precision Ribbon Container: Accurate Alignment & Spacing */}
+      <div className="relative w-full max-w-5xl h-14 flex items-center px-10 pointer-events-auto">
+        {/* Optical Glass Ribbon - Centered Architecture */}
         <div className="absolute inset-0 liquid-glass-extensive rounded-full -z-10 shadow-[0_20px_60px_rgba(0,0,0,0.8)] border border-white/10" />
         
         <div className="flex items-center justify-between w-full relative z-10">
@@ -39,14 +39,14 @@ export function Navbar() {
             J. SHARMA
           </motion.a>
           
-          <div className="flex items-center gap-2">
-            {/* Desktop Navigation Group */}
+          <div className="flex items-center gap-1">
+            {/* Desktop Navigation Group - All links strictly inside the ribbon */}
             <div className="hidden lg:flex items-center">
               {navLinks.map((link) => (
                 <a 
                   key={link.name}
                   href={link.href}
-                  className="text-technical text-[9px] uppercase text-white/40 hover:text-white transition-all haptic-hover inline-block px-8 pb-4"
+                  className="text-technical text-[9px] uppercase text-white/40 hover:text-white transition-all haptic-hover inline-block px-6 pb-4"
                   onClick={handleLinkClick}
                 >
                   {link.name}
@@ -55,7 +55,7 @@ export function Navbar() {
             </div>
 
             {/* Tactical Live Feed Status */}
-            <div className="flex items-center gap-3 px-5 py-2 rounded-full border border-primary/20 bg-primary/[0.05] backdrop-blur-xl ml-6 group transition-all hover:bg-primary/[0.08] hover:border-primary/40">
+            <div className="flex items-center gap-3 px-5 py-2 rounded-full border border-primary/20 bg-primary/[0.05] backdrop-blur-xl ml-4 group transition-all hover:bg-primary/[0.08] hover:border-primary/40">
               <div className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse shadow-[0_0_12px_rgba(59,130,246,1)]" />
               <span className="font-technical text-primary inline-block uppercase text-[8px] whitespace-nowrap">
                 Live_Feed
