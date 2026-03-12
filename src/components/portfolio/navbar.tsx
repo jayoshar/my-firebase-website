@@ -1,7 +1,9 @@
+
 "use client";
 
 import { motion } from "framer-motion";
 import { Haptics } from "@/lib/haptics";
+import { cn } from "@/lib/utils";
 
 export function Navbar() {
   const navLinks = [
@@ -19,39 +21,46 @@ export function Navbar() {
   };
 
   return (
-    <nav className="fixed top-4 left-4 right-4 z-[100] h-16 flex items-center px-8">
-      {/* Decoupled Background Layer - Prevents text distortion */}
-      <div className="absolute inset-0 liquid-glass-extensive rounded-full -z-10" />
-      
-      <div className="section-container flex items-center justify-between relative z-10">
-        <motion.a 
-          href="#home"
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          className="font-headline text-lg font-black tracking-[0.5em] text-white hover:text-primary transition-colors cursor-pointer uppercase inline-block px-8 pb-4"
-          onClick={handleLinkClick}
-          aria-label="Home"
-        >
-          J. SHARMA
-        </motion.a>
+    <nav className="fixed top-8 left-0 right-0 z-[100] flex justify-center px-6 pointer-events-none">
+      {/* High-Precision Ribbon Container */}
+      <div className="relative w-full max-w-[1100px] h-14 flex items-center px-10 pointer-events-auto overflow-hidden">
+        {/* Optical Glass Ribbon - Decoupled to prevent distortion */}
+        <div className="absolute inset-0 liquid-glass-extensive rounded-full -z-10 shadow-[0_20px_60px_rgba(0,0,0,0.8)]" />
         
-        <div className="flex items-center gap-6 lg:gap-10">
-          <div className="hidden md:flex gap-6 lg:gap-8">
-            {navLinks.map((link) => (
-              <a 
-                key={link.name}
-                href={link.href}
-                className="text-[9px] font-mono tracking-[0.3em] uppercase text-white/40 hover:text-white transition-all haptic-hover inline-block px-8 pb-4"
-                onClick={handleLinkClick}
-              >
-                {link.name}
-              </a>
-            ))}
-          </div>
+        <div className="flex items-center justify-between w-full relative z-10">
+          <motion.a 
+            href="#home"
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            className="text-[12px] font-headline font-black tracking-[0.5em] text-white hover:text-primary transition-colors cursor-pointer uppercase inline-block px-8 pb-4"
+            onClick={handleLinkClick}
+            aria-label="Home"
+          >
+            J. SHARMA
+          </motion.a>
+          
+          <div className="flex items-center gap-2">
+            {/* Desktop Navigation Group */}
+            <div className="hidden lg:flex items-center">
+              {navLinks.map((link) => (
+                <a 
+                  key={link.name}
+                  href={link.href}
+                  className="text-technical text-[9px] uppercase text-white/40 hover:text-white transition-all haptic-hover inline-block px-5 pb-4"
+                  onClick={handleLinkClick}
+                >
+                  {link.name}
+                </a>
+              ))}
+            </div>
 
-          <div className="flex items-center gap-3 px-5 py-2 rounded-full border border-primary/20 bg-primary/[0.08] backdrop-blur-md">
-            <div className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse shadow-[0_0_10px_rgba(59,130,246,0.8)]" />
-            <span className="font-mono text-[9px] text-primary tracking-[0.2em] font-black uppercase">Live_Feed</span>
+            {/* Tactical Live Feed Status */}
+            <div className="flex items-center gap-3 px-5 py-2 rounded-full border border-primary/20 bg-primary/[0.05] backdrop-blur-xl ml-6 group transition-all hover:bg-primary/[0.08] hover:border-primary/40">
+              <div className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse shadow-[0_0_12px_rgba(59,130,246,1)]" />
+              <span className="font-technical text-primary inline-block uppercase text-[8px] whitespace-nowrap">
+                Live_Feed
+              </span>
+            </div>
           </div>
         </div>
       </div>
