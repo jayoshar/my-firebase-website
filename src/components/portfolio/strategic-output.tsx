@@ -138,6 +138,8 @@ export function StrategicOutput() {
                         src={project.image} 
                         alt={project.title} 
                         fill 
+                        sizes="(max-width: 1200px) 100vw, 1200px"
+                        loading="lazy"
                         className="object-cover opacity-60 brightness-[0.3]"
                         data-ai-hint="analytical data visualization"
                       />

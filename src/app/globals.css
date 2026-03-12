@@ -37,6 +37,7 @@
     @apply bg-background text-foreground antialiased selection:bg-primary selection:text-white;
     background-color: #050505;
     line-height: 1.2;
+    overflow-x: hidden;
   }
 }
 
@@ -55,30 +56,18 @@
     border: 1px solid rgba(255, 255, 255, 0.12);
   }
 
-  .liquid-glass:hover {
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%);
-    border-color: rgba(255, 255, 255, 0.2);
-    box-shadow: 0 30px 60px rgba(0,0,0,0.7);
-  }
-
-  /* Standardized Container & Spacing */
+  /* Standardized Container & Spacing System */
   .section-container {
     @apply container mx-auto px-6 max-w-[1200px];
   }
 
   .section-padding {
-    @apply py-20; /* 80px exactly */
+    @apply py-20; /* Standardized 80px */
   }
 
   /* High-Precision Typographic Stabilization */
   .text-spectrum {
     @apply inline-block px-8 pb-4 bg-clip-text text-transparent bg-gradient-to-r from-[#00f2ff] via-[#3B82F6] via-[#8b5cf6] to-[#f43f5e] italic;
-  }
-
-  .h1-hero {
-    @apply text-[clamp(3.5rem,14vw,10rem)] font-black uppercase text-white inline-block px-8 pb-4;
-    line-height: 0.85;
-    letter-spacing: -0.05em;
   }
 
   .h2-section {
@@ -118,11 +107,6 @@
   100% { opacity: 0; transform: translateX(-50%) translateY(15px); }
 }
 
-@keyframes bounce-subtle {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(5px); }
-}
-
 @keyframes radar-spin {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
@@ -144,6 +128,11 @@
 
 .chevron-bounce {
   animation: bounce-subtle 2s infinite ease-in-out;
+}
+
+@keyframes bounce-subtle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
 }
 
 ::-webkit-scrollbar {

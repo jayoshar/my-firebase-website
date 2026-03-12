@@ -57,7 +57,7 @@ function ScrambleName({ text }: { text: string }) {
 
   return (
     <div 
-      className="relative group cursor-default flex justify-center w-full min-h-[1.2em]"
+      className="relative group cursor-default flex justify-center w-full min-h-[1.2em] font-mono"
       onMouseEnter={() => {
         setIsHovering(true);
         scramble();
@@ -66,10 +66,10 @@ function ScrambleName({ text }: { text: string }) {
       onMouseLeave={() => setIsHovering(false)}
     >
       <motion.h1 
-        initial={{ opacity: 0, scale: 0.98 }}
-        animate={{ opacity: 1, scale: 1 }}
+        initial={{ opacity: 0, scale: 0.98, filter: "blur(20px)" }}
+        animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
         transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-        className="text-[clamp(3rem,12vw,8.5rem)] font-mono font-black text-white leading-[0.85] tracking-tight uppercase mb-12 relative z-10 whitespace-nowrap"
+        className="text-[clamp(3rem,12vw,8.5rem)] font-black text-white leading-[0.85] tracking-tight uppercase mb-12 relative z-10 whitespace-nowrap"
       >
         <span className="inline-block px-8 pb-4">
           {displayText}
@@ -83,7 +83,7 @@ function ScrambleName({ text }: { text: string }) {
               initial={{ opacity: 0, x: -5, y: 2 }}
               animate={{ opacity: 0.4, x: -12, y: 4 }}
               exit={{ opacity: 0, x: 0, y: 0 }}
-              className="text-[clamp(3rem,12vw,8.5rem)] font-mono font-black text-primary leading-[0.85] tracking-tight uppercase mb-12 blur-[1px] whitespace-nowrap"
+              className="text-[clamp(3rem,12vw,8.5rem)] font-black text-primary leading-[0.85] tracking-tight uppercase mb-12 blur-[1px] whitespace-nowrap"
             >
               <span className="inline-block px-8 pb-4">{displayText}</span>
             </motion.h1>
@@ -91,7 +91,7 @@ function ScrambleName({ text }: { text: string }) {
               initial={{ opacity: 0, x: 5, y: -2 }}
               animate={{ opacity: 0.4, x: 12, y: -4 }}
               exit={{ opacity: 0, x: 0, y: 0 }}
-              className="absolute inset-0 text-[clamp(3rem,12vw,8.5rem)] font-mono font-black text-[#f43f5e] leading-[0.85] tracking-tight uppercase mb-12 blur-[1px] whitespace-nowrap flex justify-center"
+              className="absolute inset-0 text-[clamp(3rem,12vw,8.5rem)] font-black text-[#f43f5e] leading-[0.85] tracking-tight uppercase mb-12 blur-[1px] whitespace-nowrap flex justify-center"
             >
               <span className="inline-block px-8 pb-4">{displayText}</span>
             </motion.h1>
@@ -171,10 +171,10 @@ export function Hero() {
     >
       <div className="section-container relative z-10 text-center flex flex-col items-center max-w-6xl px-4">
         <motion.div
-          initial={{ opacity: 0, y: 30, filter: "blur(20px)" }}
+          initial={{ opacity: 0, y: 50, filter: "blur(30px)" }}
           whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           viewport={{ once: false }}
-          transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
           className="space-y-0 w-full flex flex-col items-center"
         >
           <div className="flex items-center justify-center gap-3 mb-6">
@@ -191,10 +191,10 @@ export function Hero() {
             <AnimatePresence mode="wait">
               <motion.div
                 key={roleIndex}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.2 }}
+                initial={{ opacity: 0, filter: "blur(10px)" }}
+                animate={{ opacity: 1, filter: "blur(0px)" }}
+                exit={{ opacity: 0, filter: "blur(10px)" }}
+                transition={{ duration: 0.4 }}
                 className="relative flex items-center justify-center"
               >
                 <div className="absolute inset-0 bg-primary/10 blur-[60px] rounded-full pointer-events-none" />
@@ -235,7 +235,7 @@ export function Hero() {
       <motion.div 
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1.5, duration: 1 }}
+        transition={{ delay: 2, duration: 1 }}
         className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 cursor-pointer group z-20"
         onClick={handleScrollDescend}
       >
