@@ -3,21 +3,19 @@
 
 import { motion, useMotionValue, useSpring, useTransform, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Haptics } from "@/lib/haptics";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useMemo } from "react";
 
 /**
  * @fileOverview High-Fidelity "Holographic Synthesis" Hero Section.
- * Features: Character-level kinetic assembly, prismatic hover pulses, and scanning role effects.
- * Optimized: All transitions are hardware-accelerated for 90FPS+ performance.
- * Stabilization: Strict px-8 pb-4 buffers applied to prevent character clipping.
+ * Features: Character-level kinetic assembly with hydration-safe randomization.
  */
 
 export function Hero() {
   const [isMounted, setIsMounted] = useState(false);
+  const [randomOffsets, setRandomOffsets] = useState<{ x: number; y: number; rotate: number }[]>([]);
   
-  // Mouse tracking for subtle 3D parallax group
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
@@ -27,8 +25,23 @@ export function Hero() {
   const rotateX = useTransform(springY, [-0.5, 0.5], ["5deg", "-5deg"]);
   const rotateY = useTransform(springX, [-0.5, 0.5], ["-5deg", "5deg"]);
 
+  const name = "JAY SHARMA";
+  const role = "DATA ANALYST";
+  
+  // Create a flat array of characters to pre-calculate offsets
+  const characters = useMemo(() => name.split(""), [name]);
+
   useEffect(() => {
     setIsMounted(true);
+    
+    // Generate random offsets only on the client to avoid hydration mismatch
+    const offsets = characters.map(() => ({
+      x: Math.random() * 100 - 50,
+      y: Math.random() * 100 - 50,
+      rotate: Math.random() * 90 - 45,
+    }));
+    setRandomOffsets(offsets);
+
     const handleMouseMove = (e: MouseEvent) => {
       const { clientX, clientY } = e;
       const { innerWidth, innerHeight } = window;
@@ -38,24 +51,19 @@ export function Hero() {
 
     window.addEventListener("mousemove", handleMouseMove);
     return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, [mouseX, mouseY]);
+  }, [mouseX, mouseY, characters]);
 
   const handleCTA = () => {
     Haptics.solidClick();
   };
-
-  const name = "JAY SHARMA";
-  const role = "DATA ANALYST";
 
   return (
     <section 
       id="home" 
       className="relative min-h-[100dvh] w-full flex items-center justify-center bg-[#070707] overflow-hidden px-6"
     >
-      {/* Pristine Dark Void Background */}
       <div className="absolute inset-0 z-0 bg-[#070707]" />
 
-      {/* Main Content Overlay */}
       <motion.div 
         style={{ 
           rotateX, 
@@ -74,51 +82,60 @@ export function Hero() {
             IDENTITY_PROFILE // ALPHA_INTEL
           </motion.span>
           
-          {/* Holographic Synthesis Name */}
           <h1 
             className="text-[clamp(3.5rem,11vw,8.5rem)] font-black text-white leading-[0.85] tracking-tight uppercase flex flex-wrap justify-center gap-x-[0.15em] relative"
             style={{ transform: "translateZ(50px)" }}
           >
-            {name.split(" ").map((word, wordIdx) => (
-              <span key={wordIdx} className="flex whitespace-nowrap">
-                {word.split("").map((char, charIdx) => (
-                  <motion.span
-                    key={charIdx}
-                    initial={{ 
-                      opacity: 0, 
-                      y: Math.random() * 100 - 50, 
-                      x: Math.random() * 100 - 50,
-                      rotateZ: Math.random() * 90 - 45,
-                      filter: "blur(20px)"
-                    }}
-                    animate={{ 
-                      opacity: 1, 
-                      y: 0, 
-                      x: 0, 
-                      rotateZ: 0,
-                      filter: "blur(0px)"
-                    }}
-                    transition={{ 
-                      duration: 1.2, 
-                      delay: 0.4 + (wordIdx * 5 + charIdx) * 0.08,
-                      ease: [0.22, 1, 0.36, 1]
-                    }}
-                    whileHover={{ 
-                      scale: 1.15,
-                      color: "hsl(var(--primary))",
-                      transition: { duration: 0.2 }
-                    }}
-                    onMouseEnter={() => Haptics.lightTap()}
-                    className="inline-block cursor-default select-none px-1 transition-colors will-change-transform"
-                  >
-                    {char}
-                  </motion.span>
-                ))}
-              </span>
-            ))}
+            {name.split(" ").map((word, wordIdx) => {
+              // Calculate the starting index for characters in this word
+              const previousWords = name.split(" ").slice(0, wordIdx).join(" ");
+              const charStartIndex = wordIdx === 0 ? 0 : previousWords.length + 1;
+
+              return (
+                <span key={wordIdx} className="flex whitespace-nowrap">
+                  {word.split("").map((char, charIdx) => {
+                    const globalIdx = charStartIndex + charIdx;
+                    const offset = randomOffsets[globalIdx] || { x: 0, y: 0, rotate: 0 };
+
+                    return (
+                      <motion.span
+                        key={charIdx}
+                        initial={{ 
+                          opacity: 0, 
+                          y: offset.y, 
+                          x: offset.x, 
+                          rotateZ: offset.rotate,
+                          filter: "blur(20px)"
+                        }}
+                        animate={isMounted ? { 
+                          opacity: 1, 
+                          y: 0, 
+                          x: 0, 
+                          rotateZ: 0,
+                          filter: "blur(0px)"
+                        } : {}}
+                        transition={{ 
+                          duration: 1.2, 
+                          delay: 0.4 + (globalIdx) * 0.08,
+                          ease: [0.22, 1, 0.36, 1]
+                        }}
+                        whileHover={{ 
+                          scale: 1.15,
+                          color: "hsl(var(--primary))",
+                          transition: { duration: 0.2 }
+                        }}
+                        onMouseEnter={() => Haptics.lightTap()}
+                        className="inline-block cursor-default select-none px-1 transition-colors will-change-transform"
+                      >
+                        {char}
+                      </motion.span>
+                    );
+                  })}
+                </span>
+              );
+            })}
           </h1>
 
-          {/* Scanning Prismatic Role */}
           <motion.div 
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -130,7 +147,6 @@ export function Hero() {
               {role}
             </span>
             
-            {/* Prismatic Scanning Line Effect */}
             <motion.div 
               animate={{ 
                 left: ["-100%", "200%"] 
@@ -158,7 +174,6 @@ export function Hero() {
           Turning complexity into clarity through rigorous statistical modeling and editorial precision.
         </motion.p>
 
-        {/* Symmetrical Grid Buttons */}
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -186,7 +201,6 @@ export function Hero() {
         </motion.div>
       </motion.div>
 
-      {/* Subtle Background Grid Enhancement */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff02_1px,transparent_1px),linear-gradient(to_bottom,#ffffff02_1px,transparent_1px)] bg-[size:50px_50px] pointer-events-none opacity-20" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(59,130,246,0.03)_0%,transparent_70%)] pointer-events-none" />
     </section>
