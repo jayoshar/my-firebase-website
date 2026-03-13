@@ -36,9 +36,9 @@ export function Hero() {
     
     // Generate random offsets only on the client to avoid hydration mismatch
     const offsets = characters.map(() => ({
-      x: Math.random() * 200 - 100, // Increased spread for more dramatic re-assembly
-      y: Math.random() * 200 - 100,
-      rotate: Math.random() * 180 - 90,
+      x: Math.random() * 300 - 150, // Dramatic scattered spread
+      y: Math.random() * 300 - 150,
+      rotate: Math.random() * 360 - 180,
     }));
     setRandomOffsets(offsets);
 
@@ -106,7 +106,7 @@ export function Hero() {
                           y: offset.y, 
                           x: offset.x, 
                           rotateZ: offset.rotate,
-                          filter: "blur(20px)"
+                          filter: "blur(30px)"
                         }}
                         whileInView={isMounted ? { 
                           opacity: 1, 
@@ -115,14 +115,14 @@ export function Hero() {
                           rotateZ: 0,
                           filter: "blur(0px)"
                         } : {}}
-                        viewport={{ once: false, amount: 0.3 }}
+                        viewport={{ once: false, amount: 0.1 }}
                         transition={{ 
-                          duration: 1.2, 
-                          delay: (globalIdx) * 0.05,
-                          ease: [0.22, 1, 0.36, 1]
+                          duration: 1.5, 
+                          delay: (globalIdx) * 0.04,
+                          ease: [0.22, 1, 0.36, 1] // Veteran quintic easing
                         }}
                         whileHover={{ 
-                          scale: 1.15,
+                          scale: 1.2,
                           color: "hsl(var(--primary))",
                           transition: { duration: 0.2 }
                         }}
@@ -142,7 +142,7 @@ export function Hero() {
             initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: false }}
-            transition={{ delay: 1, duration: 1 }}
+            transition={{ delay: 0.8, duration: 1.2 }}
             className="relative mt-8 overflow-hidden group"
             style={{ transform: "translateZ(80px)" }}
           >
@@ -171,7 +171,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false }}
-          transition={{ delay: 1.2, duration: 1 }}
+          transition={{ delay: 1, duration: 1 }}
           className="text-white/40 text-sm md:text-xl font-light leading-relaxed max-w-[650px] mb-14 inline-block px-8 pb-4 tracking-tight"
           style={{ transform: "translateZ(30px)" }}
         >
@@ -182,7 +182,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false }}
-          transition={{ delay: 1.4, duration: 0.8 }}
+          transition={{ delay: 1.2, duration: 0.8 }}
           className="grid grid-cols-2 gap-4 w-full max-w-md pointer-events-auto"
           style={{ transform: "translateZ(100px)" }}
         >
