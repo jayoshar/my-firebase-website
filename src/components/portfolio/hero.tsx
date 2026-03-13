@@ -8,7 +8,7 @@ import React, { useEffect, useState, useMemo, useRef } from "react";
 
 /**
  * @fileOverview High-Fidelity "Holographic Synthesis" Hero Section.
- * Optimizations: Tablet DVH support, Hydration Safety, GPU-Forced Synthesis.
+ * Color Theme: Cybernetic Cobalt (Electric Blue & Cyan Gradients).
  */
 
 const ROLES = [

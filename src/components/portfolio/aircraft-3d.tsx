@@ -5,7 +5,7 @@ import * as THREE from 'three';
 
 /**
  * @fileOverview High-fidelity Realistic Holographic Spectrum F-22 Raptor.
- * Optimizations: WebGL Pixel Ratio Capping, Memory Disposal, and Ultra-Smooth Kinetic Locking.
+ * Color Theme: Cybernetic Cobalt (Electric Blue, Cyan, Deep Violet).
  */
 
 export function Aircraft3D() {
@@ -87,10 +87,10 @@ export function Aircraft3D() {
 
       const colors = [];
       const spectrum = [
-        new THREE.Color(0xf43f5e), // Rose/Red
+        new THREE.Color(0x3b82f6), // Blue
+        new THREE.Color(0x06b6d4), // Cyan
         new THREE.Color(0x8b5cf6), // Violet
-        new THREE.Color(0xd946ef), // Fuchsia
-        new THREE.Color(0xff7043), // Orange
+        new THREE.Color(0x1e3a8a), // Deep Blue
       ];
       
       for (let i = 0; i < vertices.length; i += 3) {
@@ -111,7 +111,7 @@ export function Aircraft3D() {
     const wireframe = new THREE.LineSegments(f22Geom, lineMaterial);
     aircraft.add(wireframe);
 
-    const meshMaterial = new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.08, side: THREE.DoubleSide });
+    const meshMaterial = new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.1, side: THREE.DoubleSide });
     const skin = new THREE.Mesh(f22Geom, meshMaterial);
     aircraft.add(skin);
 
@@ -240,7 +240,7 @@ export function Aircraft3D() {
       <div ref={containerRef} className="w-full h-full cursor-pointer pointer-events-auto" />
       <div className="absolute inset-0 pointer-events-none border border-primary/5 rounded-[12px]">
         <div className="absolute top-4 left-4 font-mono text-[8px] md:text-[9px] text-primary/60 uppercase tracking-[0.3em]">
-          CORESYS_V5: SPECTRUM_ACTIVE
+          CORESYS_V5: NEURAL_WAVE_ACTIVE
         </div>
       </div>
     </div>

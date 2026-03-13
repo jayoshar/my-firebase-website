@@ -10,25 +10,25 @@
   }
 
   :root {
-    --background: 0 0% 3%;
+    --background: 220 20% 2%;
     --foreground: 0 0% 98%;
-    --card: 0 0% 4%;
+    --card: 220 20% 3%;
     --card-foreground: 0 0% 98%;
-    --popover: 0 0% 3%;
+    --popover: 220 20% 2%;
     --popover-foreground: 0 0% 98%;
-    --primary: 346 84% 61%;
+    --primary: 217 91% 60%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 0 0% 6%;
+    --secondary: 220 20% 4%;
     --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 10%;
-    --muted-foreground: 0 0% 65%;
-    --accent: 346 84% 61%;
+    --muted: 220 20% 8%;
+    --muted-foreground: 220 10% 60%;
+    --accent: 199 89% 48%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 12%;
-    --input: 0 0% 12%;
-    --ring: 346 84% 61%;
+    --border: 220 20% 10%;
+    --input: 220 20% 10%;
+    --ring: 217 91% 60%;
     --radius: 8px;
     --card-radius: 12px;
   }
@@ -68,8 +68,8 @@
   /* Veteran Dark Glassmorphism */
   .dark-glass-badge {
     @apply backdrop-blur-[12px] shadow-2xl;
-    background: rgba(15, 15, 15, 0.65);
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(10, 10, 15, 0.65);
+    border: 1px solid rgba(59, 130, 246, 0.2);
     transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
@@ -94,7 +94,13 @@
 
   /* High-Precision Typographic Stabilization */
   .text-spectrum {
-    @apply inline-block px-8 pb-4 bg-clip-text text-transparent bg-gradient-to-r from-[#f43f5e] via-[#8b5cf6] via-[#d946ef] to-[#ff7043] italic;
+    @apply inline-block bg-clip-text text-transparent bg-gradient-to-r from-[#3b82f6] via-[#06b6d4] via-[#8b5cf6] to-[#3b82f6] italic;
+    background-size: 200% auto;
+    animation: text-shine 5s linear infinite;
+  }
+
+  @keyframes text-shine {
+    to { background-position: 200% center; }
   }
 
   .h2-section {
@@ -110,7 +116,7 @@
   .mouse-icon {
     width: 26px;
     height: 42px;
-    border: 2px solid rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.1);
     border-radius: 24px;
     position: relative;
     @apply transition-colors duration-300;
