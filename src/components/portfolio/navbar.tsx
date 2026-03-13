@@ -2,10 +2,9 @@
 
 import { motion } from "framer-motion";
 import { Haptics } from "@/lib/haptics";
-import { cn } from "@/lib/utils";
 
 /**
- * @fileOverview High-Fidelity Full-Width Edgy Ribbon Navbar.
+ * @fileOverview High-Fidelity Full-Width Edgy Ribbon Navbar with Extensive Liquid Glass.
  * Features ultra-accurate centering and high-precision typographic stabilization.
  */
 
@@ -24,8 +23,8 @@ export function Navbar() {
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-[100] w-full flex justify-center pointer-events-none">
-      {/* Edgy Full-Width Architectural Ribbon */}
-      <div className="relative w-full h-16 flex items-center justify-center pointer-events-auto overflow-hidden bg-black/80 backdrop-blur-2xl border-b border-white/10">
+      {/* Edgy Full-Width Architectural Ribbon with Extensive Liquid Glass Effect */}
+      <div className="relative w-full h-16 flex items-center justify-center pointer-events-auto overflow-hidden liquid-glass-extensive !rounded-none border-b border-white/10 shadow-[0_15px_40px_rgba(0,0,0,0.6)]">
         <div className="container mx-auto max-w-[1200px] flex items-center justify-between h-full px-6">
           <motion.a 
             href="#home"
@@ -44,7 +43,7 @@ export function Navbar() {
                 <a 
                   key={link.name}
                   href={link.href}
-                  className="font-mono text-[9px] uppercase text-white/40 hover:text-white transition-all haptic-hover inline-flex items-center px-6 pb-4 whitespace-nowrap h-full"
+                  className="font-mono text-[9px] uppercase text-white/40 hover:text-white transition-all haptic-hover inline-flex items-center px-8 pb-4 whitespace-nowrap h-full"
                   onClick={handleLinkClick}
                 >
                   {link.name}
