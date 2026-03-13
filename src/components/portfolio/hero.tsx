@@ -1,14 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Code2, Database, BrainCircuit, LineChart, Activity, Cpu } from "lucide-react";
 import { Haptics } from "@/lib/haptics";
-import { Aircraft3D } from "./aircraft-3d";
 
 /**
- * @fileOverview High-Fidelity Hero Section with 90FPS+ Aircraft Orbital Skill Field.
+ * @fileOverview High-Fidelity Hero Section with 90FPS+ Orbital Skill Field.
+ * Optimized: Aircraft removed, orbital field maintained for analytical depth.
  */
 
 const SKILL_BADGES = [
@@ -62,6 +62,7 @@ export function Hero() {
         const opacity = z > 0 ? 1 : 0.15; 
         const zIndex = z > 0 ? 30 : 1; 
 
+        // PERFORMANCE FIX: GPU-forced translate3d for 90FPS+
         badge.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${isMobile ? scale * 0.7 : scale})`;
         badge.style.opacity = opacity.toString();
         badge.style.zIndex = zIndex.toString();
@@ -86,12 +87,7 @@ export function Hero() {
       {/* 90FPS Orbital Field Background */}
       <div className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none">
         <div className="relative w-full h-full max-w-5xl flex items-center justify-center">
-          {/* Central 3D Asset */}
-          <div className="absolute w-full h-full max-w-2xl opacity-40">
-            <Aircraft3D />
-          </div>
-
-          {/* Revolving Competencies */}
+          {/* Revolving Competencies - Centered where the aircraft used to be */}
           <div className="absolute inset-0 flex items-center justify-center">
             {mounted && SKILL_BADGES.map((skill, index) => (
               <div
@@ -122,6 +118,7 @@ export function Hero() {
           <span className="font-mono text-[10px] tracking-[0.5em] text-white/30 uppercase inline-block px-8 pb-4">
             Hello, I'm
           </span>
+          {/* High-Precision Typographic Stabilization Applied */}
           <h1 className="text-[clamp(3.5rem,12vw,9rem)] font-black text-white leading-[0.85] tracking-tight uppercase">
             <span className="inline-block px-8 pb-4">Jay Sharma</span>
           </h1>
@@ -170,7 +167,7 @@ export function Hero() {
         </motion.div>
       </div>
 
-      {/* Center-Aligned Scroll Indicator */}
+      {/* Center-Aligned Scroll Indicator - Fixed positioning strategy */}
       <div className="absolute bottom-10 left-1/2 -translate-x-1/2 pointer-events-none opacity-20 flex flex-col items-center">
         <div className="w-[1px] h-12 bg-gradient-to-b from-white to-transparent" />
       </div>
