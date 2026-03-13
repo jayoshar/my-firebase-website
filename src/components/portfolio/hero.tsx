@@ -19,6 +19,61 @@ const ROLES = [
   "INSIGHTS STRATEGIST"
 ];
 
+const GLYPHS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ$%&*@#";
+
+/**
+ * @component RoleDecipher
+ * @description Advanced kinetic text component that "deciphers" glyphs into a target role.
+ */
+function RoleDecipher({ text }: { text: string }) {
+  const [displayText, setDisplayText] = useState("");
+  const [isDeciphered, setIsDeciphered] = useState(false);
+
+  useEffect(() => {
+    let iterations = 0;
+    setIsDeciphered(false);
+    
+    const interval = setInterval(() => {
+      setDisplayText(
+        text.split("").map((char, index) => {
+          if (index < iterations) {
+            return text[index];
+          }
+          return GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+        }).join("")
+      );
+
+      if (iterations >= text.length) {
+        clearInterval(interval);
+        setIsDeciphered(true);
+      }
+
+      iterations += 1/3; // Controls speed of lock-on
+    }, 35);
+
+    return () => clearInterval(interval);
+  }, [text]);
+
+  return (
+    <div className="relative z-10 flex flex-wrap justify-center gap-1 min-h-[40px] md:min-h-[60px]">
+      {displayText.split("").map((char, i) => (
+        <motion.span
+          key={`${text}-${i}`}
+          initial={{ opacity: 0, filter: "blur(5px)" }}
+          animate={{ 
+            opacity: 1, 
+            filter: "blur(0px)",
+            color: isDeciphered ? "hsl(var(--primary))" : "rgba(59, 130, 246, 0.4)"
+          }}
+          className="text-primary font-mono text-base md:text-3xl font-black tracking-[0.2em] uppercase inline-block px-1 pb-4 transition-colors duration-300"
+        >
+          {char === " " ? "\u00A0" : char}
+        </motion.span>
+      ))}
+    </div>
+  );
+}
+
 export function Hero() {
   const [isMounted, setIsMounted] = useState(false);
   const [randomOffsets, setRandomOffsets] = useState<{ x: number; y: number; rotate: number }[]>([]);
@@ -52,7 +107,7 @@ export function Hero() {
 
     const roleInterval = setInterval(() => {
       setCurrentRoleIdx((prev) => (prev + 1) % ROLES.length);
-    }, 3500);
+    }, 4000);
 
     const handleMouseMove = (e: MouseEvent) => {
       const { clientX, clientY } = e;
@@ -157,51 +212,53 @@ export function Hero() {
             })}
           </h1>
 
-          {/* QUANTUM DECODING ROLE SYNTHESIZER */}
+          {/* ADVANCED NEURAL DECIPHERING HUD */}
           <motion.div 
             initial={{ opacity: 0, scale: 0.95 }}
             animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.95 }}
             transition={{ delay: 0.8, duration: 1.2 }}
-            className="relative mt-10 overflow-hidden group min-h-[70px] flex items-center justify-center min-w-[320px] md:min-w-[500px]"
+            className="relative mt-12 group min-h-[90px] flex items-center justify-center min-w-[340px] md:min-w-[600px] p-8"
             style={{ transform: "translateZ(80px)" }}
           >
+            {/* HUD Corner Accents */}
+            <div className="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-primary/40" />
+            <div className="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-primary/40" />
+            <div className="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-primary/40" />
+            <div className="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-primary/40" />
+            
             <AnimatePresence mode="wait">
               <motion.div 
-                key={currentRoleIdx}
-                className="relative z-10 flex flex-wrap justify-center gap-1"
+                key={ROLES[currentRoleIdx]}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="relative z-10"
               >
-                {ROLES[currentRoleIdx].split("").map((char, i) => (
-                  <motion.span
-                    key={`${currentRoleIdx}-${i}`}
-                    initial={{ opacity: 0, y: 20, filter: "blur(10px)" }}
-                    animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                    exit={{ opacity: 0, y: -20, filter: "blur(10px)" }}
-                    transition={{ 
-                      duration: 0.6, 
-                      delay: i * 0.02,
-                      ease: [0.22, 1, 0.36, 1] 
-                    }}
-                    className="text-primary font-mono text-base md:text-3xl font-black tracking-[0.2em] uppercase inline-block px-1 pb-4"
-                  >
-                    {char === " " ? "\u00A0" : char}
-                  </motion.span>
-                ))}
+                <RoleDecipher text={ROLES[currentRoleIdx]} />
               </motion.div>
             </AnimatePresence>
             
-            {/* PRISMATIC SHIMMER WIPE */}
+            {/* HIGH-FIDELITY SHIMMER WIPE */}
             <motion.div 
               key={`shimmer-${currentRoleIdx}`}
-              initial={{ left: "-100%" }}
-              animate={{ left: "200%" }}
+              initial={{ left: "-150%" }}
+              animate={{ left: "250%" }}
               transition={{ 
-                duration: 2.2, 
+                duration: 2.5, 
                 ease: [0.22, 1, 0.36, 1]
               }}
-              className="absolute top-0 bottom-0 w-32 bg-gradient-to-r from-transparent via-primary/40 to-transparent skew-x-[35deg] z-20 pointer-events-none"
+              className="absolute top-0 bottom-0 w-48 bg-gradient-to-r from-transparent via-primary/30 to-transparent skew-x-[45deg] z-20 pointer-events-none"
             />
 
             <div className="absolute inset-0 bg-primary/5 blur-3xl -z-10 group-hover:bg-primary/10 transition-colors" />
+            
+            {/* System Status Readout */}
+            <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2">
+              <div className="h-1 w-1 rounded-full bg-primary animate-ping" />
+              <span className="font-mono text-[8px] text-primary/40 tracking-[0.4em] uppercase">
+                Neural_Deciphering_Active
+              </span>
+            </div>
           </motion.div>
         </div>
 
