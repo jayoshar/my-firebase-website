@@ -5,13 +5,14 @@ import { Haptics } from "@/lib/haptics";
 import { cn } from "@/lib/utils";
 
 /**
- * @fileOverview High-Fidelity Optical Glass Ribbon Navbar.
+ * @fileOverview High-Fidelity Full-Width Edgy Ribbon Navbar.
  * Features ultra-accurate centering and high-precision typographic stabilization.
  */
 
 export function Navbar() {
   const navLinks = [
     { name: "Identity", href: "#identity" },
+    { name: "Projects", href: "#projects" },
     { name: "Analyses", href: "#analyses" },
     { name: "Skills", href: "#engineering" },
     { name: "Contact", href: "#contact" },
@@ -22,13 +23,10 @@ export function Navbar() {
   };
 
   return (
-    <nav className="fixed top-4 md:top-8 left-0 right-0 z-[100] flex justify-center px-6 pointer-events-none">
-      {/* High-Precision Centered Ribbon Architecture */}
-      <div className="relative w-full max-w-5xl h-14 flex items-center justify-center pointer-events-auto overflow-hidden">
-        {/* Optical Glass Ribbon Foundation */}
-        <div className="absolute inset-0 liquid-glass-extensive rounded-full -z-10 border border-white/10" />
-        
-        <div className="flex items-center justify-between w-full h-full px-4 md:px-10">
+    <nav className="fixed top-0 left-0 right-0 z-[100] w-full flex justify-center pointer-events-none">
+      {/* Edgy Full-Width Architectural Ribbon */}
+      <div className="relative w-full h-16 flex items-center justify-center pointer-events-auto overflow-hidden bg-black/80 backdrop-blur-2xl border-b border-white/10">
+        <div className="container mx-auto max-w-[1200px] flex items-center justify-between h-full px-6">
           <motion.a 
             href="#home"
             initial={{ opacity: 0, x: -20 }}
@@ -46,7 +44,7 @@ export function Navbar() {
                 <a 
                   key={link.name}
                   href={link.href}
-                  className="text-technical text-[9px] uppercase text-white/40 hover:text-white transition-all haptic-hover inline-flex items-center px-6 pb-4 whitespace-nowrap h-full"
+                  className="font-mono text-[9px] uppercase text-white/40 hover:text-white transition-all haptic-hover inline-flex items-center px-6 pb-4 whitespace-nowrap h-full"
                   onClick={handleLinkClick}
                 >
                   {link.name}
@@ -55,9 +53,9 @@ export function Navbar() {
             </div>
 
             {/* Tactical Live Feed Status */}
-            <div className="hidden lg:flex items-center gap-3 px-5 py-2 rounded-full border border-primary/20 bg-primary/[0.05] backdrop-blur-xl ml-4 group transition-all hover:bg-primary/[0.08] hover:border-primary/40">
+            <div className="hidden lg:flex items-center gap-3 px-5 py-2 rounded-none border border-primary/20 bg-primary/[0.05] backdrop-blur-xl ml-4 group transition-all hover:bg-primary/[0.08] hover:border-primary/40">
               <div className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse shadow-[0_0_12px_rgba(59,130,246,1)]" />
-              <span className="font-technical text-primary inline-block uppercase text-[8px] whitespace-nowrap">
+              <span className="font-mono text-primary inline-block uppercase text-[8px] whitespace-nowrap">
                 Live_Feed
               </span>
             </div>
