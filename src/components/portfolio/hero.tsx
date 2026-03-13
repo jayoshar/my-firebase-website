@@ -1,239 +1,122 @@
+
 "use client";
 
-import { useEffect, useState, useCallback, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { MagneticButton } from "./magnetic-button";
-import { Button } from "@/components/ui/button";
-import { Haptics } from "@/lib/haptics";
-import { ArrowRight } from "lucide-react";
+import React from "react";
+import { cn } from "@/lib/utils";
 
-const ROLES = [
-  "DATA ANALYST",
-  "STRATEGIC INSIGHTS",
-  "SYSTEMS OPTIMIZER",
-  "QUANT ARCHITECT",
-  "BI SPECIALIST"
+/**
+ * @fileOverview Hyper-Optimized Performance-First Hero Section.
+ * Engineering Constraints: No external animation libraries, No WebGL, No Canvas.
+ * Performance: Targeted 100 Lighthouse score, Hardware-accelerated CSS only.
+ */
+
+const SKILLS = [
+  { name: "Python", top: "15%", left: "10%", delay: "0s", duration: "5s", mobileHide: false },
+  { name: "SQL", top: "25%", right: "12%", delay: "-1.5s", duration: "6s", mobileHide: false },
+  { name: "Bayesian Models", top: "65%", left: "8%", delay: "-2.2s", duration: "5.5s", mobileHide: true },
+  { name: "Tableau", bottom: "20%", right: "15%", delay: "-0.8s", duration: "4.8s", mobileHide: false },
+  { name: "R Stats", top: "45%", right: "8%", delay: "-3.1s", duration: "6.2s", mobileHide: true },
 ];
 
-const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789$#@&";
-
-function ScrambleName({ text }: { text: string }) {
-  const [displayText, setDisplayText] = useState(text);
-  const [isHovering, setIsHovering] = useState(false);
-  const animationRef = useRef<number | null>(null);
-
-  const scramble = useCallback(() => {
-    let iteration = 0;
-    if (animationRef.current) cancelAnimationFrame(animationRef.current);
-
-    const animate = () => {
-      setDisplayText(
-        text
-          .split("")
-          .map((char, index) => {
-            if (index < iteration) return text[index];
-            if (char === " ") return " ";
-            return CHARS[Math.floor(Math.random() * CHARS.length)];
-          })
-          .join("")
-      );
-
-      if (iteration < text.length) {
-        iteration += 0.35; 
-        animationRef.current = requestAnimationFrame(animate);
-      }
-    };
-    
-    animationRef.current = requestAnimationFrame(animate);
-  }, [text]);
-
-  useEffect(() => {
-    scramble();
-    return () => {
-      if (animationRef.current) cancelAnimationFrame(animationRef.current);
-    };
-  }, [scramble]);
-
-  return (
-    <div 
-      className="relative group cursor-default flex flex-col items-center w-full min-h-[1.2em] font-mono will-change-transform"
-      onMouseEnter={() => {
-        setIsHovering(true);
-        scramble();
-        Haptics.lightTap();
-      }}
-      onMouseLeave={() => setIsHovering(false)}
-    >
-      <motion.h1 
-        initial={{ opacity: 0, y: 20, filter: "blur(20px)" }}
-        animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-        transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-        className="text-[clamp(2.5rem,10vw,6.5rem)] font-black text-white leading-[0.85] tracking-tight uppercase mb-8 relative z-10 whitespace-nowrap text-center"
-      >
-        <span className="inline-block px-8 pb-4">{displayText}</span>
-      </motion.h1>
-
-      <AnimatePresence>
-        {isHovering && (
-          <div className="absolute inset-0 pointer-events-none flex flex-col items-center">
-            <motion.h1
-              initial={{ opacity: 0, x: -5, y: 2 }}
-              animate={{ opacity: 0.4, x: -12, y: 4 }}
-              exit={{ opacity: 0, x: 0, y: 0 }}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              className="text-[clamp(2.5rem,10vw,6.5rem)] font-black text-primary leading-[0.85] tracking-tight uppercase mb-8 blur-[1px] whitespace-nowrap text-center"
-            >
-              <span className="inline-block px-8 pb-4">{displayText}</span>
-            </motion.h1>
-          </div>
-        )}
-      </AnimatePresence>
-    </div>
-  );
-}
-
-function DecodingText({ text }: { text: string }) {
-  const [displayText, setDisplayText] = useState("");
-  const animationRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    let iteration = 0;
-    const animate = () => {
-      setDisplayText(
-        text
-          .split("")
-          .map((char, index) => {
-            if (index < iteration) return text[index];
-            return CHARS[Math.floor(Math.random() * CHARS.length)];
-          })
-          .join("")
-      );
-      if (iteration < text.length) {
-        iteration += 0.35;
-        animationRef.current = requestAnimationFrame(animate);
-      }
-    };
-    
-    animationRef.current = requestAnimationFrame(animate);
-    return () => { if (animationRef.current) cancelAnimationFrame(animationRef.current); };
-  }, [text]);
-
-  return (
-    <span className="relative inline-block px-8 pb-4 text-white font-black tracking-[0.25em] uppercase text-sm md:text-2xl font-mono text-center">
-      {displayText}
-      <motion.span 
-        animate={{ opacity: [1, 0, 1] }}
-        transition={{ duration: 0.1, repeat: Infinity, repeatType: "mirror" }}
-        className="ml-2 inline-block w-[3px] h-[0.8em] bg-primary align-middle shadow-[0_0_10px_rgba(59,130,246,0.8)]"
-      />
-    </span>
-  );
-}
-
 export function Hero() {
-  const [roleIndex, setRoleIndex] = useState(0);
+  const triggerHaptics = (intensity: number | number[] = 15) => {
+    if (typeof window !== 'undefined' && 'vibrate' in navigator) {
+      navigator.vibrate(intensity);
+    }
+  };
 
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setRoleIndex((prev) => (prev + 1) % ROLES.length);
-    }, 4000);
-    return () => clearInterval(timer);
-  }, []);
-
-  const handleCTA = useCallback(() => {
-    Haptics.solidClick();
-  }, []);
+  const handleCTA = (e: React.MouseEvent) => {
+    triggerHaptics([30, 40, 30]);
+  };
 
   return (
     <section 
       id="home" 
-      className="relative min-h-screen w-full flex flex-col items-center justify-center bg-[#050505] overflow-hidden px-4"
+      className="relative min-h-[100dvh] w-full flex items-center justify-center bg-[#070707] overflow-hidden px-6"
     >
-      <div className="section-container relative z-10 flex flex-col items-center text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 50, filter: "blur(30px)" }}
-          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-          viewport={{ once: false, amount: 0.1 }}
-          transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
-          className="max-w-4xl space-y-4 flex flex-col items-center emerging-section"
-        >
-          <div className="flex items-center gap-3 mb-6">
-            <div className="h-[1px] w-12 bg-primary/40" />
-            <p className="font-mono text-[10px] tracking-[0.5em] text-primary uppercase inline-block px-4 md:px-8 pb-4">
-              TACTICAL // DATA ARCHITECT
-            </p>
-            <div className="h-[1px] w-12 bg-primary/40" />
-          </div>
-          
-          <ScrambleName text="JAY SHARMA" />
+      {/* Performance Layer: CSS Float Keyframes */}
+      <style jsx>{`
+        @keyframes float {
+          0% { transform: translateY(0px); }
+          100% { transform: translateY(-20px); }
+        }
+        .animate-float {
+          animation: float infinite alternate ease-in-out;
+          will-change: transform;
+        }
+        .glass-badge {
+          background: rgba(20, 20, 20, 0.7);
+          backdrop-filter: blur(8px);
+          -webkit-backdrop-filter: blur(8px);
+          border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+      `}</style>
 
-          <div className="h-24 flex items-center justify-center mb-8">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={roleIndex}
-                initial={{ opacity: 0, filter: "blur(10px)" }}
-                animate={{ opacity: 1, filter: "blur(0px)" }}
-                exit={{ opacity: 0, filter: "blur(10px)" }}
-                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                className="relative"
-              >
-                <div className="absolute inset-0 bg-primary/10 blur-[60px] rounded-full pointer-events-none" />
-                <DecodingText text={ROLES[roleIndex]} />
-              </motion.div>
-            </AnimatePresence>
+      {/* Kinetic Background Layer: Skill Badges */}
+      <div className="absolute inset-0 pointer-events-none select-none">
+        {SKILLS.map((skill, idx) => (
+          <div
+            key={idx}
+            className={cn(
+              "absolute glass-badge px-6 py-2.5 rounded-full animate-float hidden md:flex items-center justify-center",
+              !skill.mobileHide && "flex md:flex"
+            )}
+            style={{
+              top: skill.top,
+              left: skill.left,
+              right: skill.right,
+              bottom: skill.bottom,
+              animationDelay: skill.delay,
+              animationDuration: skill.duration,
+            }}
+          >
+            <span className="font-mono text-[9px] text-white/40 tracking-[0.2em] uppercase whitespace-nowrap">
+              {skill.name}
+            </span>
           </div>
-
-          <p className="text-white/40 text-sm md:text-lg font-light leading-relaxed max-w-2xl mb-12 text-center px-4">
-            Turning complexity into clarity through rigorous statistical modeling and high-fidelity precision engineering.
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-6 w-full max-w-xl justify-center">
-            <MagneticButton className="flex-1">
-              <Button 
-                size="lg" 
-                className="w-full h-[60px] rounded-[12px] bg-primary hover:bg-primary/90 text-[11px] font-bold tracking-[0.2em] uppercase group shadow-[0_10px_30px_rgba(59,130,246,0.3)]" 
-                onClick={handleCTA}
-                asChild
-              >
-                <a href="#analyses">
-                  EXPLORE OUTPUT <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </a>
-              </Button>
-            </MagneticButton>
-            
-            <MagneticButton className="flex-1">
-              <Button 
-                variant="outline" 
-                size="lg" 
-                className="w-full h-[60px] rounded-[12px] text-[11px] font-bold tracking-[0.2em] uppercase" 
-                onClick={handleCTA}
-                asChild
-              >
-                <a href="#identity">IDENTITY PROFILE</a>
-              </Button>
-            </MagneticButton>
-          </div>
-        </motion.div>
+        ))}
       </div>
 
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(59,130,246,0.05)_0%,transparent_70%)] pointer-events-none" />
-
-      {/* High-Precision Kinetic Scroll Indicator - FIXED POSITIONING */}
-      <motion.div 
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 2, duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center justify-center cursor-pointer group z-20"
-        onClick={() => {
-          const target = document.getElementById('identity');
-          if (target) target.scrollIntoView({ behavior: 'smooth' });
-          Haptics.lightTap();
-        }}
-      >
-        <div className="mouse-icon group-hover:border-primary/60 transition-colors flex items-center justify-center">
-          <div className="mouse-wheel" />
+      {/* Main Content: Precision Centered */}
+      <div className="relative z-10 flex flex-col items-center text-center max-w-4xl">
+        <div className="flex flex-col items-center gap-2 mb-6">
+          <span className="font-mono text-[10px] tracking-[0.5em] text-white/30 uppercase">
+            Hello, I'm
+          </span>
+          <h1 className="text-[clamp(3.5rem,12vw,9rem)] font-black text-white leading-[0.85] tracking-tight uppercase">
+            Jay Sharma
+          </h1>
+          <span className="text-[#3B82F6] font-mono text-sm md:text-2xl font-black tracking-[0.25em] uppercase mt-2">
+            Data Analyst
+          </span>
         </div>
-      </motion.div>
+
+        <p className="text-white/40 text-sm md:text-lg font-light leading-relaxed max-w-[600px] mb-12">
+          Turning complexity into clarity through rigorous statistical modeling and editorial precision.
+        </p>
+
+        <div className="flex flex-col sm:flex-row gap-4 w-full max-w-md">
+          <a 
+            href="#analyses" 
+            onClick={handleCTA}
+            className="flex-1 h-[56px] flex items-center justify-center rounded-[12px] bg-[#3B82F6] text-white text-[11px] font-bold tracking-[0.2em] uppercase transition-all active:scale-[0.98] shadow-[0_10px_30px_rgba(59,130,246,0.3)]"
+          >
+            Explore Work
+          </a>
+          <a 
+            href="#engineering" 
+            onClick={() => triggerHaptics(15)}
+            className="flex-1 h-[56px] flex items-center justify-center rounded-[12px] border border-white/10 glass-badge text-white text-[11px] font-bold tracking-[0.2em] uppercase transition-all hover:bg-white/[0.05] active:scale-[0.98]"
+          >
+            View Stack
+          </a>
+        </div>
+      </div>
+
+      {/* Scroll Indicator */}
+      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 pointer-events-none opacity-20">
+        <div className="w-[1px] h-12 bg-gradient-to-b from-white to-transparent" />
+      </div>
     </section>
   );
 }
