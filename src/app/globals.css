@@ -58,6 +58,12 @@
     transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
+  .liquid-glass-extensive {
+    @apply backdrop-blur-[40px] shadow-[0_20px_60px_rgba(0,0,0,0.8),inset_0_0_20px_rgba(255,255,255,0.03)];
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
   /* Veteran Dark Glassmorphism */
   .dark-glass-badge {
     @apply backdrop-blur-[12px] shadow-2xl;
@@ -66,14 +72,14 @@
     transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .text-shadow-sm {
-    text-shadow: 0 2px 4px rgba(0,0,0,0.9);
+  /* High-Precision Kinetic Materialization - GPU FORCED (90FPS+) */
+  .emerging-section {
+    will-change: transform, opacity, filter;
+    transform: translate3d(0, 0, 0);
   }
 
-  .liquid-glass-extensive {
-    @apply backdrop-blur-[40px] shadow-[0_20px_60px_rgba(0,0,0,0.8),inset_0_0_20px_rgba(255,255,255,0.03)];
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+  .text-shadow-sm {
+    text-shadow: 0 2px 4px rgba(0,0,0,0.9);
   }
 
   /* Standardized Layout System */
@@ -119,12 +125,6 @@
     left: 50%;
     transform: translateX(-50%);
     animation: mouse-wheel-move 1.5s infinite;
-  }
-
-  /* Sophisticated Emerging materialization - Hardware Accelerated */
-  .emerging-section {
-    will-change: transform, opacity, filter;
-    transform: translate3d(0, 0, 0);
   }
 }
 

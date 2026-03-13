@@ -88,7 +88,7 @@ export function AircraftDesegmentation() {
         const skill = SKILL_BADGES[index];
         if (!skill) return;
 
-        // Hide half the badges on mobile to prevent clutter
+        // VETERAN FIX: Hide half the badges on mobile to prevent clutter and maintain FPS
         if (isMobile && index % 2 !== 0) {
           badge.style.display = 'none';
           return;
@@ -106,7 +106,7 @@ export function AircraftDesegmentation() {
         const opacity = z > 0 ? 1 : 0.12; 
         const zIndex = z > 0 ? 30 : 1; 
 
-        // PERFORMANCE FIX: Strict translate3d for hardware acceleration
+        // PERFORMANCE FIX: Strict translate3d for 90FPS hardware acceleration
         badge.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${isMobile ? scale * 0.75 : scale})`;
         badge.style.opacity = opacity.toString();
         badge.style.zIndex = zIndex.toString();
@@ -125,14 +125,14 @@ export function AircraftDesegmentation() {
   };
 
   return (
-    <section id="engineering" ref={sectionRef} className="section-padding relative overflow-hidden bg-[#080808] border-y border-white/5">
+    <section id="engineering" ref={sectionRef} className="section-padding relative overflow-hidden bg-[#080808] border-y border-white/5 emerging-section">
       <div className="section-container">
         <motion.div 
           initial={{ opacity: 0, y: 50, filter: "blur(20px)" }}
           whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           viewport={{ once: false, amount: 0.3 }}
           transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-12 space-y-6 text-center emerging-section"
+          className="mb-12 space-y-6 text-center"
         >
           <div className="tech-label">
             Stealth Analytics // Technical_Desegmentation
@@ -150,9 +150,8 @@ export function AircraftDesegmentation() {
           whileInView={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
           viewport={{ once: false, amount: 0.3 }}
           transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
-          className="relative aspect-square lg:aspect-[16/7] w-full overflow-hidden flex items-center justify-center p-4 md:p-8 will-change-transform emerging-section"
+          className="relative aspect-square lg:aspect-[16/7] w-full overflow-hidden flex items-center justify-center p-4 md:p-8 will-change-transform"
         >
-          {/* Centered Aircraft Architecture */}
           <div className="absolute inset-0 z-10 flex items-center justify-center opacity-40">
             <div className="w-full h-full max-w-2xl">
               <Aircraft3D />

@@ -155,7 +155,7 @@ export function Hero() {
           whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           viewport={{ once: false, amount: 0.1 }}
           transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
-          className="max-w-4xl space-y-4 flex flex-col items-center will-change-transform emerging-section"
+          className="max-w-4xl space-y-4 flex flex-col items-center emerging-section"
         >
           <div className="flex items-center gap-3 mb-6">
             <div className="h-[1px] w-12 bg-primary/40" />
@@ -218,7 +218,7 @@ export function Hero() {
 
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(59,130,246,0.05)_0%,transparent_70%)] pointer-events-none" />
 
-      {/* High-Precision Kinetic Scroll Indicator - Fixed Centering */}
+      {/* High-Precision Kinetic Scroll Indicator */}
       <motion.div 
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}

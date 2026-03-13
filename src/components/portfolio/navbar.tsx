@@ -43,7 +43,7 @@ export function Navbar() {
                 <a 
                   key={link.name}
                   href={link.href}
-                  className="font-mono text-[9px] uppercase text-white/40 hover:text-white transition-all haptic-hover inline-flex items-center px-8 pb-4 whitespace-nowrap h-full"
+                  className="font-mono text-[9px] md:text-[10px] uppercase text-white/40 hover:text-white transition-all haptic-hover inline-flex items-center px-8 pb-4 whitespace-nowrap h-full"
                   onClick={handleLinkClick}
                 >
                   {link.name}
