@@ -14,7 +14,6 @@ export function Navbar() {
     { name: "Identity", href: "#identity" },
     { name: "Analyses", href: "#analyses" },
     { name: "Skills", href: "#engineering" },
-    { name: "Hobbies", href: "#hobbies" },
     { name: "Contact", href: "#contact" },
   ];
 
