@@ -91,7 +91,7 @@
   }
 
   .h2-section {
-    @apply text-[clamp(2.5rem,6vw,5rem)] font-black uppercase text-white inline-block px-8 pb-4;
+    @apply text-[clamp(2rem,6vw,5rem)] font-black uppercase text-white inline-block px-8 pb-4;
     line-height: 1;
     letter-spacing: -0.04em;
   }

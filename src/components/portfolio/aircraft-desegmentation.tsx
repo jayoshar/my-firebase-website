@@ -88,6 +88,14 @@ export function AircraftDesegmentation() {
         const skill = SKILL_BADGES[index];
         if (!skill) return;
 
+        // Hide half the badges on mobile to prevent clutter
+        if (isMobile && index % 2 !== 0) {
+          badge.style.display = 'none';
+          return;
+        } else {
+          badge.style.display = 'block';
+        }
+
         const angle = globalRotationRef.current + (skill.angleOffset * Math.PI) / 180;
         
         const x = Math.cos(angle) * distanceX;
