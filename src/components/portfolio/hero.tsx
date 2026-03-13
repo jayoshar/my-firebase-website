@@ -9,7 +9,7 @@ import React, { useEffect, useState, useMemo } from "react";
 
 /**
  * @fileOverview High-Fidelity "Holographic Synthesis" Hero Section.
- * Features: Character-level kinetic assembly with hydration-safe randomization.
+ * Features: Character-level kinetic assembly that re-triggers on scroll.
  */
 
 export function Hero() {
@@ -36,9 +36,9 @@ export function Hero() {
     
     // Generate random offsets only on the client to avoid hydration mismatch
     const offsets = characters.map(() => ({
-      x: Math.random() * 100 - 50,
-      y: Math.random() * 100 - 50,
-      rotate: Math.random() * 90 - 45,
+      x: Math.random() * 200 - 100, // Increased spread for more dramatic re-assembly
+      y: Math.random() * 200 - 100,
+      rotate: Math.random() * 180 - 90,
     }));
     setRandomOffsets(offsets);
 
@@ -75,7 +75,8 @@ export function Hero() {
         <div className="flex flex-col items-center gap-2 mb-6">
           <motion.span 
             initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false }}
             transition={{ duration: 1, delay: 0.2 }}
             className="font-mono text-[10px] tracking-[0.5em] text-white/30 uppercase inline-block px-8 pb-4"
           >
@@ -107,16 +108,17 @@ export function Hero() {
                           rotateZ: offset.rotate,
                           filter: "blur(20px)"
                         }}
-                        animate={isMounted ? { 
+                        whileInView={isMounted ? { 
                           opacity: 1, 
                           y: 0, 
                           x: 0, 
                           rotateZ: 0,
                           filter: "blur(0px)"
                         } : {}}
+                        viewport={{ once: false, amount: 0.3 }}
                         transition={{ 
                           duration: 1.2, 
-                          delay: 0.4 + (globalIdx) * 0.08,
+                          delay: (globalIdx) * 0.05,
                           ease: [0.22, 1, 0.36, 1]
                         }}
                         whileHover={{ 
@@ -138,8 +140,9 @@ export function Hero() {
 
           <motion.div 
             initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 1.8, duration: 1 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: false }}
+            transition={{ delay: 1, duration: 1 }}
             className="relative mt-8 overflow-hidden group"
             style={{ transform: "translateZ(80px)" }}
           >
@@ -166,8 +169,9 @@ export function Hero() {
 
         <motion.p 
           initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 2.2, duration: 1 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false }}
+          transition={{ delay: 1.2, duration: 1 }}
           className="text-white/40 text-sm md:text-xl font-light leading-relaxed max-w-[650px] mb-14 inline-block px-8 pb-4 tracking-tight"
           style={{ transform: "translateZ(30px)" }}
         >
@@ -176,9 +180,10 @@ export function Hero() {
 
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 2.5, duration: 0.8 }}
-          className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full max-w-md pointer-events-auto"
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false }}
+          transition={{ delay: 1.4, duration: 0.8 }}
+          className="grid grid-cols-2 gap-4 w-full max-w-md pointer-events-auto"
           style={{ transform: "translateZ(100px)" }}
         >
           <Button 
