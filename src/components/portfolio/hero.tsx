@@ -9,12 +9,23 @@ import React, { useEffect, useState, useMemo } from "react";
 
 /**
  * @fileOverview High-Fidelity "Holographic Synthesis" Hero Section.
- * Features: Character-level kinetic assembly that re-triggers on scroll.
+ * Features: 
+ * - Character-level kinetic assembly that re-triggers on scroll.
+ * - Dynamic Role Synthesizer that cycles through technical personas.
  */
+
+const ROLES = [
+  "DATA ANALYST",
+  "DATA SCIENTIST",
+  "ANALYTICS ENGINEER",
+  "STATISTICAL MODELER",
+  "INSIGHTS STRATEGIST"
+];
 
 export function Hero() {
   const [isMounted, setIsMounted] = useState(false);
   const [randomOffsets, setRandomOffsets] = useState<{ x: number; y: number; rotate: number }[]>([]);
+  const [currentRoleIdx, setCurrentRoleIdx] = useState(0);
   
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
@@ -26,7 +37,6 @@ export function Hero() {
   const rotateY = useTransform(springX, [-0.5, 0.5], ["-5deg", "5deg"]);
 
   const name = "JAY SHARMA";
-  const role = "DATA ANALYST";
   
   // Create a flat array of characters to pre-calculate offsets
   const characters = useMemo(() => name.split(""), [name]);
@@ -42,6 +52,11 @@ export function Hero() {
     }));
     setRandomOffsets(offsets);
 
+    // Role rotation interval
+    const roleInterval = setInterval(() => {
+      setCurrentRoleIdx((prev) => (prev + 1) % ROLES.length);
+    }, 3000);
+
     const handleMouseMove = (e: MouseEvent) => {
       const { clientX, clientY } = e;
       const { innerWidth, innerHeight } = window;
@@ -50,7 +65,10 @@ export function Hero() {
     };
 
     window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
+    return () => {
+      window.removeEventListener("mousemove", handleMouseMove);
+      clearInterval(roleInterval);
+    };
   }, [mouseX, mouseY, characters]);
 
   const handleCTA = () => {
@@ -119,7 +137,7 @@ export function Hero() {
                         transition={{ 
                           duration: 1.5, 
                           delay: (globalIdx) * 0.04,
-                          ease: [0.22, 1, 0.36, 1] // Veteran quintic easing
+                          ease: [0.22, 1, 0.36, 1] 
                         }}
                         whileHover={{ 
                           scale: 1.2,
@@ -143,12 +161,26 @@ export function Hero() {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: false }}
             transition={{ delay: 0.8, duration: 1.2 }}
-            className="relative mt-8 overflow-hidden group"
+            className="relative mt-8 overflow-hidden group min-h-[60px] flex items-center justify-center"
             style={{ transform: "translateZ(80px)" }}
           >
-            <span className="text-primary font-mono text-base md:text-3xl font-black tracking-[0.3em] uppercase inline-block px-8 pb-4 relative z-10">
-              {role}
-            </span>
+            <div className="relative z-10 w-full text-center">
+              <AnimatePresence mode="wait">
+                <motion.span 
+                  key={currentRoleIdx}
+                  initial={{ opacity: 0, y: 15, filter: "blur(10px)" }}
+                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  exit={{ opacity: 0, y: -15, filter: "blur(10px)" }}
+                  transition={{ 
+                    duration: 0.8, 
+                    ease: [0.22, 1, 0.36, 1] 
+                  }}
+                  className="text-primary font-mono text-base md:text-3xl font-black tracking-[0.3em] uppercase inline-block px-8 pb-4"
+                >
+                  {ROLES[currentRoleIdx]}
+                </motion.span>
+              </AnimatePresence>
+            </div>
             
             <motion.div 
               animate={{ 
