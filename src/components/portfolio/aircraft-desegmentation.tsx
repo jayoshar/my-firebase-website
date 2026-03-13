@@ -76,11 +76,11 @@ export function AircraftDesegmentation() {
       const BASE_SPEED = 0.0022;
       globalRotationRef.current += BASE_SPEED;
 
-      const screenWidth = window.innerWidth;
-      const isMobile = screenWidth < 768;
+      const screenWidth = typeof window !== 'undefined' ? window.innerWidth : 1200;
+      const isMobile = screenWidth < 1024;
       
       // ADAPTIVE ORBIT: Scale radius to prevent mobile overflow
-      const distanceX = isMobile ? (screenWidth * 0.38) : 420;
+      const distanceX = isMobile ? (screenWidth * 0.4) : 420;
       const distanceY = isMobile ? (screenWidth * 0.15) : 180;
 
       badgeRefs.current.forEach((badge, index) => {
@@ -98,8 +98,8 @@ export function AircraftDesegmentation() {
         const opacity = z > 0 ? 1 : 0.12; 
         const zIndex = z > 0 ? 30 : 1; 
 
-        // Use translate3d for hardware acceleration
-        badge.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${isMobile ? scale * 0.8 : scale})`;
+        // PERFORMANCE FIX: Strict translate3d for hardware acceleration
+        badge.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${isMobile ? scale * 0.75 : scale})`;
         badge.style.opacity = opacity.toString();
         badge.style.zIndex = zIndex.toString();
       });
@@ -161,7 +161,8 @@ export function AircraftDesegmentation() {
                 onMouseEnter={() => Haptics.lightTap()}
                 style={{
                   zIndex: 1,
-                  transition: 'opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1)'
+                  transition: 'opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1)',
+                  willChange: 'transform, opacity'
                 }}
               >
                 <div className="dark-glass-badge px-4 md:px-6 py-2 md:py-2.5 rounded-full whitespace-nowrap hover:border-primary/60 transition-colors group">

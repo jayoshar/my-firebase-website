@@ -23,14 +23,16 @@ export function Footer() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false }}
-          className="flex flex-col items-center gap-4 group cursor-pointer relative z-10"
+          className="flex flex-col items-center gap-4 group cursor-pointer relative z-10 w-full"
           onClick={scrollToTop}
         >
-          <p className="font-mono text-[8px] tracking-[0.4em] text-white/20 uppercase inline-block px-8 pb-4">
+          <p className="font-mono text-[8px] tracking-[0.4em] text-white/20 uppercase inline-block px-8 pb-4 text-center">
             SYSTEM_RESET // RETURN_TO_APEX
           </p>
-          <div className="mouse-icon group-hover:border-primary/60 liquid-glass !bg-transparent scale-90 transition-all duration-500 group-hover:scale-100 flex items-center justify-center">
-            <div className="mouse-wheel !top-auto !bottom-2 animate-bounce bg-primary shadow-[0_0_10px_rgba(59,130,246,0.8)]" />
+          <div className="flex items-center justify-center w-full">
+            <div className="mouse-icon group-hover:border-primary/60 liquid-glass !bg-transparent scale-90 transition-all duration-500 group-hover:scale-100 flex items-center justify-center">
+              <div className="mouse-wheel !top-auto !bottom-2 animate-bounce bg-primary shadow-[0_0_10px_rgba(59,130,246,0.8)]" />
+            </div>
           </div>
           <ChevronUp className="h-4 w-4 text-white/10 group-hover:text-primary transition-colors duration-300 chevron-bounce mt-2" />
         </motion.div>

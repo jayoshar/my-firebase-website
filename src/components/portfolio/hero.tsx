@@ -222,14 +222,14 @@ export function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 2, duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-        className="absolute bottom-6 md:bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 cursor-pointer group z-20"
+        className="absolute bottom-6 md:bottom-10 left-0 right-0 flex items-center justify-center cursor-pointer group z-20"
         onClick={() => {
           const target = document.getElementById('identity');
           if (target) target.scrollIntoView({ behavior: 'smooth' });
           Haptics.lightTap();
         }}
       >
-        <div className="mouse-icon group-hover:border-primary/60 transition-colors scale-75 md:scale-100">
+        <div className="mouse-icon group-hover:border-primary/60 transition-colors scale-75 md:scale-100 flex items-center justify-center">
           <div className="mouse-wheel" />
         </div>
       </motion.div>

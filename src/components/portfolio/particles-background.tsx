@@ -37,10 +37,10 @@ export function ParticlesBackground() {
     let stardust: Particle[] = [];
     let animationFrameId: number;
 
-    const isMobile = window.innerWidth < 768;
+    const isMobile = typeof window !== 'undefined' && window.innerWidth < 1024;
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2);
       const width = window.innerWidth;
       const height = window.innerHeight;
       
@@ -137,8 +137,8 @@ export function ParticlesBackground() {
     const init = () => {
       particles = [];
       stardust = [];
-      // VETERAN FIX: Lower density on mobile for massive battery savings
-      const baseDivisor = isMobile ? 32000 : 14000;
+      // MOBILE FIX: Massive reduction in particle count for butter-smooth mobile
+      const baseDivisor = isMobile ? 60000 : 14000;
       const numberOfParticles = (window.innerWidth * window.innerHeight) / baseDivisor;
       const numberOfStardust = (window.innerWidth * window.innerHeight) / (baseDivisor * 2);
       
@@ -163,10 +163,10 @@ export function ParticlesBackground() {
         color: '0, 242, 255' 
       });
 
-      const burstCount = isMobile ? 15 : 35;
+      const burstCount = isMobile ? 10 : 35;
       for (let i = 0; i < burstCount; i++) {
         const angle = Math.random() * Math.PI * 2;
-        const force = Math.random() * (isMobile ? 5 : 8) + 3;
+        const force = Math.random() * (isMobile ? 4 : 8) + 3;
         burstParticles.current.push({
           x: e.clientX,
           y: e.clientY,
@@ -234,13 +234,6 @@ export function ParticlesBackground() {
           ctx.moveTo(point.x - size, point.y); ctx.lineTo(point.x - gap, point.y);
           ctx.moveTo(point.x + size, point.y); ctx.lineTo(point.x + gap, point.y);
           ctx.stroke();
-
-          const bSize = size * 0.7;
-          ctx.lineWidth = 1;
-          ctx.beginPath(); ctx.moveTo(point.x - size, point.y - bSize); ctx.lineTo(point.x - size, point.y - size); ctx.lineTo(point.x - bSize, point.y - size); ctx.stroke();
-          ctx.beginPath(); ctx.moveTo(point.x + size, point.y - bSize); ctx.lineTo(point.x + size, point.y - size); ctx.lineTo(point.x + bSize, point.y - size); ctx.stroke();
-          ctx.beginPath(); ctx.moveTo(point.x - size, point.y + bSize); ctx.lineTo(point.x - size, point.y + size); ctx.lineTo(point.x - bSize, point.y + size); ctx.stroke();
-          ctx.beginPath(); ctx.moveTo(point.x + size, point.y + bSize); ctx.lineTo(point.x + size, point.y + size); ctx.lineTo(point.x + bSize, point.y + size); ctx.stroke();
         }
 
         return true;
@@ -269,7 +262,9 @@ export function ParticlesBackground() {
     };
 
     const connect = () => {
-      if (isMobile) return; // VETERAN FIX: Disable connection lines on mobile to save significant CPU cycles
+      // VETERAN PERFORMANCE FIX: Disable connection lines on ALL mobile/tablet devices
+      if (isMobile) return; 
+      
       for (let a = 0; a < particles.length; a++) {
         for (let b = a + 1; b < particles.length; b++) {
           const dx = particles[a].x - particles[b].x;
