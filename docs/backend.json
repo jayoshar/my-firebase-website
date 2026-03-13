@@ -1,40 +1,349 @@
 {
   "entities": {
-    "ContactMessage": {
+    "UserProfile": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "ContactMessage",
+      "title": "UserProfile",
       "type": "object",
-      "description": "Represents a message submitted through the portfolio's contact form, intended to be delivered to the portfolio owner's email.",
+      "description": "Represents the data analyst's personal profile, background, and summary information for the portfolio website.",
       "properties": {
         "id": {
           "type": "string",
-          "description": "Unique identifier for the ContactMessage entity."
+          "description": "Unique identifier for the UserProfile entity."
+        },
+        "headline": {
+          "type": "string",
+          "description": "The main headline displayed in the hero section, e.g., 'Turning Data Into Decisions'."
+        },
+        "subheading": {
+          "type": "string",
+          "description": "The subheading providing more detail about the user's role and skills in the hero section."
+        },
+        "profileImageUrl": {
+          "type": "string",
+          "description": "URL to the user's profile image displayed in the 'About' section.",
+          "format": "uri"
+        },
+        "narrative": {
+          "type": "string",
+          "description": "A short narrative about the user's background, analytical mindset, and problem-solving approach with data."
+        },
+        "toolsTechnologiesSummary": {
+          "type": "string",
+          "description": "A summary or list of key tools and technologies the user works with, for the 'About' section."
+        },
+        "resumeUrl": {
+          "type": "string",
+          "description": "URL to the user's downloadable resume.",
+          "format": "uri"
+        },
+        "githubUrl": {
+          "type": "string",
+          "description": "URL to the user's GitHub profile for social links.",
+          "format": "uri"
+        },
+        "linkedinUrl": {
+          "type": "string",
+          "description": "URL to the user's LinkedIn profile for social links.",
+          "format": "uri"
+        },
+        "kaggleUrl": {
+          "type": "string",
+          "description": "URL to the user's Kaggle profile for social links.",
+          "format": "uri"
+        },
+        "twitterUrl": {
+          "type": "string",
+          "description": "URL to the user's Twitter profile for social links.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id",
+        "headline",
+        "subheading",
+        "profileImageUrl",
+        "narrative",
+        "toolsTechnologiesSummary"
+      ]
+    },
+    "Skill": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Skill",
+      "type": "object",
+      "description": "Represents an individual skill of the data analyst, with data for interactive dashboard display.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Skill entity."
         },
         "name": {
           "type": "string",
-          "description": "The name of the person submitting the contact form."
+          "description": "The name of the skill, e.g., 'Python', 'SQL', 'Machine Learning'."
         },
-        "email": {
+        "description": {
           "type": "string",
-          "description": "The email address of the person submitting the contact form.",
-          "format": "email"
+          "description": "A brief description of the skill or its application."
         },
-        "message": {
-          "type": "string",
-          "description": "The content of the message submitted through the contact form."
+        "proficiencyScore": {
+          "type": "number",
+          "description": "A numerical score representing proficiency, used for animated circular progress charts (e.g., 0-100)."
         },
-        "createdAt": {
+        "sparklineData": {
+          "type": "array",
+          "description": "An array of numbers representing data points for a sparkline graph, showing trend or activity over time.",
+          "items": {
+            "type": "number"
+          }
+        },
+        "miniBarChartData": {
+          "type": "array",
+          "description": "An array of numbers representing data points for a mini bar chart.",
+          "items": {
+            "type": "number"
+          }
+        },
+        "userProfileId": {
           "type": "string",
-          "description": "Timestamp indicating when the contact message was submitted.",
-          "format": "date-time"
+          "description": "Reference to the UserProfile this skill belongs to. (Relationship: UserProfile 1:N Skill)"
         }
       },
       "required": [
         "id",
         "name",
-        "email",
-        "message",
-        "createdAt"
+        "description",
+        "proficiencyScore",
+        "userProfileId"
+      ]
+    },
+    "Project": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Project",
+      "type": "object",
+      "description": "Details a data analysis or data science project showcased in the portfolio, with cinematic effects and modal views.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Project entity."
+        },
+        "title": {
+          "type": "string",
+          "description": "The title of the project, e.g., 'Sales Forecasting Model'."
+        },
+        "shortDescription": {
+          "type": "string",
+          "description": "A brief description of the project for the project card."
+        },
+        "technologiesUsed": {
+          "type": "array",
+          "description": "An array of technologies, tools, or libraries used in the project.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "previewImageUrl": {
+          "type": "string",
+          "description": "URL to an image or dashboard preview for the project card.",
+          "format": "uri"
+        },
+        "problemStatement": {
+          "type": "string",
+          "description": "Detailed description of the problem the project aimed to solve, for the project modal."
+        },
+        "datasetOverview": {
+          "type": "string",
+          "description": "Overview of the dataset used, including source and key characteristics, for the project modal."
+        },
+        "methodology": {
+          "type": "string",
+          "description": "Explanation of the analytical or machine learning methodology applied, for the project modal."
+        },
+        "chartsData": {
+          "type": "string",
+          "description": "Serialized JSON string or other format representing data for interactive charts within the project modal."
+        },
+        "insights": {
+          "type": "string",
+          "description": "Key findings and insights derived from the project, for the project modal."
+        },
+        "impact": {
+          "type": "string",
+          "description": "The business or practical impact of the project, for the project modal."
+        },
+        "projectUrl": {
+          "type": "string",
+          "description": "Optional URL to a live demo or external repository of the project.",
+          "format": "uri"
+        },
+        "userProfileId": {
+          "type": "string",
+          "description": "Reference to the UserProfile this project belongs to. (Relationship: UserProfile 1:N Project)"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "shortDescription",
+        "technologiesUsed",
+        "previewImageUrl",
+        "problemStatement",
+        "methodology",
+        "insights",
+        "impact",
+        "userProfileId"
+      ]
+    },
+    "TimelineEntry": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "TimelineEntry",
+      "type": "object",
+      "description": "Represents an entry in the user's experience timeline, such as education, work experience, or certifications.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the TimelineEntry entity."
+        },
+        "type": {
+          "type": "string",
+          "description": "The type of timeline entry, e.g., 'Education', 'Experience', 'Certification'."
+        },
+        "title": {
+          "type": "string",
+          "description": "The title of the entry, e.g., 'Master of Science in Data Science', 'Data Analyst Internship'."
+        },
+        "organization": {
+          "type": "string",
+          "description": "The institution or company associated with the entry."
+        },
+        "location": {
+          "type": "string",
+          "description": "The geographic location of the organization or event."
+        },
+        "startDate": {
+          "type": "string",
+          "description": "The start date of the experience or education.",
+          "format": "date-time"
+        },
+        "endDate": {
+          "type": "string",
+          "description": "The end date of the experience or education. Can be null if ongoing.",
+          "format": "date-time"
+        },
+        "description": {
+          "type": "string",
+          "description": "A detailed description of responsibilities, achievements, or curriculum."
+        },
+        "associatedProjectIds": {
+          "type": "array",
+          "description": "References to Project entities relevant to this timeline entry. (Relationship: TimelineEntry N:N Project)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "userProfileId": {
+          "type": "string",
+          "description": "Reference to the UserProfile this timeline entry belongs to. (Relationship: UserProfile 1:N TimelineEntry)"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "title",
+        "organization",
+        "startDate",
+        "description",
+        "userProfileId"
+      ]
+    },
+    "Testimonial": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Testimonial",
+      "type": "object",
+      "description": "Represents a testimonial from a colleague or client, displayed in an animated carousel.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Testimonial entity."
+        },
+        "authorName": {
+          "type": "string",
+          "description": "The name of the person who provided the testimonial."
+        },
+        "authorTitle": {
+          "type": "string",
+          "description": "The title or role of the author, e.g., 'CTO at Company X'."
+        },
+        "authorImageUrl": {
+          "type": "string",
+          "description": "URL to the profile image of the testimonial's author.",
+          "format": "uri"
+        },
+        "text": {
+          "type": "string",
+          "description": "The full text of the testimonial."
+        },
+        "receivedDate": {
+          "type": "string",
+          "description": "The date when the testimonial was received or published.",
+          "format": "date-time"
+        },
+        "userProfileId": {
+          "type": "string",
+          "description": "Reference to the UserProfile this testimonial is for. (Relationship: UserProfile 1:N Testimonial)"
+        }
+      },
+      "required": [
+        "id",
+        "authorName",
+        "authorTitle",
+        "text",
+        "userProfileId"
+      ]
+    },
+    "ContactMessage": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ContactMessage",
+      "type": "object",
+      "description": "Stores messages submitted through the contact form on the portfolio website.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the ContactMessage entity."
+        },
+        "senderName": {
+          "type": "string",
+          "description": "The name of the person submitting the message."
+        },
+        "senderEmail": {
+          "type": "string",
+          "description": "The email address of the person submitting the message.",
+          "format": "email"
+        },
+        "messageText": {
+          "type": "string",
+          "description": "The content of the message submitted."
+        },
+        "submissionDateTime": {
+          "type": "string",
+          "description": "The date and time when the message was submitted.",
+          "format": "date-time"
+        },
+        "isRead": {
+          "type": "boolean",
+          "description": "Indicates whether the message has been marked as read by the portfolio owner."
+        },
+        "userProfileId": {
+          "type": "string",
+          "description": "Reference to the UserProfile this message is intended for. (Relationship: UserProfile 1:N ContactMessage)"
+        }
+      },
+      "required": [
+        "id",
+        "senderName",
+        "senderEmail",
+        "messageText",
+        "submissionDateTime",
+        "isRead",
+        "userProfileId"
       ]
     }
   },
@@ -47,22 +356,122 @@
   "firestore": {
     "structure": [
       {
-        "path": "/contactMessages/{contactMessageId}",
+        "path": "/userProfiles/{userProfileId}",
+        "definition": {
+          "entityName": "UserProfile",
+          "schema": {
+            "$ref": "#/backend/entities/UserProfile"
+          },
+          "description": "Stores the main profile information for each data analyst. Documents are publicly readable but only writable by the authenticated user matching the {userProfileId} (which is typically the user's UID). This path is the root for all user-specific portfolio data.",
+          "params": [
+            {
+              "name": "userProfileId",
+              "description": "The unique identifier for the user's profile, expected to be the authenticated user's UID. All subcollections for this user will use this ID."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/userProfiles/{userProfileId}/skills/{skillId}",
+        "definition": {
+          "entityName": "Skill",
+          "schema": {
+            "$ref": "#/backend/entities/Skill"
+          },
+          "description": "Contains individual skill entries for a specific user's portfolio. Each document includes the denormalized 'userProfileId' for authorization independence, ensuring that rules can verify ownership without requiring a parent document lookup. Publicly readable, owner-editable.",
+          "params": [
+            {
+              "name": "userProfileId",
+              "description": "The unique identifier for the owner's profile, linking to the parent UserProfile document."
+            },
+            {
+              "name": "skillId",
+              "description": "The unique identifier for the skill entry."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/userProfiles/{userProfileId}/projects/{projectId}",
+        "definition": {
+          "entityName": "Project",
+          "schema": {
+            "$ref": "#/backend/entities/Project"
+          },
+          "description": "Holds details for each project showcased in a user's portfolio. Each document includes the denormalized 'userProfileId' for authorization independence, simplifying security rules for owner-based access. Publicly readable, owner-editable.",
+          "params": [
+            {
+              "name": "userProfileId",
+              "description": "The unique identifier for the owner's profile, linking to the parent UserProfile document."
+            },
+            {
+              "name": "projectId",
+              "description": "The unique identifier for the project."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/userProfiles/{userProfileId}/timelineEntries/{timelineEntryId}",
+        "definition": {
+          "entityName": "TimelineEntry",
+          "schema": {
+            "$ref": "#/backend/entities/TimelineEntry"
+          },
+          "description": "Stores entries for a user's experience timeline (education, work, certifications). Each document includes the denormalized 'userProfileId' to enable authorization independence. Publicly readable, owner-editable.",
+          "params": [
+            {
+              "name": "userProfileId",
+              "description": "The unique identifier for the owner's profile, linking to the parent UserProfile document."
+            },
+            {
+              "name": "timelineEntryId",
+              "description": "The unique identifier for the timeline entry."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/userProfiles/{userProfileId}/testimonials/{testimonialId}",
+        "definition": {
+          "entityName": "Testimonial",
+          "schema": {
+            "$ref": "#/backend/entities/Testimonial"
+          },
+          "description": "Contains testimonials for a user's portfolio. Each document includes the denormalized 'userProfileId' for authorization independence. Publicly readable, owner-editable.",
+          "params": [
+            {
+              "name": "userProfileId",
+              "description": "The unique identifier for the owner's profile, linking to the parent UserProfile document."
+            },
+            {
+              "name": "testimonialId",
+              "description": "The unique identifier for the testimonial."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/userProfiles/{userProfileId}/contactMessages/{contactMessageId}",
         "definition": {
           "entityName": "ContactMessage",
           "schema": {
             "$ref": "#/backend/entities/ContactMessage"
           },
-          "description": "Represents a message submitted through the portfolio's contact form. Documents in this collection are created by anonymous or authenticated users and are intended for processing by a Cloud Function for email delivery. No special authorization fields are denormalized as the primary operation is creation, and subsequent processing is handled by a trusted backend service.",
+          "description": "Stores contact messages submitted for a specific user's portfolio. This collection is structured for segregation due to its unique security posture: anyone can create a message, but only the 'userProfileId' owner can read or update (e.g., mark as read) them. Each document includes the denormalized 'userProfileId' for authorization independence during read/write operations.",
           "params": [
             {
+              "name": "userProfileId",
+              "description": "The unique identifier for the owner's profile, linking to the parent UserProfile document. Messages are intended for this user."
+            },
+            {
               "name": "contactMessageId",
-              "description": "The unique identifier for a specific contact message."
+              "description": "The unique identifier for the contact message."
             }
           ]
         }
       }
     ],
-    "reasoning": "The recommended Firestore structure for the 'ContactMessage' entity is a single top-level collection named `/contactMessages`. Each document within this collection will represent a single contact form submission. This design adheres to the core design principles by ensuring Authorization Independence, clarity, and homogeneous security posture.\n\n**Authorization Independence:** The `ContactMessage` entity is inherently independent. Its access requirements do not depend on any parent document's attributes. Each message stands alone, containing all necessary fields (`name`, `email`, `message`, `createdAt`) within itself. There is no hierarchical dependency, thus eliminating the need for `get()` calls in security rules. A user simply creates a message; there are no complex ownership or membership checks for the creation operation.\n\n**QAPs (Queries as Authorization Primitives):** The `/contactMessages` collection is designed for simple security rules. The primary operation is `create`, allowing any user (authenticated or unauthenticated) to submit a message. Since the user request explicitly states messages should 'directly come to my gmail inbox', it implies that a backend process (like a Cloud Function) will be responsible for reading and processing these messages, not direct client-side reads or lists by the portfolio owner. This model inherently supports QAPs by segregating data access: client-side users can only create, while a trusted backend service can read and process. If a client-side dashboard for the portfolio owner were to be implemented later, a simple `list` rule could be applied, potentially checking `request.auth.uid` against a predefined owner ID or a dedicated `/roles_admin/{uid}` collection. However, for the current scope, direct client-side listing is not a requirement, simplifying the rules further.\n\n**Structural Segregation:** All documents in the `/contactMessages` collection share the exact same security requirements: anyone can create them. This maintains a homogeneous security posture, making rules straightforward and easy to debug. There's no mixing of public/private data or different access levels within this single collection."
+    "reasoning": "The recommended Firestore structure is designed to adhere strictly to the core design principles, especially Authorization Independence, Structural Segregation, and secure QAPs. The primary owner of all data is a 'UserProfile', which will likely correspond to the authenticated user's `uid` (request.auth.uid).\n\n1.  **Authorization Independence (CRITICAL):** All subcollection documents (Skills, Projects, Timeline Entries, Testimonials, Contact Messages) will explicitly include the `userProfileId` field. This denormalization is crucial. It allows Firestore Security Rules to evaluate access for any document in a subcollection by directly checking `resource.data.userProfileId` against `request.auth.uid` (for owner access) or the path's `{userProfileId}` wildcard, without requiring a `get()` call to inspect the parent `UserProfile` document. This eliminates read latency and avoids breaking atomic operations like transactions or batched writes.\n\n2.  **Structural Segregation (Homogeneous Security Posture):**\n    *   The `userProfiles`, `skills`, `projects`, `timelineEntries`, and `testimonials` collections all share a similar security posture: they are publicly readable by anyone viewing the portfolio, but only editable/manageable by the `UserProfile` owner (the authenticated user whose `uid` matches the `userProfileId`). This allows them to be grouped hierarchically under `/userProfiles/{userProfileId}/` while maintaining simple, consistent rules.\n    *   The `contactMessages` collection is segregated due to its unique security requirements. While anyone (authenticated or unauthenticated) can *create* a `ContactMessage`, only the `UserProfile` owner can *read* or *update* these messages (e.g., mark as read). This distinct write/read access pattern necessitates a separate collection structure for clearer and more robust security rules.\n\n3.  **QAPs (Rules are not Filters):**\n    *   For publicly viewable data (UserProfiles, Skills, Projects, Timeline Entries, Testimonials): Any user can securely query and list documents for a given `userProfileId` (e.g., all projects for `userProfiles/someUserUid/projects`). The rules will permit `list` operations as long as the data is publicly visible, ensuring that queries return only authorized data.\n    *   For `contactMessages`: Only the owner of the `UserProfile` can securely `list` their own messages. The rule `allow read: if request.auth.uid == userProfileId;` will effectively enforce this, preventing unauthorized users from accessing message lists. Firestore's query filtering capabilities on the `userProfileId` field will complement this rule, ensuring that `list` operations remain secure and efficient."
   }
 }

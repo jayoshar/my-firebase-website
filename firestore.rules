@@ -1,59 +1,137 @@
-/**
- * FIRESTORE SECURITY RULES
- * 
- * CORE PHILOSOPHY:
- * This ruleset implements a "Secure Drop Box" pattern for a portfolio contact form. It allows users 
- * (both authenticated and anonymous) to submit contact messages while strictly preventing any 
- * client-side reading, modification, or deletion of submitted data.
- * 
- * DATA STRUCTURE:
- * All contact form submissions are stored in a flat, top-level collection:
- * /contactMessages/{contactMessageId}
- * 
- * KEY SECURITY DECISIONS:
- * 1. Submission-Only Access: Only 'create' operations are permitted for clients. This ensures that 
- *    once a message is sent, it cannot be intercepted or altered by other users or the sender.
- * 2. Backend Processing: Reading and processing (e.g., sending emails via Gmail) are intended to 
- *    be handled by a privileged backend environment (Cloud Functions), thus client-side 'get' and 
- *    'list' operations are completely disabled.
- * 3. Verified Identity: While the form is "public," the rules require the user to be at least 
- *    anonymously authenticated to mitigate automated spam.
- * 4. Relational Integrity: On creation, the rules enforce that the internal 'id' field matches 
- *    the Firestore document ID to maintain path consistency.
- * 
- * DENORMALIZATION FOR AUTHORIZATION:
- * No complex denormalization is required for this model as the security posture is "write-only" 
- * for the client and does not rely on cross-document lookups.
- */
-
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
     /**
-     * GLOBAL HELPER FUNCTIONS
+     * PORTFOLIO ARCHITECTURE SECURITY RULES
+     *
+     * Core Philosophy: This ruleset enforces a strict user-ownership model designed for a professional 
+     * data analyst portfolio. It prioritizes "Authorization Independence" by ensuring that every 
+     * sub-document contains a denormalized reference to the owner's ID.
+     *
+     * Data Structure: All portfolio data is hierarchically organized under the /userProfiles/{userProfileId} 
+     * root, where {userProfileId} corresponds to the owner's Firebase Authentication UID.
+     *
+     * Key Security Decisions:
+     * 1. Public Visibility: Profile info, skills, projects, and testimonials are publicly readable 
+     *    to allow the portfolio to be viewed by recruiters and the public without authentication.
+     * 2. Strict Ownership: Only the authenticated owner of a profile can modify their data.
+     * 3. Message Privacy: Contact messages are "Write-Only" for the public; only the profile 
+     *    owner can read or manage messages sent to them.
+     * 4. Relational Integrity: On creation and update, rules verify that the internal 'userProfileId' 
+     *    field matches the document path to prevent data from being cross-posted to other users.
      */
 
-    /** @description Checks if the request is from a signed-in user (authenticated or anonymous). */
+    // --- Helper Functions ---
+
+    /** @description Checks if the request is from a signed-in user. */
     function isSignedIn() {
       return request.auth != null;
     }
 
-    /**
-     * COLLECTION: contactMessages
-     * @description Represents messages submitted through the portfolio contact form.
-     * @path /contactMessages/{contactMessageId}
-     * @allow (create) if the user is signed in and the document ID matches the internal data ID.
-     * @deny (get, list, update, delete) to prevent any client-side access or tampering after submission.
-     * @principle Submission-only access with path-to-data consistency.
-     */
-    match /contactMessages/{contactMessageId} {
-      allow create: if isSignedIn() && request.resource.data.id == contactMessageId;
-      allow get: if false;
-      allow list: if false;
-      allow update: if false;
-      allow delete: if false;
+    /** @description Checks if the signed-in user's UID matches the provided userId. */
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
     }
 
+    /** @description Verifies ownership and ensures the document exists for destructive operations. */
+    function isExistingOwner(userId) {
+      return resource != null && isOwner(userId);
+    }
+
+    /** @description Validates that the data's owner field matches the path parameter. */
+    function isValidOwnerLink(userId) {
+      return request.resource.data.userProfileId == userId;
+    }
+
+    // --- Collection Rules ---
+
+    /**
+     * @description Rules for the root UserProfile document.
+     * @path /userProfiles/{userProfileId}
+     * @allow (get) Any user can view a profile.
+     * @allow (create) User 'abc' can create /userProfiles/abc.
+     * @deny (create) User 'abc' cannot create /userProfiles/xyz.
+     * @principle Self-creation and ownership for root identity documents.
+     */
+    match /userProfiles/{userProfileId} {
+      allow get, list: if true;
+      allow create: if isOwner(userProfileId) && request.resource.data.id == userProfileId;
+      allow update: if isExistingOwner(userProfileId) && request.resource.data.id == resource.data.id;
+      allow delete: if isExistingOwner(userProfileId);
+
+      /**
+       * @description Professional skills associated with a profile.
+       * @path /userProfiles/{userProfileId}/skills/{skillId}
+       * @allow (list) Any user can list skills for a specific profile.
+       * @allow (update) Owner can update their own skill data.
+       * @deny (create) Owner cannot create a skill entry with a mismatched userProfileId.
+       * @principle Authorization Independence via denormalized owner IDs.
+       */
+      match /skills/{skillId} {
+        allow get, list: if true;
+        allow create: if isOwner(userProfileId) && isValidOwnerLink(userProfileId);
+        allow update: if isExistingOwner(userProfileId) && isValidOwnerLink(userProfileId);
+        allow delete: if isExistingOwner(userProfileId);
+      }
+
+      /**
+       * @description Portfolio projects showcased by the analyst.
+       * @path /userProfiles/{userProfileId}/projects/{projectId}
+       * @allow (get) Public access for project details.
+       * @allow (delete) Owner can delete their own projects.
+       * @principle Public Read with Owner-Only Writes.
+       */
+      match /projects/{projectId} {
+        allow get, list: if true;
+        allow create: if isOwner(userProfileId) && isValidOwnerLink(userProfileId);
+        allow update: if isExistingOwner(userProfileId) && isValidOwnerLink(userProfileId);
+        allow delete: if isExistingOwner(userProfileId);
+      }
+
+      /**
+       * @description Professional timeline (Work/Education).
+       * @path /userProfiles/{userProfileId}/timelineEntries/{timelineEntryId}
+       * @allow (create) Owner creates a new experience entry.
+       * @principle Relational integrity enforced by path-to-field matching.
+       */
+      match /timelineEntries/{timelineEntryId} {
+        allow get, list: if true;
+        allow create: if isOwner(userProfileId) && isValidOwnerLink(userProfileId);
+        allow update: if isExistingOwner(userProfileId) && isValidOwnerLink(userProfileId);
+        allow delete: if isExistingOwner(userProfileId);
+      }
+
+      /**
+       * @description Social proof and testimonials.
+       * @path /userProfiles/{userProfileId}/testimonials/{testimonialId}
+       * @allow (list) Public carousel viewing.
+       * @principle Public consumption of validated professional content.
+       */
+      match /testimonials/{testimonialId} {
+        allow get, list: if true;
+        allow create: if isOwner(userProfileId) && isValidOwnerLink(userProfileId);
+        allow update: if isExistingOwner(userProfileId) && isValidOwnerLink(userProfileId);
+        allow delete: if isExistingOwner(userProfileId);
+      }
+
+      /**
+       * @description Inbox for inquiries sent via the contact form.
+       * @path /userProfiles/{userProfileId}/contactMessages/{contactMessageId}
+       * @allow (create) Any visitor (including anonymous) can send a message.
+       * @allow (list) ONLY the profile owner can see the list of messages.
+       * @deny (get) A random visitor cannot read a message sent by someone else.
+       * @principle Structural Segregation for distinct write/read postures.
+       */
+      match /contactMessages/{contactMessageId} {
+        // Anyone can submit a message, but it must be linked to the correct profile
+        allow create: if isValidOwnerLink(userProfileId);
+        
+        // Only the owner of the portfolio can see or manage the messages
+        allow get, list: if isOwner(userProfileId);
+        allow update: if isExistingOwner(userProfileId) && isValidOwnerLink(userProfileId);
+        allow delete: if isExistingOwner(userProfileId);
+      }
+    }
   }
 }
