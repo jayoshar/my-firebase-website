@@ -4,12 +4,15 @@ import { motion } from "framer-motion";
 import { Haptics } from "@/lib/haptics";
 import { cn } from "@/lib/utils";
 
+/**
+ * @fileOverview High-Fidelity Optical Glass Ribbon Navbar.
+ * Features ultra-accurate centering and high-precision typographic stabilization.
+ */
+
 export function Navbar() {
   const navLinks = [
-    { name: "Home", href: "#home" },
     { name: "Identity", href: "#identity" },
     { name: "Analyses", href: "#analyses" },
-    { name: "Demo", href: "#demo" },
     { name: "Skills", href: "#engineering" },
     { name: "Hobbies", href: "#hobbies" },
     { name: "Contact", href: "#contact" },
