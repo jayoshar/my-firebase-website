@@ -1,4 +1,3 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -39,11 +38,14 @@
     width: 100%;
     background-color: #080808;
     scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   body {
     @apply bg-background text-foreground antialiased selection:bg-primary selection:text-white;
     line-height: 1.2;
+    touch-action: pan-y;
   }
 }
 
@@ -76,7 +78,7 @@
 
   /* Standardized Container & Spacing System */
   .section-container {
-    @apply container mx-auto px-6 max-w-[1200px];
+    @apply container mx-auto px-6 max-w-[1200px] w-full;
   }
 
   .section-padding {
@@ -89,13 +91,13 @@
   }
 
   .h2-section {
-    @apply text-[clamp(2.5rem,8vw,5rem)] font-black uppercase text-white inline-block px-8 pb-4;
+    @apply text-[clamp(2rem,6vw,5rem)] font-black uppercase text-white inline-block px-8 pb-4;
     line-height: 1;
     letter-spacing: -0.04em;
   }
 
   .tech-label {
-    @apply font-mono text-[10px] text-primary tracking-[0.4em] uppercase mb-4;
+    @apply font-mono text-[9px] md:text-[10px] text-primary tracking-[0.4em] uppercase mb-4;
   }
 
   .mouse-icon {
@@ -117,6 +119,12 @@
     left: 50%;
     transform: translateX(-50%);
     animation: mouse-wheel-move 1.5s infinite;
+  }
+
+  /* Sophisticated Emerging Effect */
+  .emerging-section {
+    will-change: transform, opacity, filter;
+    transform: translate3d(0, 0, 0);
   }
 }
 

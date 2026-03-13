@@ -84,14 +84,14 @@ export function StrategicOutput() {
           whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           viewport={{ once: false, amount: 0.2 }}
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-12 space-y-6"
+          className="mb-12 space-y-6 emerging-section"
         >
-          <p className="tech-label inline-block px-8 pb-4">
+          <p className="tech-label inline-block px-4 md:px-8 pb-4">
             STRATEGIC_OUTPUT // CASE_STUDIES
           </p>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <h2 className="h2-section">
-              SELECTED <br /><span className="text-white/10 italic font-light inline-block px-8 pb-4">ANALYSES</span>
+              SELECTED <br /><span className="text-white/10 italic font-light inline-block px-4 md:px-8 pb-4">ANALYSES</span>
             </h2>
 
             <div className="flex items-center gap-4">
@@ -102,19 +102,19 @@ export function StrategicOutput() {
                 variant="outline" 
                 size="icon" 
                 onClick={scrollPrev}
-                className="h-12 w-12 rounded-full active:scale-95"
+                className="h-10 w-10 md:h-12 md:w-12 rounded-full active:scale-95"
                 aria-label="Previous analysis"
               >
-                <ArrowLeft className="h-5 w-5" />
+                <ArrowLeft className="h-4 w-4 md:h-5 md:w-5" />
               </Button>
               <Button 
                 variant="outline" 
                 size="icon" 
                 onClick={scrollNext}
-                className="h-12 w-12 rounded-full active:scale-95"
+                className="h-10 w-10 md:h-12 md:w-12 rounded-full active:scale-95"
                 aria-label="Next analysis"
               >
-                <ArrowRight className="h-5 w-5" />
+                <ArrowRight className="h-4 w-4 md:h-5 md:w-5" />
               </Button>
             </div>
           </div>
@@ -125,13 +125,13 @@ export function StrategicOutput() {
           whileInView={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
           viewport={{ once: false, amount: 0.2 }}
           transition={{ delay: 0.2, duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-          className="embla overflow-hidden rounded-[24px] liquid-glass !shadow-none" 
+          className="embla overflow-hidden rounded-[24px] liquid-glass !shadow-none emerging-section" 
           ref={emblaRef}
         >
           <div className="embla__container flex">
             {PROJECTS.map((project) => (
               <div key={project.id} className="embla__slide flex-[0_0_100%] min-w-0">
-                <div className="relative h-[600px] w-full overflow-hidden group">
+                <div className="relative h-[450px] md:h-[600px] w-full overflow-hidden group">
                   <div className="absolute inset-0 [transition-duration:2000ms] ease-out group-hover:scale-110">
                     {project.image && (
                       <Image 
@@ -147,36 +147,36 @@ export function StrategicOutput() {
                     <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent opacity-90" />
                   </div>
 
-                  <div className="absolute inset-0 p-8 md:p-12 flex flex-col justify-end">
-                    <div className="max-w-3xl space-y-8 relative z-10">
-                      <div className="flex items-start gap-6">
-                        <div className="h-14 w-14 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
-                          <project.icon className="h-7 w-7" />
+                  <div className="absolute inset-0 p-6 md:p-12 flex flex-col justify-end">
+                    <div className="max-w-3xl space-y-6 md:space-y-8 relative z-10">
+                      <div className="flex items-start gap-4 md:gap-6">
+                        <div className="h-10 w-10 md:h-14 md:w-14 rounded-xl md:rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary flex-shrink-0">
+                          <project.icon className="h-5 w-5 md:h-7 md:w-7" />
                         </div>
                         <div className="space-y-2">
-                          <Badge variant="outline" className="border-primary/20 bg-primary/10 text-primary font-mono text-[10px] tracking-[0.2em] px-4 py-1.5 rounded-none uppercase font-black">
+                          <Badge variant="outline" className="border-primary/20 bg-primary/10 text-primary font-mono text-[8px] md:text-[10px] tracking-[0.2em] px-3 md:px-4 py-1 md:py-1.5 rounded-none uppercase font-black">
                             {project.metric}
                           </Badge>
-                          <h3 className="text-3xl md:text-5xl font-black text-white tracking-tighter uppercase leading-[1.2]">
+                          <h3 className="text-xl md:text-5xl font-black text-white tracking-tighter uppercase leading-[1.2]">
                             {project.title}
                           </h3>
                         </div>
                       </div>
 
-                      <p className="text-white/60 font-light text-base md:text-xl leading-[1.3] max-w-2xl">
+                      <p className="text-white/60 font-light text-sm md:text-xl leading-relaxed md:leading-[1.3] max-w-2xl">
                         {project.description}
                       </p>
 
-                      <div className="flex flex-wrap items-center gap-6">
-                        <div className="flex gap-4">
+                      <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-6">
+                        <div className="flex flex-wrap gap-2 md:gap-4">
                           {project.tech.map(t => (
-                            <span key={t} className="text-[10px] font-mono text-white/30 tracking-[0.3em] uppercase inline-block px-4 pb-2">
+                            <span key={t} className="text-[8px] md:text-[10px] font-mono text-white/30 tracking-[0.2em] md:tracking-[0.3em] uppercase inline-block px-2 md:px-4 pb-1 md:pb-2">
                               [{t}]
                             </span>
                           ))}
                         </div>
                         <Button 
-                          className="h-12 px-8 bg-primary hover:bg-primary/90 text-white font-bold tracking-[0.1em] uppercase group/btn rounded-[12px] shadow-[0_10px_30px_rgba(59,130,246,0.3)]"
+                          className="h-10 md:h-12 px-6 md:px-8 bg-primary hover:bg-primary/90 text-white font-bold text-[10px] md:text-sm tracking-[0.1em] uppercase group/btn rounded-[12px] shadow-[0_10px_30px_rgba(59,130,246,0.3)] w-full md:w-auto"
                         >
                           DEPLOY_FRAMEWORK <ArrowUpRight className="ml-2 h-4 w-4 transition-transform group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1" />
                         </Button>
@@ -194,7 +194,7 @@ export function StrategicOutput() {
             <button
               key={idx}
               onClick={() => scrollTo(idx)}
-              className={`h-1.5 transition-all duration-700 rounded-full ${selectedIndex === idx ? 'w-12 bg-primary shadow-[0_0_15px_rgba(59,130,246,0.8)]' : 'w-3 bg-white/10'}`}
+              className={`h-1 md:h-1.5 transition-all duration-700 rounded-full ${selectedIndex === idx ? 'w-8 md:w-12 bg-primary shadow-[0_0_15px_rgba(59,130,246,0.8)]' : 'w-2 md:w-3 bg-white/10'}`}
               aria-label={`Go to slide ${idx + 1}`}
             />
           ))}

@@ -51,8 +51,10 @@ export function Aircraft3D() {
       precision: 'highp'
     });
     renderer.setSize(containerRef.current.clientWidth, containerRef.current.clientHeight);
-    // VETERAN FIX: Cap pixel ratio for high-perf retina efficiency
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    
+    // VETERAN FIX: Cap pixel ratio for mobile performance and battery efficiency
+    const isMobile = window.innerWidth < 768;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1.5 : 2));
     
     containerRef.current.appendChild(renderer.domElement);
     rendererRef.current = renderer;
@@ -129,7 +131,7 @@ export function Aircraft3D() {
     };
     window.addEventListener('mousemove', handleMouseMove);
 
-    const startRoll = (rotations: number, duration: number, multiplier: number) => {
+    const startRoll = (rotations: number, duration: number) => {
       if (!aircraftRef.current) return;
       isRollingRef.current = true;
       rollStartTimeRef.current = performance.now();
@@ -149,14 +151,14 @@ export function Aircraft3D() {
       lastClickTimeRef.current = now;
 
       if (clickCountRef.current === 3) {
-        startRoll(15, 4500, 85);
+        startRoll(15, 4500);
         clickCountRef.current = 0;
       } else {
         clickTimeoutRef.current = setTimeout(() => {
           if (clickCountRef.current === 1 && !isRollingRef.current) {
-            startRoll(1, 950, 22);
+            startRoll(1, 950);
           } else if (clickCountRef.current === 2 && !isRollingRef.current) {
-            startRoll(2, 1800, 38);
+            startRoll(2, 1800);
           }
           clickCountRef.current = 0;
         }, 250);
@@ -235,7 +237,7 @@ export function Aircraft3D() {
     >
       <div ref={containerRef} className="w-full h-full cursor-pointer pointer-events-auto" />
       <div className="absolute inset-0 pointer-events-none border border-primary/5 rounded-[12px]">
-        <div className="absolute top-4 left-4 font-mono text-[9px] text-primary/60 uppercase tracking-[0.3em]">
+        <div className="absolute top-4 left-4 font-mono text-[8px] md:text-[9px] text-primary/60 uppercase tracking-[0.3em]">
           CORESYS_V5: SPECTRUM_ACTIVE
         </div>
       </div>

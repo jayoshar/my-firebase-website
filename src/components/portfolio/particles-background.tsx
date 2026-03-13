@@ -37,8 +37,10 @@ export function ParticlesBackground() {
     let stardust: Particle[] = [];
     let animationFrameId: number;
 
+    const isMobile = window.innerWidth < 768;
+
     const resize = () => {
-      const dpr = window.devicePixelRatio || 1;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const width = window.innerWidth;
       const height = window.innerHeight;
       
@@ -107,7 +109,7 @@ export function ParticlesBackground() {
         let dx = mouseRef.current.x - (this.originX + this.jostleX);
         let dy = mouseRef.current.y - (this.originY + this.jostleY);
         let distance = Math.sqrt(dx * dx + dy * dy);
-        let maxDistance = 160;
+        let maxDistance = isMobile ? 80 : 160;
         
         if (distance < maxDistance) {
           let force = (maxDistance - distance) / maxDistance;
@@ -135,8 +137,10 @@ export function ParticlesBackground() {
     const init = () => {
       particles = [];
       stardust = [];
-      const numberOfParticles = (window.innerWidth * window.innerHeight) / 14000;
-      const numberOfStardust = (window.innerWidth * window.innerHeight) / 40000;
+      // VETERAN FIX: Lower density on mobile for massive battery savings
+      const baseDivisor = isMobile ? 32000 : 14000;
+      const numberOfParticles = (window.innerWidth * window.innerHeight) / baseDivisor;
+      const numberOfStardust = (window.innerWidth * window.innerHeight) / (baseDivisor * 2);
       
       for (let i = 0; i < numberOfParticles; i++) {
         particles.push(new Particle());
@@ -155,13 +159,14 @@ export function ParticlesBackground() {
         x: e.clientX,
         y: e.clientY,
         startTime: performance.now(),
-        maxRadius: 500 + Math.random() * 150,
+        maxRadius: isMobile ? 300 : 500 + Math.random() * 150,
         color: '0, 242, 255' 
       });
 
-      for (let i = 0; i < 35; i++) {
+      const burstCount = isMobile ? 15 : 35;
+      for (let i = 0; i < burstCount; i++) {
         const angle = Math.random() * Math.PI * 2;
-        const force = Math.random() * 8 + 3;
+        const force = Math.random() * (isMobile ? 5 : 8) + 3;
         burstParticles.current.push({
           x: e.clientX,
           y: e.clientY,
@@ -195,7 +200,6 @@ export function ParticlesBackground() {
         const opacity = Math.pow(1 - progress, 2); 
         const pRadius = point.maxRadius * (1 - Math.pow(1 - progress, 5));
 
-        // 1. Primary Precision Shockwave (Crisp White/Cyan)
         ctx.strokeStyle = `rgba(0, 242, 255, ${opacity * 0.45})`;
         ctx.lineWidth = 1;
         ctx.setLineDash([]);
@@ -203,8 +207,7 @@ export function ParticlesBackground() {
         ctx.arc(point.x, point.y, Math.max(0.1, pRadius), 0, Math.PI * 2);
         ctx.stroke();
 
-        // 2. Harmonic Echo Ring (Blue)
-        if (progress > 0.08) {
+        if (progress > 0.08 && !isMobile) {
           const sOpacity = Math.pow(1 - (progress - 0.08) / 0.92, 2);
           const sRadius = pRadius * 0.88;
           ctx.strokeStyle = `rgba(59, 130, 246, ${sOpacity * 0.25})`;
@@ -214,7 +217,6 @@ export function ParticlesBackground() {
           ctx.stroke();
         }
 
-        // 3. High-Def HUD Origin Marker
         const markerProgress = Math.min(1, progress * 3.5);
         const markerOpacity = 1 - markerProgress;
         
@@ -223,31 +225,21 @@ export function ParticlesBackground() {
           ctx.lineWidth = 0.5;
           ctx.strokeStyle = `rgba(0, 242, 255, ${markerOpacity * 0.6})`;
           
-          const size = 18 - (markerProgress * 5);
+          const size = (isMobile ? 12 : 18) - (markerProgress * 5);
           const gap = 3;
           
-          // Precision Crosshair with Gaps
           ctx.beginPath();
-          // Top
           ctx.moveTo(point.x, point.y - size); ctx.lineTo(point.x, point.y - gap);
-          // Bottom
           ctx.moveTo(point.x, point.y + size); ctx.lineTo(point.x, point.y + gap);
-          // Left
           ctx.moveTo(point.x - size, point.y); ctx.lineTo(point.x - gap, point.y);
-          // Right
           ctx.moveTo(point.x + size, point.y); ctx.lineTo(point.x + gap, point.y);
           ctx.stroke();
 
-          // Outer HUD Brackets
           const bSize = size * 0.7;
           ctx.lineWidth = 1;
-          // TL
           ctx.beginPath(); ctx.moveTo(point.x - size, point.y - bSize); ctx.lineTo(point.x - size, point.y - size); ctx.lineTo(point.x - bSize, point.y - size); ctx.stroke();
-          // TR
           ctx.beginPath(); ctx.moveTo(point.x + size, point.y - bSize); ctx.lineTo(point.x + size, point.y - size); ctx.lineTo(point.x + bSize, point.y - size); ctx.stroke();
-          // BL
           ctx.beginPath(); ctx.moveTo(point.x - size, point.y + bSize); ctx.lineTo(point.x - size, point.y + size); ctx.lineTo(point.x - bSize, point.y + size); ctx.stroke();
-          // BR
           ctx.beginPath(); ctx.moveTo(point.x + size, point.y + bSize); ctx.lineTo(point.x + size, point.y + size); ctx.lineTo(point.x + bSize, point.y + size); ctx.stroke();
         }
 
@@ -277,6 +269,7 @@ export function ParticlesBackground() {
     };
 
     const connect = () => {
+      if (isMobile) return; // VETERAN FIX: Disable connection lines on mobile to save significant CPU cycles
       for (let a = 0; a < particles.length; a++) {
         for (let b = a + 1; b < particles.length; b++) {
           const dx = particles[a].x - particles[b].x;
