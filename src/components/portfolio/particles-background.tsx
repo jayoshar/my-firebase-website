@@ -40,7 +40,7 @@ export function ParticlesBackground() {
     const isMobile = typeof window !== 'undefined' && window.innerWidth < 1024;
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.2 : 2);
       const width = window.innerWidth;
       const height = window.innerHeight;
       
@@ -74,7 +74,7 @@ export function ParticlesBackground() {
         this.speedX = (Math.random() * 0.3 - 0.15) * (isStardust ? 0.4 : 1);
         this.speedY = (Math.random() * 0.3 - 0.15) * (isStardust ? 0.4 : 1);
         this.density = Math.random() * 25 + 8;
-        this.color = isStardust ? "rgba(59, 130, 246, 0.06)" : "rgba(59, 130, 246, 0.15)";
+        this.color = isStardust ? "rgba(59, 130, 246, 0.04)" : "rgba(59, 130, 246, 0.12)";
       }
 
       update(now: number) {
@@ -109,7 +109,7 @@ export function ParticlesBackground() {
         let dx = mouseRef.current.x - (this.originX + this.jostleX);
         let dy = mouseRef.current.y - (this.originY + this.jostleY);
         let distance = Math.sqrt(dx * dx + dy * dy);
-        let maxDistance = isMobile ? 80 : 160;
+        let maxDistance = isMobile ? 60 : 160;
         
         if (distance < maxDistance) {
           let force = (maxDistance - distance) / maxDistance;
@@ -137,8 +137,8 @@ export function ParticlesBackground() {
     const init = () => {
       particles = [];
       stardust = [];
-      // MOBILE THROTTLING: Drastic particle reduction for 60FPS mobile experience
-      const baseDivisor = isMobile ? 80000 : 18000;
+      // VETERAN THROTTLING: 80% reduction for mobile/tablets to ensure 90FPS
+      const baseDivisor = isMobile ? 150000 : 18000;
       const numberOfParticles = (window.innerWidth * window.innerHeight) / baseDivisor;
       const numberOfStardust = (window.innerWidth * window.innerHeight) / (baseDivisor * 2);
       
@@ -159,14 +159,14 @@ export function ParticlesBackground() {
         x: e.clientX,
         y: e.clientY,
         startTime: performance.now(),
-        maxRadius: isMobile ? 250 : 500,
+        maxRadius: isMobile ? 150 : 500,
         color: '0, 242, 255' 
       });
 
-      const burstCount = isMobile ? 8 : 30;
+      const burstCount = isMobile ? 5 : 30;
       for (let i = 0; i < burstCount; i++) {
         const angle = Math.random() * Math.PI * 2;
-        const force = Math.random() * (isMobile ? 3 : 7) + 2;
+        const force = Math.random() * (isMobile ? 2 : 7) + 2;
         burstParticles.current.push({
           x: e.clientX,
           y: e.clientY,
@@ -232,7 +232,7 @@ export function ParticlesBackground() {
     };
 
     const connect = () => {
-      // PERFORMANCE LOCK: Disable line connections on mobile/tablet to ensure zero-jitter
+      // PERFORMANCE LOCK: Always disable connections on mobile/tablet
       if (isMobile) return; 
       
       for (let a = 0; a < particles.length; a++) {

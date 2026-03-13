@@ -5,7 +5,7 @@ import { Haptics } from "@/lib/haptics";
 
 /**
  * @fileOverview High-Fidelity Full-Width Edgy Ribbon Navbar with Extensive Liquid Glass.
- * Features ultra-accurate centering and high-precision typographic stabilization.
+ * Features optimized full-width layout and high-precision typographic stabilization.
  */
 
 export function Navbar() {
@@ -30,7 +30,7 @@ export function Navbar() {
             href="#home"
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
-            className="text-[12px] font-headline font-black tracking-[0.5em] text-white hover:text-primary transition-colors cursor-pointer uppercase inline-flex items-center px-8 pb-4 flex-shrink-0"
+            className="text-[12px] font-headline font-black tracking-[0.5em] text-white hover:text-primary transition-colors cursor-pointer uppercase inline-flex items-center px-4 md:px-8 pb-4 flex-shrink-0"
             onClick={handleLinkClick}
             aria-label="Home"
           >
@@ -43,7 +43,7 @@ export function Navbar() {
                 <a 
                   key={link.name}
                   href={link.href}
-                  className="font-mono text-[9px] md:text-[10px] uppercase text-white/40 hover:text-white transition-all haptic-hover inline-flex items-center px-8 pb-4 whitespace-nowrap h-full"
+                  className="font-mono text-[9px] md:text-[10px] uppercase text-white/40 hover:text-white transition-all haptic-hover inline-flex items-center px-4 md:px-8 pb-4 whitespace-nowrap h-full"
                   onClick={handleLinkClick}
                 >
                   {link.name}

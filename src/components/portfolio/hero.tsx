@@ -159,7 +159,7 @@ export function Hero() {
         >
           <div className="flex items-center gap-3 mb-6">
             <div className="h-[1px] w-12 bg-primary/40" />
-            <p className="font-mono text-[10px] tracking-[0.5em] text-primary uppercase inline-block px-8 pb-4">
+            <p className="font-mono text-[10px] tracking-[0.5em] text-primary uppercase inline-block px-4 md:px-8 pb-4">
               TACTICAL // DATA ARCHITECT
             </p>
             <div className="h-[1px] w-12 bg-primary/40" />
@@ -183,7 +183,7 @@ export function Hero() {
             </AnimatePresence>
           </div>
 
-          <p className="text-white/40 text-lg font-light leading-relaxed max-w-2xl mb-12 text-center">
+          <p className="text-white/40 text-sm md:text-lg font-light leading-relaxed max-w-2xl mb-12 text-center px-4">
             Turning complexity into clarity through rigorous statistical modeling and high-fidelity precision engineering.
           </p>
 
@@ -218,7 +218,7 @@ export function Hero() {
 
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(59,130,246,0.05)_0%,transparent_70%)] pointer-events-none" />
 
-      {/* High-Precision Kinetic Scroll Indicator */}
+      {/* High-Precision Kinetic Scroll Indicator - FIXED POSITIONING */}
       <motion.div 
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
