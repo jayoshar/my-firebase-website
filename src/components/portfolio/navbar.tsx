@@ -13,7 +13,7 @@ export function Navbar() {
     { name: "Identity", href: "#identity" },
     { name: "Projects", href: "#projects" },
     { name: "Analyses", href: "#analyses" },
-    { name: "Skills", href: "#engineering" },
+    { name: "Skills", href: "#home" }, // Skills now revolve in the Hero
     { name: "Contact", href: "#contact" },
   ];
 

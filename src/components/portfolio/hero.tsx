@@ -1,22 +1,79 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, BarChart3, Database, TrendingUp } from "lucide-react";
+import { ArrowRight, Code2, Database, BrainCircuit, LineChart, Activity, Cpu } from "lucide-react";
 import { Haptics } from "@/lib/haptics";
+import { Aircraft3D } from "./aircraft-3d";
 
 /**
- * @fileOverview High-Fidelity Hero Section with Kinetic Typography and Integrated 3D-Feel.
+ * @fileOverview High-Fidelity Hero Section with 90FPS+ Aircraft Orbital Skill Field.
  */
 
-const SKILLS = [
-  { name: "Python", icon: BarChart3, top: "15%", left: "10%", delay: 0.1 },
-  { name: "SQL", icon: Database, top: "25%", right: "12%", delay: 0.2 },
-  { name: "Bayesian Models", icon: TrendingUp, top: "65%", left: "8%", delay: 0.3 },
-  { name: "Tableau", icon: BarChart3, bottom: "20%", right: "15%", delay: 0.4 },
+const SKILL_BADGES = [
+  { name: "Python", angleOffset: 0, icon: Code2 },
+  { name: "SQL", angleOffset: 60, icon: Database },
+  { name: "Bayesian Models", angleOffset: 120, icon: BrainCircuit },
+  { name: "Tableau", angleOffset: 180, icon: LineChart },
+  { name: "Data Dynamics", angleOffset: 240, icon: Activity },
+  { name: "R Stats", angleOffset: 300, icon: Cpu },
 ];
 
 export function Hero() {
+  const [mounted, setMounted] = useState(false);
+  const badgeRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const requestRef = useRef<number>(null);
+  const globalRotationRef = useRef<number>(0);
+
+  useEffect(() => {
+    setMounted(true);
+
+    const animate = () => {
+      const BASE_SPEED = 0.0025;
+      globalRotationRef.current += BASE_SPEED;
+
+      const screenWidth = typeof window !== 'undefined' ? window.innerWidth : 1200;
+      const isMobile = screenWidth < 1024;
+      
+      const distanceX = isMobile ? (screenWidth * 0.42) : 480;
+      const distanceY = isMobile ? (screenWidth * 0.18) : 220;
+
+      badgeRefs.current.forEach((badge, index) => {
+        if (!badge) return;
+        const skill = SKILL_BADGES[index];
+        if (!skill) return;
+
+        // VETERAN FIX: Reduce clutter on mobile
+        if (isMobile && index % 2 !== 0) {
+          badge.style.display = 'none';
+          return;
+        } else {
+          badge.style.display = 'block';
+        }
+
+        const angle = globalRotationRef.current + (skill.angleOffset * Math.PI) / 180;
+        
+        const x = Math.cos(angle) * distanceX;
+        const y = Math.sin(angle) * distanceY;
+        const z = Math.sin(angle); 
+
+        const scale = 1 + (z * 0.18); 
+        const opacity = z > 0 ? 1 : 0.15; 
+        const zIndex = z > 0 ? 30 : 1; 
+
+        badge.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${isMobile ? scale * 0.7 : scale})`;
+        badge.style.opacity = opacity.toString();
+        badge.style.zIndex = zIndex.toString();
+      });
+
+      requestRef.current = requestAnimationFrame(animate);
+    };
+
+    requestRef.current = requestAnimationFrame(animate);
+    return () => { if (requestRef.current) cancelAnimationFrame(requestRef.current); };
+  }, []);
+
   const handleCTA = () => {
     Haptics.solidClick();
   };
@@ -26,41 +83,36 @@ export function Hero() {
       id="home" 
       className="relative min-h-[100dvh] w-full flex items-center justify-center bg-[#070707] overflow-hidden px-6"
     >
-      {/* Dynamic Skill Badges - Floating Layer */}
-      <div className="absolute inset-0 pointer-events-none select-none hidden md:block">
-        {SKILLS.map((skill, idx) => (
-          <motion.div
-            key={idx}
-            initial={{ opacity: 0, scale: 0.8, y: 20 }}
-            animate={{ 
-              opacity: 1, 
-              scale: 1, 
-              y: [0, -20, 0],
-            }}
-            transition={{ 
-              delay: skill.delay,
-              duration: 4,
-              repeat: Infinity,
-              ease: "easeInOut"
-            }}
-            className="absolute dark-glass-badge px-6 py-2.5 rounded-full flex items-center gap-3 border-white/5"
-            style={{
-              top: skill.top,
-              left: skill.left,
-              right: skill.right,
-              bottom: skill.bottom,
-            }}
-          >
-            <skill.icon className="h-4 w-4 text-primary" />
-            <span className="font-mono text-[9px] text-white/40 tracking-[0.2em] uppercase whitespace-nowrap">
-              {skill.name}
-            </span>
-          </motion.div>
-        ))}
+      {/* 90FPS Orbital Field Background */}
+      <div className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none">
+        <div className="relative w-full h-full max-w-5xl flex items-center justify-center">
+          {/* Central 3D Asset */}
+          <div className="absolute w-full h-full max-w-2xl opacity-40">
+            <Aircraft3D />
+          </div>
+
+          {/* Revolving Competencies */}
+          <div className="absolute inset-0 flex items-center justify-center">
+            {mounted && SKILL_BADGES.map((skill, index) => (
+              <div
+                key={skill.name}
+                ref={el => { badgeRefs.current[index] = el; }}
+                className="absolute pointer-events-auto cursor-pointer will-change-transform"
+                onClick={() => Haptics.lightTap()}
+              >
+                <div className="dark-glass-badge px-4 md:px-6 py-2 md:py-2.5 rounded-full whitespace-nowrap hover:border-primary/60 transition-colors group">
+                  <span className="font-mono text-[8px] md:text-[10px] font-bold text-white tracking-[0.2em] md:tracking-[0.3em] uppercase group-hover:text-primary transition-colors block text-shadow-sm">
+                    {skill.name}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
 
-      {/* Main Content: Kinetic Typography */}
-      <div className="relative z-10 flex flex-col items-center text-center max-w-4xl">
+      {/* Main Content Overlay */}
+      <div className="relative z-10 flex flex-col items-center text-center max-w-4xl pt-16">
         <motion.div
           initial={{ opacity: 0, y: 30, filter: "blur(20px)" }}
           animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
@@ -96,7 +148,7 @@ export function Hero() {
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 1, duration: 0.8 }}
-          className="flex flex-col sm:flex-row gap-4 w-full max-w-md"
+          className="flex flex-col sm:flex-row gap-4 w-full max-w-md pointer-events-auto"
         >
           <Button 
             size="lg" 
