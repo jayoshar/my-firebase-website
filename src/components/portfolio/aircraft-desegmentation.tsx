@@ -11,7 +11,20 @@ import {
 } from "@/components/ui/dialog";
 import { Haptics } from "@/lib/haptics";
 import { Badge } from "@/components/ui/badge";
-import { Database, Code2, LineChart, BrainCircuit, Activity, Cpu } from "lucide-react";
+import { 
+  Database, 
+  Code2, 
+  LineChart, 
+  BrainCircuit, 
+  Activity, 
+  Cpu, 
+  Zap, 
+  Network, 
+  Cloud, 
+  Server, 
+  TrendingUp, 
+  Workflow 
+} from "lucide-react";
 import { Aircraft3D } from "./aircraft-3d";
 
 const SKILL_BADGES = [
@@ -24,38 +37,80 @@ const SKILL_BADGES = [
   },
   { 
     name: "SQL", 
-    angleOffset: 60, 
+    angleOffset: 30, 
     icon: Database,
     description: "Complex query optimization, relational database design, and large-scale data extraction from distributed systems.",
     details: ["BigQuery & Snowflake", "Window Functions", "Schema Architecture"]
   },
   { 
     name: "Bayesian Models", 
-    angleOffset: 120, 
+    angleOffset: 60, 
     icon: BrainCircuit,
     description: "Probabilistic programming for predictive analytics, uncertainty quantification, and risk assessment.",
     details: ["PyMC3 / Stan", "A/B Testing Rigor", "Markov Chain Monte Carlo"]
   },
   { 
     name: "Tableau", 
-    angleOffset: 180, 
+    angleOffset: 90, 
     icon: LineChart,
     description: "High-fidelity interactive dashboards and strategic visual storytelling for executive decision-making.",
     details: ["LOD Expressions", "Interactive Mapping", "Performance Tuning"]
   },
   { 
     name: "Data Dynamics", 
-    angleOffset: 240, 
+    angleOffset: 120, 
     icon: Activity,
     description: "Real-time telemetry processing and high-velocity streaming data analysis for tactical awareness.",
     details: ["Stream Processing", "Event-Driven Logic", "Low-Latency Viz"]
   },
   { 
     name: "R Stats", 
-    angleOffset: 300, 
+    angleOffset: 150, 
     icon: Cpu,
     description: "Rigorous statistical computing, hypothesis testing, and academic-grade data research and modeling.",
     details: ["Tidyverse Ecosystem", "Regression Analysis", "Data Mining"]
+  },
+  { 
+    name: "Machine Learning", 
+    angleOffset: 180, 
+    icon: BrainCircuit,
+    description: "Deep learning frameworks and algorithmic optimization for predictive accuracy and complex pattern recognition.",
+    details: ["TensorFlow & PyTorch", "Feature Engineering", "Model Quantization"]
+  },
+  { 
+    name: "BigQuery", 
+    angleOffset: 210, 
+    icon: Server,
+    description: "Enterprise-grade data warehousing and petabyte-scale analysis using Google Cloud Platform.",
+    details: ["Serverless Analytics", "GIS Data Analysis", "ML in BigQuery"]
+  },
+  { 
+    name: "PySpark", 
+    angleOffset: 240, 
+    icon: Zap,
+    description: "Distributed computing for high-volume data transformation and scalable analytical workloads.",
+    details: ["Cluster Optimization", "Resilient Datasets", "ETL at Scale"]
+  },
+  { 
+    name: "Cloud Analytics", 
+    angleOffset: 270, 
+    icon: Cloud,
+    description: "Architecting cloud-native data solutions for high availability and global-scale analytical processing.",
+    details: ["GCP & AWS Stack", "Infrastructure as Data", "Scalable Pipelines"]
+  },
+  { 
+    name: "Neural Nets", 
+    angleOffset: 300, 
+    icon: Network,
+    description: "Designing and tuning complex neural architectures for specialized data synthesis and forecasting.",
+    details: ["Transformers & RNNs", "Hyperparameter Tuning", "Latent Space Analysis"]
+  },
+  { 
+    name: "Workflow Auto", 
+    angleOffset: 330, 
+    icon: Workflow,
+    description: "Engineering autonomous data pipelines and self-healing analytical workflows for 24/7 strategic monitoring.",
+    details: ["Airflow DAGs", "CI/CD for Data", "Automated Validation"]
   },
 ];
 
@@ -73,15 +128,15 @@ export function AircraftDesegmentation() {
     setMounted(true);
 
     const animate = () => {
-      const BASE_SPEED = 0.0022;
+      const BASE_SPEED = 0.0018; // Slightly slower rotation for denser field
       globalRotationRef.current += BASE_SPEED;
 
       const screenWidth = typeof window !== 'undefined' ? window.innerWidth : 1200;
       const isMobile = screenWidth < 1024;
       
       // ADAPTIVE ORBIT: Scale radius to prevent mobile overflow
-      const distanceX = isMobile ? (screenWidth * 0.4) : 420;
-      const distanceY = isMobile ? (screenWidth * 0.15) : 180;
+      const distanceX = isMobile ? (screenWidth * 0.42) : 460;
+      const distanceY = isMobile ? (screenWidth * 0.18) : 220;
 
       badgeRefs.current.forEach((badge, index) => {
         if (!badge) return;
@@ -103,11 +158,11 @@ export function AircraftDesegmentation() {
         const z = Math.sin(angle); 
 
         const scale = 1 + (z * 0.22); 
-        const opacity = z > 0 ? 1 : 0.12; 
+        const opacity = z > 0 ? 1 : 0.15; 
         const zIndex = z > 0 ? 30 : 1; 
 
         // PERFORMANCE FIX: Strict translate3d for 90FPS hardware acceleration
-        badge.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${isMobile ? scale * 0.75 : scale})`;
+        badge.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${isMobile ? scale * 0.65 : scale})`;
         badge.style.opacity = opacity.toString();
         badge.style.zIndex = zIndex.toString();
       });
@@ -141,7 +196,7 @@ export function AircraftDesegmentation() {
             <span className="inline-block px-4 md:px-8 pb-4">STEALTH</span> <br /><span className="text-spectrum italic font-light inline-block px-4 md:px-8 pb-4">ANALYTICS</span>
           </h2>
           <p className="text-white/40 max-w-2xl mx-auto text-sm md:text-lg font-light leading-relaxed text-center px-4">
-            Technical competencies orbit the core analytical field. Click any badge to initiate a deep-dive data extraction.
+            Technical competencies orbit the core analytical field. Click any node to initiate a deep-dive data extraction.
           </p>
         </motion.div>
 
@@ -205,7 +260,7 @@ export function AircraftDesegmentation() {
           </DialogHeader>
           
           <div className="pt-6 space-y-4">
-            <p className="font-mono text-[9px] text-primary/40 tracking-[0.3em] uppercase">Core Competencies</p>
+            <p className="font-mono text-[9px] text-primary/40 tracking-[0.3em] uppercase px-4 md:px-8 pb-4">Core Competencies</p>
             <div className="grid gap-2">
               {selectedSkill?.details.map((detail, idx) => (
                 <div 
