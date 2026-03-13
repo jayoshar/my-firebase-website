@@ -36,7 +36,7 @@
   html, body {
     overflow-x: hidden;
     width: 100%;
-    background-color: #080808;
+    background-color: #050505;
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -50,12 +50,12 @@
 }
 
 @layer components {
-  /* High-Fidelity Optical Glass */
+  /* High-Fidelity Optical Glass Architecture */
   .liquid-glass {
     @apply backdrop-blur-[20px] shadow-[0_15px_35px_rgba(0,0,0,0.5)];
     background: linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%);
     border: 1px solid rgba(255, 255, 255, 0.08);
-    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   /* Veteran Dark Glassmorphism */
@@ -63,7 +63,7 @@
     @apply backdrop-blur-[12px] shadow-2xl;
     background: rgba(15, 15, 15, 0.65);
     border: 1px solid rgba(255, 255, 255, 0.15);
-    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .text-shadow-sm {
@@ -71,12 +71,12 @@
   }
 
   .liquid-glass-extensive {
-    @apply backdrop-blur-[40px] shadow-[0_10px_50px_rgba(0,0,0,0.6),inset_0_0_20px_rgba(255,255,255,0.03)];
+    @apply backdrop-blur-[40px] shadow-[0_20px_60px_rgba(0,0,0,0.8),inset_0_0_20px_rgba(255,255,255,0.03)];
     background: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
     border: 1px solid rgba(255, 255, 255, 0.12);
   }
 
-  /* Standardized Container & Spacing System */
+  /* Standardized Layout System */
   .section-container {
     @apply container mx-auto px-6 max-w-[1200px] w-full;
   }
@@ -91,7 +91,7 @@
   }
 
   .h2-section {
-    @apply text-[clamp(2rem,6vw,5rem)] font-black uppercase text-white inline-block px-8 pb-4;
+    @apply text-[clamp(2.5rem,6vw,5rem)] font-black uppercase text-white inline-block px-8 pb-4;
     line-height: 1;
     letter-spacing: -0.04em;
   }
@@ -121,7 +121,7 @@
     animation: mouse-wheel-move 1.5s infinite;
   }
 
-  /* Sophisticated Emerging Effect */
+  /* Sophisticated Emerging materialization - Hardware Accelerated */
   .emerging-section {
     will-change: transform, opacity, filter;
     transform: translate3d(0, 0, 0);
@@ -138,11 +138,6 @@
   to { transform: rotate(360deg); }
 }
 
-@keyframes radar-ping {
-  0% { transform: scale(0.8); opacity: 0.8; }
-  100% { transform: scale(1.5); opacity: 0; }
-}
-
 .radar-ping-effect::after {
   content: '';
   @apply absolute inset-0 rounded-full border border-primary/40 pointer-events-none opacity-0;
@@ -150,6 +145,11 @@
 
 .radar-ping-effect:hover::after {
   animation: radar-ping 1.5s infinite cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes radar-ping {
+  0% { transform: scale(0.8); opacity: 0.8; }
+  100% { transform: scale(1.5); opacity: 0; }
 }
 
 .chevron-bounce {
@@ -166,7 +166,7 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #080808;
+  background: #050505;
 }
 
 ::-webkit-scrollbar-thumb {

@@ -74,7 +74,7 @@ export function ParticlesBackground() {
         this.speedX = (Math.random() * 0.3 - 0.15) * (isStardust ? 0.4 : 1);
         this.speedY = (Math.random() * 0.3 - 0.15) * (isStardust ? 0.4 : 1);
         this.density = Math.random() * 25 + 8;
-        this.color = isStardust ? "rgba(59, 130, 246, 0.06)" : "rgba(59, 130, 246, 0.2)";
+        this.color = isStardust ? "rgba(59, 130, 246, 0.06)" : "rgba(59, 130, 246, 0.15)";
       }
 
       update(now: number) {
@@ -137,8 +137,8 @@ export function ParticlesBackground() {
     const init = () => {
       particles = [];
       stardust = [];
-      // MOBILE FIX: Massive reduction in particle count for butter-smooth mobile
-      const baseDivisor = isMobile ? 60000 : 14000;
+      // MOBILE THROTTLING: Drastic particle reduction for 60FPS mobile experience
+      const baseDivisor = isMobile ? 80000 : 18000;
       const numberOfParticles = (window.innerWidth * window.innerHeight) / baseDivisor;
       const numberOfStardust = (window.innerWidth * window.innerHeight) / (baseDivisor * 2);
       
@@ -159,14 +159,14 @@ export function ParticlesBackground() {
         x: e.clientX,
         y: e.clientY,
         startTime: performance.now(),
-        maxRadius: isMobile ? 300 : 500 + Math.random() * 150,
+        maxRadius: isMobile ? 250 : 500,
         color: '0, 242, 255' 
       });
 
-      const burstCount = isMobile ? 10 : 35;
+      const burstCount = isMobile ? 8 : 30;
       for (let i = 0; i < burstCount; i++) {
         const angle = Math.random() * Math.PI * 2;
-        const force = Math.random() * (isMobile ? 4 : 8) + 3;
+        const force = Math.random() * (isMobile ? 3 : 7) + 2;
         burstParticles.current.push({
           x: e.clientX,
           y: e.clientY,
@@ -200,41 +200,11 @@ export function ParticlesBackground() {
         const opacity = Math.pow(1 - progress, 2); 
         const pRadius = point.maxRadius * (1 - Math.pow(1 - progress, 5));
 
-        ctx.strokeStyle = `rgba(0, 242, 255, ${opacity * 0.45})`;
+        ctx.strokeStyle = `rgba(0, 242, 255, ${opacity * 0.4})`;
         ctx.lineWidth = 1;
-        ctx.setLineDash([]);
         ctx.beginPath();
         ctx.arc(point.x, point.y, Math.max(0.1, pRadius), 0, Math.PI * 2);
         ctx.stroke();
-
-        if (progress > 0.08 && !isMobile) {
-          const sOpacity = Math.pow(1 - (progress - 0.08) / 0.92, 2);
-          const sRadius = pRadius * 0.88;
-          ctx.strokeStyle = `rgba(59, 130, 246, ${sOpacity * 0.25})`;
-          ctx.setLineDash([8, 12]);
-          ctx.beginPath();
-          ctx.arc(point.x, point.y, Math.max(0.1, sRadius), 0, Math.PI * 2);
-          ctx.stroke();
-        }
-
-        const markerProgress = Math.min(1, progress * 3.5);
-        const markerOpacity = 1 - markerProgress;
-        
-        if (markerOpacity > 0) {
-          ctx.setLineDash([]);
-          ctx.lineWidth = 0.5;
-          ctx.strokeStyle = `rgba(0, 242, 255, ${markerOpacity * 0.6})`;
-          
-          const size = (isMobile ? 12 : 18) - (markerProgress * 5);
-          const gap = 3;
-          
-          ctx.beginPath();
-          ctx.moveTo(point.x, point.y - size); ctx.lineTo(point.x, point.y - gap);
-          ctx.moveTo(point.x, point.y + size); ctx.lineTo(point.x, point.y + gap);
-          ctx.moveTo(point.x - size, point.y); ctx.lineTo(point.x - gap, point.y);
-          ctx.moveTo(point.x + size, point.y); ctx.lineTo(point.x + gap, point.y);
-          ctx.stroke();
-        }
 
         return true;
       });
@@ -247,12 +217,12 @@ export function ParticlesBackground() {
         p.y += p.vy;
         p.vx *= 0.93;
         p.vy *= 0.93;
-        p.life -= 0.012;
-        p.alpha -= 0.012;
+        p.life -= 0.015;
+        p.alpha -= 0.015;
 
         if (p.life <= 0) return false;
 
-        ctx.fillStyle = `rgba(59, 130, 246, ${Math.max(0, p.alpha * 0.8)})`;
+        ctx.fillStyle = `rgba(59, 130, 246, ${Math.max(0, p.alpha * 0.7)})`;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
         ctx.fill();
@@ -262,7 +232,7 @@ export function ParticlesBackground() {
     };
 
     const connect = () => {
-      // VETERAN PERFORMANCE FIX: Disable connection lines on ALL mobile/tablet devices
+      // PERFORMANCE LOCK: Disable line connections on mobile/tablet to ensure zero-jitter
       if (isMobile) return; 
       
       for (let a = 0; a < particles.length; a++) {
@@ -271,15 +241,9 @@ export function ParticlesBackground() {
           const dy = particles[a].y - particles[b].y;
           const distance = Math.sqrt(dx * dx + dy * dy);
 
-          if (distance < 170) {
-            const baseAlpha = 0.08 * (1 - distance / 170);
-            
-            let mdx = mouseRef.current.x - (particles[a].x + particles[b].x) / 2;
-            let mdy = mouseRef.current.y - (particles[a].y + particles[b].y) / 2;
-            let mDist = Math.sqrt(mdx * mdx + mdy * mdy);
-            let mouseInfluence = mDist < 180 ? (1 - mDist / 180) * 0.1 : 0;
-
-            ctx.strokeStyle = `rgba(255, 255, 255, ${baseAlpha + mouseInfluence})`;
+          if (distance < 160) {
+            const baseAlpha = 0.07 * (1 - distance / 160);
+            ctx.strokeStyle = `rgba(255, 255, 255, ${baseAlpha})`;
             ctx.lineWidth = 0.4;
             ctx.beginPath();
             ctx.moveTo(particles[a].x, particles[a].y);

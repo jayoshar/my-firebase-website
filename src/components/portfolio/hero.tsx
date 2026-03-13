@@ -68,9 +68,9 @@ function ScrambleName({ text }: { text: string }) {
         initial={{ opacity: 0, y: 20, filter: "blur(20px)" }}
         animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
         transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-        className="text-[clamp(2rem,10vw,6rem)] font-black text-white leading-[0.85] tracking-tight uppercase mb-4 md:mb-8 relative z-10 whitespace-nowrap text-center"
+        className="text-[clamp(2.5rem,10vw,6.5rem)] font-black text-white leading-[0.85] tracking-tight uppercase mb-8 relative z-10 whitespace-nowrap text-center"
       >
-        <span className="inline-block px-4 md:px-8 pb-4">{displayText}</span>
+        <span className="inline-block px-8 pb-4">{displayText}</span>
       </motion.h1>
 
       <AnimatePresence>
@@ -81,9 +81,9 @@ function ScrambleName({ text }: { text: string }) {
               animate={{ opacity: 0.4, x: -12, y: 4 }}
               exit={{ opacity: 0, x: 0, y: 0 }}
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              className="text-[clamp(2rem,10vw,6rem)] font-black text-primary leading-[0.85] tracking-tight uppercase mb-4 md:mb-8 blur-[1px] whitespace-nowrap text-center"
+              className="text-[clamp(2.5rem,10vw,6.5rem)] font-black text-primary leading-[0.85] tracking-tight uppercase mb-8 blur-[1px] whitespace-nowrap text-center"
             >
-              <span className="inline-block px-4 md:px-8 pb-4">{displayText}</span>
+              <span className="inline-block px-8 pb-4">{displayText}</span>
             </motion.h1>
           </div>
         )}
@@ -119,12 +119,12 @@ function DecodingText({ text }: { text: string }) {
   }, [text]);
 
   return (
-    <span className="relative inline-block px-4 md:px-8 pb-4 text-white font-black tracking-[0.25em] uppercase text-sm md:text-2xl font-mono text-center">
+    <span className="relative inline-block px-8 pb-4 text-white font-black tracking-[0.25em] uppercase text-sm md:text-2xl font-mono text-center">
       {displayText}
       <motion.span 
         animate={{ opacity: [1, 0, 1] }}
         transition={{ duration: 0.1, repeat: Infinity, repeatType: "mirror" }}
-        className="ml-2 inline-block w-[2px] md:w-[3px] h-[0.8em] bg-primary align-middle shadow-[0_0_10px_rgba(59,130,246,0.8)]"
+        className="ml-2 inline-block w-[3px] h-[0.8em] bg-primary align-middle shadow-[0_0_10px_rgba(59,130,246,0.8)]"
       />
     </span>
   );
@@ -147,7 +147,7 @@ export function Hero() {
   return (
     <section 
       id="home" 
-      className="relative min-h-screen w-full flex flex-col items-center justify-center bg-[#080808] overflow-hidden px-4"
+      className="relative min-h-screen w-full flex flex-col items-center justify-center bg-[#050505] overflow-hidden px-4"
     >
       <div className="section-container relative z-10 flex flex-col items-center text-center">
         <motion.div
@@ -157,17 +157,17 @@ export function Hero() {
           transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
           className="max-w-4xl space-y-4 flex flex-col items-center will-change-transform emerging-section"
         >
-          <div className="flex items-center gap-2 md:gap-3 mb-4 md:mb-6">
-            <div className="h-[1px] w-8 md:w-12 bg-primary/40" />
-            <p className="font-mono text-[8px] md:text-[10px] tracking-[0.4em] md:tracking-[0.5em] text-primary uppercase inline-block px-4 md:px-8 pb-4">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="h-[1px] w-12 bg-primary/40" />
+            <p className="font-mono text-[10px] tracking-[0.5em] text-primary uppercase inline-block px-8 pb-4">
               TACTICAL // DATA ARCHITECT
             </p>
-            <div className="h-[1px] w-8 md:w-12 bg-primary/40" />
+            <div className="h-[1px] w-12 bg-primary/40" />
           </div>
           
           <ScrambleName text="JAY SHARMA" />
 
-          <div className="h-16 md:h-24 flex items-center justify-center mb-6 md:mb-8">
+          <div className="h-24 flex items-center justify-center mb-8">
             <AnimatePresence mode="wait">
               <motion.div
                 key={roleIndex}
@@ -183,15 +183,15 @@ export function Hero() {
             </AnimatePresence>
           </div>
 
-          <p className="text-white/40 text-sm md:text-lg font-light leading-relaxed max-w-2xl mb-10 md:mb-12 text-center">
+          <p className="text-white/40 text-lg font-light leading-relaxed max-w-2xl mb-12 text-center">
             Turning complexity into clarity through rigorous statistical modeling and high-fidelity precision engineering.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 md:gap-6 w-full max-w-xl justify-center">
+          <div className="flex flex-col sm:flex-row gap-6 w-full max-w-xl justify-center">
             <MagneticButton className="flex-1">
               <Button 
                 size="lg" 
-                className="w-full h-[52px] md:h-[60px] rounded-[12px] bg-primary hover:bg-primary/90 text-[10px] md:text-[11px] font-bold tracking-[0.2em] uppercase group shadow-[0_10px_30px_rgba(59,130,246,0.3)]" 
+                className="w-full h-[60px] rounded-[12px] bg-primary hover:bg-primary/90 text-[11px] font-bold tracking-[0.2em] uppercase group shadow-[0_10px_30px_rgba(59,130,246,0.3)]" 
                 onClick={handleCTA}
                 asChild
               >
@@ -205,7 +205,7 @@ export function Hero() {
               <Button 
                 variant="outline" 
                 size="lg" 
-                className="w-full h-[52px] md:h-[60px] rounded-[12px] text-[10px] md:text-[11px] font-bold tracking-[0.2em] uppercase" 
+                className="w-full h-[60px] rounded-[12px] text-[11px] font-bold tracking-[0.2em] uppercase" 
                 onClick={handleCTA}
                 asChild
               >
@@ -218,18 +218,19 @@ export function Hero() {
 
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(59,130,246,0.05)_0%,transparent_70%)] pointer-events-none" />
 
+      {/* High-Precision Kinetic Scroll Indicator - Fixed Centering */}
       <motion.div 
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 2, duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-        className="absolute bottom-6 md:bottom-10 left-0 right-0 flex items-center justify-center cursor-pointer group z-20"
+        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center justify-center cursor-pointer group z-20"
         onClick={() => {
           const target = document.getElementById('identity');
           if (target) target.scrollIntoView({ behavior: 'smooth' });
           Haptics.lightTap();
         }}
       >
-        <div className="mouse-icon group-hover:border-primary/60 transition-colors scale-75 md:scale-100 flex items-center justify-center">
+        <div className="mouse-icon group-hover:border-primary/60 transition-colors flex items-center justify-center">
           <div className="mouse-wheel" />
         </div>
       </motion.div>

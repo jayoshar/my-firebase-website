@@ -19,6 +19,7 @@ export function Footer() {
   return (
     <footer id="legal" className="bg-[#050505] border-t border-white/5 pt-20 pb-12 relative overflow-hidden">
       <div className="section-container flex flex-col items-center gap-12">
+        {/* Kinetic Return to Apex Indicator */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
