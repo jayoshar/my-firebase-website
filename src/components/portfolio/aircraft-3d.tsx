@@ -87,8 +87,10 @@ export function Aircraft3D() {
 
       const colors = [];
       const spectrum = [
-        new THREE.Color(0x00f2ff), new THREE.Color(0x3B82F6),
-        new THREE.Color(0x8b5cf6), new THREE.Color(0xf43f5e),
+        new THREE.Color(0xf43f5e), // Rose/Red
+        new THREE.Color(0x8b5cf6), // Violet
+        new THREE.Color(0xd946ef), // Fuchsia
+        new THREE.Color(0xff7043), // Orange
       ];
       
       for (let i = 0; i < vertices.length; i += 3) {
