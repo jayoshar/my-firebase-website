@@ -43,7 +43,7 @@
     line-height: 1.2;
     overflow-x: hidden;
     width: 100%;
-    min-height: 100vh;
+    min-height: 100dvh;
     background-color: #050505;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;

@@ -120,7 +120,7 @@ export function AircraftDesegmentation() {
   const badgeRefs = useRef<(HTMLDivElement | null)[]>([]);
   const requestRef = useRef<number>(null);
   const sectionRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(sectionRef, { once: false, amount: 0.3 });
+  const isInView = useInView(sectionRef, { once: false, amount: 0.1 });
   
   const globalRotationRef = useRef<number>(0);
 
@@ -128,13 +128,18 @@ export function AircraftDesegmentation() {
     setMounted(true);
 
     const animate = () => {
-      const BASE_SPEED = 0.0018; // Slightly slower rotation for denser field
+      // PERFORMANCE OPTIMIZATION: Pause animation loop when section is not in view
+      if (!isInView) {
+        requestRef.current = requestAnimationFrame(animate);
+        return;
+      }
+
+      const BASE_SPEED = 0.0018; 
       globalRotationRef.current += BASE_SPEED;
 
       const screenWidth = typeof window !== 'undefined' ? window.innerWidth : 1200;
       const isMobile = screenWidth < 1024;
       
-      // ADAPTIVE ORBIT: Scale radius to prevent mobile overflow
       const distanceX = isMobile ? (screenWidth * 0.42) : 460;
       const distanceY = isMobile ? (screenWidth * 0.18) : 220;
 
@@ -143,7 +148,6 @@ export function AircraftDesegmentation() {
         const skill = SKILL_BADGES[index];
         if (!skill) return;
 
-        // VETERAN FIX: Hide half the badges on mobile to prevent clutter and maintain FPS
         if (isMobile && index % 2 !== 0) {
           badge.style.display = 'none';
           return;
@@ -152,7 +156,6 @@ export function AircraftDesegmentation() {
         }
 
         const angle = globalRotationRef.current + (skill.angleOffset * Math.PI) / 180;
-        
         const x = Math.cos(angle) * distanceX;
         const y = Math.sin(angle) * distanceY;
         const z = Math.sin(angle); 
@@ -161,7 +164,6 @@ export function AircraftDesegmentation() {
         const opacity = z > 0 ? 1 : 0.15; 
         const zIndex = z > 0 ? 30 : 1; 
 
-        // PERFORMANCE FIX: Strict translate3d for 90FPS hardware acceleration
         badge.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${isMobile ? scale * 0.65 : scale})`;
         badge.style.opacity = opacity.toString();
         badge.style.zIndex = zIndex.toString();
@@ -172,7 +174,7 @@ export function AircraftDesegmentation() {
 
     requestRef.current = requestAnimationFrame(animate);
     return () => { if (requestRef.current) cancelAnimationFrame(requestRef.current); };
-  }, []);
+  }, [isInView]);
 
   const handleSkillClick = (skill: typeof SKILL_BADGES[0]) => {
     Haptics.solidClick();

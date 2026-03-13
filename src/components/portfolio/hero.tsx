@@ -1,17 +1,14 @@
-
 "use client";
 
-import { motion, useMotionValue, useSpring, useTransform, AnimatePresence } from "framer-motion";
+import { motion, useMotionValue, useSpring, useTransform, AnimatePresence, useInView } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { Haptics } from "@/lib/haptics";
-import React, { useEffect, useState, useMemo } from "react";
+import React, { useEffect, useState, useMemo, useRef } from "react";
 
 /**
  * @fileOverview High-Fidelity "Holographic Synthesis" Hero Section.
- * Features: 
- * - Character-level kinetic assembly that re-triggers on scroll.
- * - Quantum Decoding Role Synthesizer with prismatic shimmer wipes.
+ * Optimizations: Tablet DVH support, Hydration Safety, GPU-Forced Synthesis.
  */
 
 const ROLES = [
@@ -27,6 +24,9 @@ export function Hero() {
   const [randomOffsets, setRandomOffsets] = useState<{ x: number; y: number; rotate: number }[]>([]);
   const [currentRoleIdx, setCurrentRoleIdx] = useState(0);
   
+  const sectionRef = useRef<HTMLElement>(null);
+  const isInView = useInView(sectionRef, { amount: 0.1, once: false });
+
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
@@ -37,13 +37,12 @@ export function Hero() {
   const rotateY = useTransform(springX, [-0.5, 0.5], ["-5deg", "5deg"]);
 
   const name = "JAY SHARMA";
-  
   const characters = useMemo(() => name.split(""), [name]);
 
   useEffect(() => {
     setIsMounted(true);
     
-    // Generate random offsets for the "Synthesis" effect
+    // Generate random offsets for the "Synthesis" effect safely on client
     const offsets = characters.map(() => ({
       x: Math.random() * 400 - 200, 
       y: Math.random() * 400 - 200,
@@ -51,7 +50,6 @@ export function Hero() {
     }));
     setRandomOffsets(offsets);
 
-    // Quantum Decoding Interval
     const roleInterval = setInterval(() => {
       setCurrentRoleIdx((prev) => (prev + 1) % ROLES.length);
     }, 3500);
@@ -76,6 +74,7 @@ export function Hero() {
 
   return (
     <section 
+      ref={sectionRef}
       id="home" 
       className="relative min-h-[100dvh] w-full flex items-center justify-center bg-[#070707] overflow-hidden px-6"
     >
@@ -92,8 +91,7 @@ export function Hero() {
         <div className="flex flex-col items-center gap-2 mb-6">
           <motion.span 
             initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false }}
+            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
             transition={{ duration: 1, delay: 0.2 }}
             className="font-mono text-[10px] tracking-[0.5em] text-white/30 uppercase inline-block px-8 pb-4"
           >
@@ -124,14 +122,19 @@ export function Hero() {
                           rotateZ: offset.rotate,
                           filter: "blur(40px)"
                         }}
-                        whileInView={isMounted ? { 
+                        animate={isMounted && isInView ? { 
                           opacity: 1, 
                           y: 0, 
                           x: 0, 
                           rotateZ: 0,
                           filter: "blur(0px)"
-                        } : {}}
-                        viewport={{ once: false, amount: 0.1 }}
+                        } : { 
+                          opacity: 0, 
+                          y: offset.y, 
+                          x: offset.x, 
+                          rotateZ: offset.rotate,
+                          filter: "blur(40px)" 
+                        }}
                         transition={{ 
                           duration: 1.8, 
                           delay: (globalIdx) * 0.05,
@@ -157,8 +160,7 @@ export function Hero() {
           {/* QUANTUM DECODING ROLE SYNTHESIZER */}
           <motion.div 
             initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: false }}
+            animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.95 }}
             transition={{ delay: 0.8, duration: 1.2 }}
             className="relative mt-10 overflow-hidden group min-h-[70px] flex items-center justify-center min-w-[320px] md:min-w-[500px]"
             style={{ transform: "translateZ(80px)" }}
@@ -205,8 +207,7 @@ export function Hero() {
 
         <motion.p 
           initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ delay: 1, duration: 1 }}
           className="text-white/40 text-sm md:text-xl font-light leading-relaxed max-w-[650px] mb-14 inline-block px-8 pb-4 tracking-tight"
           style={{ transform: "translateZ(30px)" }}
@@ -216,8 +217,7 @@ export function Hero() {
 
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ delay: 1.2, duration: 0.8 }}
           className="grid grid-cols-2 gap-4 w-full max-w-md pointer-events-auto"
           style={{ transform: "translateZ(100px)" }}
