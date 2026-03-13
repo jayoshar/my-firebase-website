@@ -13,7 +13,7 @@ export function Navbar() {
     { name: "Identity", href: "#identity" },
     { name: "Projects", href: "#projects" },
     { name: "Analyses", href: "#analyses" },
-    { name: "Skills", href: "#home" },
+    { name: "Skills", href: "#engineering" },
     { name: "Contact", href: "#contact" },
   ];
 
