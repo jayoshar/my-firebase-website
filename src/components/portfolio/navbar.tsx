@@ -31,7 +31,7 @@ export function Navbar() {
             href="#home"
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
-            className="text-[12px] font-headline font-black tracking-[0.5em] text-white hover:text-primary transition-colors cursor-pointer uppercase inline-block pr-8 pb-4"
+            className="text-[12px] font-headline font-black tracking-[0.5em] text-white hover:text-primary transition-colors cursor-pointer uppercase inline-block pr-4 pb-4"
             onClick={handleLinkClick}
             aria-label="Home"
           >

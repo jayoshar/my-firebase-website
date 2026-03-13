@@ -39,7 +39,7 @@ function ScrambleName({ text }: { text: string }) {
       );
 
       if (iteration < text.length) {
-        iteration += 0.35; // Fine-tuned for butter-smooth cadence
+        iteration += 0.35; 
         animationRef.current = requestAnimationFrame(animate);
       }
     };

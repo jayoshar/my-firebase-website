@@ -51,6 +51,7 @@ export function Aircraft3D() {
       precision: 'highp'
     });
     renderer.setSize(containerRef.current.clientWidth, containerRef.current.clientHeight);
+    // VETERAN FIX: Cap pixel ratio for high-perf retina efficiency
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     
     containerRef.current.appendChild(renderer.domElement);
@@ -198,7 +199,7 @@ export function Aircraft3D() {
           }
         }
 
-        // Extremely fluent lerp factors
+        // Industry standard fluent lerp factors for zero-lag interaction
         aircraftRef.current.rotation.x = THREE.MathUtils.lerp(aircraftRef.current.rotation.x, baseRotX, 0.12);
         const lerpSpeed = isRollingRef.current ? 1 : 0.08;
         aircraftRef.current.rotation.y = THREE.MathUtils.lerp(aircraftRef.current.rotation.y, targetRotY, lerpSpeed);
@@ -218,6 +219,7 @@ export function Aircraft3D() {
       if (clickTimeoutRef.current) clearTimeout(clickTimeoutRef.current);
       if (requestRef.current) cancelAnimationFrame(requestRef.current);
       
+      // MEMORY DISPOSAL: Prevent critical leaks
       f22Geom.dispose();
       lineMaterial.dispose();
       meshMaterial.dispose();

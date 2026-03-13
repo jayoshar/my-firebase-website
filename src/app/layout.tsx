@@ -33,7 +33,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}>
-      <body className="font-body antialiased bg-[#050505] text-foreground">
+      <body className="font-body antialiased bg-[#050505] text-white selection:bg-primary selection:text-white">
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
