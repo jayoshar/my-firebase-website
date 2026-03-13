@@ -136,9 +136,6 @@ export function Aircraft3D() {
       rollDurationRef.current = duration;
       rollRotationsRef.current = rotations;
       rollStartRotYRef.current = aircraftRef.current.rotation.y;
-      window.dispatchEvent(new CustomEvent('aircraft-roll', { 
-        detail: { duration: duration, multiplier: multiplier } 
-      }));
     };
 
     const handleMouseClick = () => {
@@ -200,8 +197,8 @@ export function Aircraft3D() {
         }
 
         // Industry standard fluent lerp factors for zero-lag interaction
-        aircraftRef.current.rotation.x = THREE.MathUtils.lerp(aircraftRef.current.rotation.x, baseRotX, 0.12);
-        const lerpSpeed = isRollingRef.current ? 1 : 0.08;
+        aircraftRef.current.rotation.x = THREE.MathUtils.lerp(aircraftRef.current.rotation.x, baseRotX, 0.08);
+        const lerpSpeed = isRollingRef.current ? 1 : 0.05;
         aircraftRef.current.rotation.y = THREE.MathUtils.lerp(aircraftRef.current.rotation.y, targetRotY, lerpSpeed);
       }
 
@@ -219,7 +216,6 @@ export function Aircraft3D() {
       if (clickTimeoutRef.current) clearTimeout(clickTimeoutRef.current);
       if (requestRef.current) cancelAnimationFrame(requestRef.current);
       
-      // MEMORY DISPOSAL: Prevent critical leaks
       f22Geom.dispose();
       lineMaterial.dispose();
       meshMaterial.dispose();
