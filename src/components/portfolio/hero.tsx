@@ -11,7 +11,7 @@ import React, { useEffect, useState, useMemo } from "react";
  * @fileOverview High-Fidelity "Holographic Synthesis" Hero Section.
  * Features: 
  * - Character-level kinetic assembly that re-triggers on scroll.
- * - Dynamic Role Synthesizer that cycles through technical personas.
+ * - Quantum Decoding Role Synthesizer with prismatic shimmer wipes.
  */
 
 const ROLES = [
@@ -38,24 +38,23 @@ export function Hero() {
 
   const name = "JAY SHARMA";
   
-  // Create a flat array of characters to pre-calculate offsets
   const characters = useMemo(() => name.split(""), [name]);
 
   useEffect(() => {
     setIsMounted(true);
     
-    // Generate random offsets only on the client to avoid hydration mismatch
+    // Generate random offsets for the "Synthesis" effect
     const offsets = characters.map(() => ({
-      x: Math.random() * 300 - 150, // Dramatic scattered spread
-      y: Math.random() * 300 - 150,
+      x: Math.random() * 400 - 200, 
+      y: Math.random() * 400 - 200,
       rotate: Math.random() * 360 - 180,
     }));
     setRandomOffsets(offsets);
 
-    // Role rotation interval
+    // Quantum Decoding Interval
     const roleInterval = setInterval(() => {
       setCurrentRoleIdx((prev) => (prev + 1) % ROLES.length);
-    }, 3000);
+    }, 3500);
 
     const handleMouseMove = (e: MouseEvent) => {
       const { clientX, clientY } = e;
@@ -106,7 +105,6 @@ export function Hero() {
             style={{ transform: "translateZ(50px)" }}
           >
             {name.split(" ").map((word, wordIdx) => {
-              // Calculate the starting index for characters in this word
               const previousWords = name.split(" ").slice(0, wordIdx).join(" ");
               const charStartIndex = wordIdx === 0 ? 0 : previousWords.length + 1;
 
@@ -124,7 +122,7 @@ export function Hero() {
                           y: offset.y, 
                           x: offset.x, 
                           rotateZ: offset.rotate,
-                          filter: "blur(30px)"
+                          filter: "blur(40px)"
                         }}
                         whileInView={isMounted ? { 
                           opacity: 1, 
@@ -135,12 +133,12 @@ export function Hero() {
                         } : {}}
                         viewport={{ once: false, amount: 0.1 }}
                         transition={{ 
-                          duration: 1.5, 
-                          delay: (globalIdx) * 0.04,
+                          duration: 1.8, 
+                          delay: (globalIdx) * 0.05,
                           ease: [0.22, 1, 0.36, 1] 
                         }}
                         whileHover={{ 
-                          scale: 1.2,
+                          scale: 1.25,
                           color: "hsl(var(--primary))",
                           transition: { duration: 0.2 }
                         }}
@@ -156,43 +154,49 @@ export function Hero() {
             })}
           </h1>
 
+          {/* QUANTUM DECODING ROLE SYNTHESIZER */}
           <motion.div 
-            initial={{ opacity: 0, scale: 0.9 }}
+            initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: false }}
             transition={{ delay: 0.8, duration: 1.2 }}
-            className="relative mt-8 overflow-hidden group min-h-[60px] flex items-center justify-center"
+            className="relative mt-10 overflow-hidden group min-h-[70px] flex items-center justify-center min-w-[320px] md:min-w-[500px]"
             style={{ transform: "translateZ(80px)" }}
           >
-            <div className="relative z-10 w-full text-center">
-              <AnimatePresence mode="wait">
-                <motion.span 
-                  key={currentRoleIdx}
-                  initial={{ opacity: 0, y: 15, filter: "blur(10px)" }}
-                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                  exit={{ opacity: 0, y: -15, filter: "blur(10px)" }}
-                  transition={{ 
-                    duration: 0.8, 
-                    ease: [0.22, 1, 0.36, 1] 
-                  }}
-                  className="text-primary font-mono text-base md:text-3xl font-black tracking-[0.3em] uppercase inline-block px-8 pb-4"
-                >
-                  {ROLES[currentRoleIdx]}
-                </motion.span>
-              </AnimatePresence>
-            </div>
+            <AnimatePresence mode="wait">
+              <motion.div 
+                key={currentRoleIdx}
+                className="relative z-10 flex flex-wrap justify-center gap-1"
+              >
+                {ROLES[currentRoleIdx].split("").map((char, i) => (
+                  <motion.span
+                    key={`${currentRoleIdx}-${i}`}
+                    initial={{ opacity: 0, y: 20, filter: "blur(10px)" }}
+                    animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                    exit={{ opacity: 0, y: -20, filter: "blur(10px)" }}
+                    transition={{ 
+                      duration: 0.6, 
+                      delay: i * 0.02,
+                      ease: [0.22, 1, 0.36, 1] 
+                    }}
+                    className="text-primary font-mono text-base md:text-3xl font-black tracking-[0.2em] uppercase inline-block px-1 pb-4"
+                  >
+                    {char === " " ? "\u00A0" : char}
+                  </motion.span>
+                ))}
+              </motion.div>
+            </AnimatePresence>
             
+            {/* PRISMATIC SHIMMER WIPE */}
             <motion.div 
-              animate={{ 
-                left: ["-100%", "200%"] 
-              }}
+              key={`shimmer-${currentRoleIdx}`}
+              initial={{ left: "-100%" }}
+              animate={{ left: "200%" }}
               transition={{ 
-                duration: 3, 
-                repeat: Infinity, 
-                ease: "linear",
-                repeatDelay: 2
+                duration: 2.2, 
+                ease: [0.22, 1, 0.36, 1]
               }}
-              className="absolute top-0 bottom-0 w-20 bg-gradient-to-r from-transparent via-primary/30 to-transparent skew-x-[30deg] z-20 pointer-events-none"
+              className="absolute top-0 bottom-0 w-32 bg-gradient-to-r from-transparent via-primary/40 to-transparent skew-x-[35deg] z-20 pointer-events-none"
             />
 
             <div className="absolute inset-0 bg-primary/5 blur-3xl -z-10 group-hover:bg-primary/10 transition-colors" />
