@@ -83,11 +83,6 @@ export function Hero() {
           </Button>
         </motion.div>
       </div>
-
-      {/* Robust Center-Aligned Scroll Indicator */}
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 pointer-events-none opacity-20 flex flex-col items-center">
-        <div className="w-[1px] h-12 bg-gradient-to-b from-white to-transparent" />
-      </div>
     </section>
   );
 }
