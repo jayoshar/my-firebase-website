@@ -1,0 +1,59 @@
+/**
+ * FIRESTORE SECURITY RULES
+ * 
+ * CORE PHILOSOPHY:
+ * This ruleset implements a "Secure Drop Box" pattern for a portfolio contact form. It allows users 
+ * (both authenticated and anonymous) to submit contact messages while strictly preventing any 
+ * client-side reading, modification, or deletion of submitted data.
+ * 
+ * DATA STRUCTURE:
+ * All contact form submissions are stored in a flat, top-level collection:
+ * /contactMessages/{contactMessageId}
+ * 
+ * KEY SECURITY DECISIONS:
+ * 1. Submission-Only Access: Only 'create' operations are permitted for clients. This ensures that 
+ *    once a message is sent, it cannot be intercepted or altered by other users or the sender.
+ * 2. Backend Processing: Reading and processing (e.g., sending emails via Gmail) are intended to 
+ *    be handled by a privileged backend environment (Cloud Functions), thus client-side 'get' and 
+ *    'list' operations are completely disabled.
+ * 3. Verified Identity: While the form is "public," the rules require the user to be at least 
+ *    anonymously authenticated to mitigate automated spam.
+ * 4. Relational Integrity: On creation, the rules enforce that the internal 'id' field matches 
+ *    the Firestore document ID to maintain path consistency.
+ * 
+ * DENORMALIZATION FOR AUTHORIZATION:
+ * No complex denormalization is required for this model as the security posture is "write-only" 
+ * for the client and does not rely on cross-document lookups.
+ */
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * GLOBAL HELPER FUNCTIONS
+     */
+
+    /** @description Checks if the request is from a signed-in user (authenticated or anonymous). */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /**
+     * COLLECTION: contactMessages
+     * @description Represents messages submitted through the portfolio contact form.
+     * @path /contactMessages/{contactMessageId}
+     * @allow (create) if the user is signed in and the document ID matches the internal data ID.
+     * @deny (get, list, update, delete) to prevent any client-side access or tampering after submission.
+     * @principle Submission-only access with path-to-data consistency.
+     */
+    match /contactMessages/{contactMessageId} {
+      allow create: if isSignedIn() && request.resource.data.id == contactMessageId;
+      allow get: if false;
+      allow list: if false;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+  }
+}

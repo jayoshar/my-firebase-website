@@ -1,0 +1,68 @@
+{
+  "entities": {
+    "ContactMessage": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ContactMessage",
+      "type": "object",
+      "description": "Represents a message submitted through the portfolio's contact form, intended to be delivered to the portfolio owner's email.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the ContactMessage entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the person submitting the contact form."
+        },
+        "email": {
+          "type": "string",
+          "description": "The email address of the person submitting the contact form.",
+          "format": "email"
+        },
+        "message": {
+          "type": "string",
+          "description": "The content of the message submitted through the contact form."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the contact message was submitted.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "email",
+        "message",
+        "createdAt"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/contactMessages/{contactMessageId}",
+        "definition": {
+          "entityName": "ContactMessage",
+          "schema": {
+            "$ref": "#/backend/entities/ContactMessage"
+          },
+          "description": "Represents a message submitted through the portfolio's contact form. Documents in this collection are created by anonymous or authenticated users and are intended for processing by a Cloud Function for email delivery. No special authorization fields are denormalized as the primary operation is creation, and subsequent processing is handled by a trusted backend service.",
+          "params": [
+            {
+              "name": "contactMessageId",
+              "description": "The unique identifier for a specific contact message."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The recommended Firestore structure for the 'ContactMessage' entity is a single top-level collection named `/contactMessages`. Each document within this collection will represent a single contact form submission. This design adheres to the core design principles by ensuring Authorization Independence, clarity, and homogeneous security posture.\n\n**Authorization Independence:** The `ContactMessage` entity is inherently independent. Its access requirements do not depend on any parent document's attributes. Each message stands alone, containing all necessary fields (`name`, `email`, `message`, `createdAt`) within itself. There is no hierarchical dependency, thus eliminating the need for `get()` calls in security rules. A user simply creates a message; there are no complex ownership or membership checks for the creation operation.\n\n**QAPs (Queries as Authorization Primitives):** The `/contactMessages` collection is designed for simple security rules. The primary operation is `create`, allowing any user (authenticated or unauthenticated) to submit a message. Since the user request explicitly states messages should 'directly come to my gmail inbox', it implies that a backend process (like a Cloud Function) will be responsible for reading and processing these messages, not direct client-side reads or lists by the portfolio owner. This model inherently supports QAPs by segregating data access: client-side users can only create, while a trusted backend service can read and process. If a client-side dashboard for the portfolio owner were to be implemented later, a simple `list` rule could be applied, potentially checking `request.auth.uid` against a predefined owner ID or a dedicated `/roles_admin/{uid}` collection. However, for the current scope, direct client-side listing is not a requirement, simplifying the rules further.\n\n**Structural Segregation:** All documents in the `/contactMessages` collection share the exact same security requirements: anyone can create them. This maintains a homogeneous security posture, making rules straightforward and easy to debug. There's no mixing of public/private data or different access levels within this single collection."
+  }
+}
