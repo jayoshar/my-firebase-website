@@ -55,7 +55,7 @@ export function Navbar() {
             <div className="hidden lg:flex items-center gap-3 px-5 py-2 rounded-none border border-primary/20 bg-primary/[0.05] backdrop-blur-xl ml-4 group transition-all hover:bg-primary/[0.08] hover:border-primary/40">
               <div className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse shadow-[0_0_15px_rgba(59,130,246,1)]" />
               <span className="font-mono text-primary inline-block uppercase text-[8px] whitespace-nowrap">
-                System_Active
+                Live Feed
               </span>
             </div>
           </div>
