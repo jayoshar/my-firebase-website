@@ -2,6 +2,11 @@
 
 import { motion } from "framer-motion";
 
+/**
+ * @fileOverview Identity Profile section with high-fidelity typographic stabilization.
+ * Ensures zero clipping for high-slant glyphs like 'N' and 'Y'.
+ */
+
 export function IdentityProfile() {
   return (
     <section id="identity" className="section-padding bg-[#050505] relative overflow-hidden border-y border-white/[0.03]">
@@ -19,7 +24,7 @@ export function IdentityProfile() {
             </p>
             <h2 className="h2-section">
               <span className="inline-block px-8 pb-4">ANALYTICAL</span> <br />
-              <span className="text-spectrum">PRECISION</span>.
+              <span className="text-spectrum px-8 pb-4">PRECISION</span>.
             </h2>
           </motion.div>
 
@@ -31,15 +36,15 @@ export function IdentityProfile() {
             className="max-w-4xl"
           >
             <p className="text-2xl md:text-5xl font-light text-white/90 leading-[1.2] tracking-tight">
-              Turning{" "}
-              <span className="text-spectrum">
+              <span className="inline-block px-8 pb-4">Turning</span>{" "}
+              <span className="text-spectrum px-8 pb-4">
                 complexity
               </span>{" "}
-              into{" "}
-              <span className="text-spectrum">
+              <span className="inline-block px-8 pb-4">into</span>{" "}
+              <span className="text-spectrum px-8 pb-4">
                 clarity
               </span>{" "}
-              through rigorous statistical modeling and editorial precision.
+              <span className="inline-block px-8 pb-4">through rigorous statistical modeling and editorial precision.</span>
             </p>
           </motion.div>
         </div>

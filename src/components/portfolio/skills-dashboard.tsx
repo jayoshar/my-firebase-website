@@ -5,6 +5,10 @@ import { Database, Cpu, BarChart2 } from "lucide-react";
 import { InteractiveCard } from "./interactive-card";
 import { Haptics } from "@/lib/haptics";
 
+/**
+ * @fileOverview High-fidelity Skills Dashboard with typographic stabilization.
+ */
+
 const CATEGORIES = [
   {
     name: "Data Manipulation",
@@ -61,11 +65,13 @@ export function SkillsDashboard() {
                     <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary border border-primary/20">
                       <cat.icon className="h-5 w-5" />
                     </div>
-                    <h3 className="text-xl font-bold uppercase tracking-tight text-white">{cat.name}</h3>
+                    <h3 className="text-xl font-bold uppercase tracking-tight text-white">
+                      <span className="inline-block px-4 pb-2">{cat.name}</span>
+                    </h3>
                   </div>
 
                   <p className="text-white/40 text-sm font-light leading-relaxed">
-                    {cat.desc}
+                    <span className="inline-block px-4 pb-2">{cat.desc}</span>
                   </p>
                   
                   <div className="flex flex-wrap gap-2 pt-2">
