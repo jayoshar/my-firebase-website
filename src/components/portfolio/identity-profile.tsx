@@ -36,15 +36,15 @@ export function IdentityProfile() {
             className="max-w-4xl"
           >
             <p className="text-2xl md:text-5xl font-light text-white/90 leading-[1.2] tracking-tight">
-              <span className="inline-block px-8 pb-4">Turning</span>{" "}
-              <span className="text-spectrum px-8 pb-4">
+              <span className="inline-block px-2 pb-4">Turning</span>{" "}
+              <span className="text-spectrum px-2 pb-4">
                 complexity
               </span>{" "}
-              <span className="inline-block px-8 pb-4">into</span>{" "}
-              <span className="text-spectrum px-8 pb-4">
+              <span className="inline-block px-2 pb-4">into</span>{" "}
+              <span className="text-spectrum px-2 pb-4">
                 clarity
               </span>{" "}
-              <span className="inline-block px-8 pb-4">through rigorous statistical modeling and editorial precision.</span>
+              <span className="inline-block px-2 pb-4">through rigorous statistical modeling and editorial precision.</span>
             </p>
           </motion.div>
         </div>
