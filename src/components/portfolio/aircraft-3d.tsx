@@ -6,6 +6,7 @@ import * as THREE from 'three';
 /**
  * @fileOverview High-fidelity Realistic Holographic Spectrum F-22 Raptor.
  * Color Theme: Cybernetic Cobalt (Electric Blue, Cyan, Deep Violet).
+ * Optimized for rhythmic rotation and zero-jitter performance.
  */
 
 export function Aircraft3D() {
@@ -16,18 +17,13 @@ export function Aircraft3D() {
   const aircraftRef = useRef<THREE.Group | null>(null);
   const requestRef = useRef<number>(null);
 
-  // Interaction State
-  const clickCountRef = useRef(0);
-  const lastClickTimeRef = useRef(0);
-  const rollRotationsRef = useRef(1);
-  const clickTimeoutRef = useRef<NodeJS.Timeout | null>(null);
-  
-  // Kinetic Locking & Persistence State
-  const isRollingRef = useRef(false);
-  const rollStartTimeRef = useRef(0);
-  const rollDurationRef = useRef(950);
-  const rollStartRotYRef = useRef(0);
-  const persistentRotationOffsetRef = useRef(0); 
+  // Kinetic State - Target-based rotation for rhythmic landing
+  const isSpinningRef = useRef(false);
+  const spinStartTimeRef = useRef(0);
+  const spinDurationRef = useRef(1200); // 1.2s for a full satisfying roll
+  const currentRotationRef = useRef(0);
+  const targetRotationRef = useRef(0);
+  const lastBaseRotationRef = useRef(0);
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -52,9 +48,9 @@ export function Aircraft3D() {
     });
     renderer.setSize(containerRef.current.clientWidth, containerRef.current.clientHeight);
     
-    // VETERAN FIX: Cap pixel ratio for mobile performance and battery efficiency
-    const isMobile = window.innerWidth < 768;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1.5 : 2));
+    // Performance Lock: Cap pixel ratio for fluid 90FPS+ experience
+    const dpr = typeof window !== 'undefined' ? window.devicePixelRatio : 1;
+    renderer.setPixelRatio(Math.min(dpr, 2));
     
     containerRef.current.appendChild(renderer.domElement);
     rendererRef.current = renderer;
@@ -87,10 +83,10 @@ export function Aircraft3D() {
 
       const colors = [];
       const spectrum = [
-        new THREE.Color(0x3b82f6), // Blue
+        new THREE.Color(0x3b82f6), // Cobalt Blue
         new THREE.Color(0x06b6d4), // Cyan
         new THREE.Color(0x8b5cf6), // Violet
-        new THREE.Color(0x1e3a8a), // Deep Blue
+        new THREE.Color(0x1e3a8a), // Deep Space
       ];
       
       for (let i = 0; i < vertices.length; i += 3) {
@@ -133,38 +129,11 @@ export function Aircraft3D() {
     };
     window.addEventListener('mousemove', handleMouseMove);
 
-    const startRoll = (rotations: number, duration: number) => {
-      if (!aircraftRef.current) return;
-      isRollingRef.current = true;
-      rollStartTimeRef.current = performance.now();
-      rollDurationRef.current = duration;
-      rollRotationsRef.current = rotations;
-      rollStartRotYRef.current = aircraftRef.current.rotation.y;
-    };
-
     const handleMouseClick = () => {
-      const now = performance.now();
-      const timeDiff = now - lastClickTimeRef.current;
-      
-      if (clickTimeoutRef.current) clearTimeout(clickTimeoutRef.current);
-
-      if (timeDiff < 400) clickCountRef.current++;
-      else clickCountRef.current = 1;
-      lastClickTimeRef.current = now;
-
-      if (clickCountRef.current === 3) {
-        startRoll(15, 4500);
-        clickCountRef.current = 0;
-      } else {
-        clickTimeoutRef.current = setTimeout(() => {
-          if (clickCountRef.current === 1 && !isRollingRef.current) {
-            startRoll(1, 950);
-          } else if (clickCountRef.current === 2 && !isRollingRef.current) {
-            startRoll(2, 1800);
-          }
-          clickCountRef.current = 0;
-        }, 250);
-      }
+      if (isSpinningRef.current) return; // Maintain rhythm: one spin at a time
+      isSpinningRef.current = true;
+      spinStartTimeRef.current = performance.now();
+      targetRotationRef.current += Math.PI * 2; // Always a full 360 rhythmic rotation
     };
     
     containerRef.current.addEventListener('click', handleMouseClick);
@@ -174,36 +143,37 @@ export function Aircraft3D() {
       const elapsedTime = clock.getElapsedTime();
       
       if (aircraftRef.current) {
-        // High-precision floating motion
-        aircraftRef.current.position.y = Math.sin(elapsedTime * 1.5) * 0.25;
-        aircraftRef.current.rotation.z = Math.sin(elapsedTime * 1.1) * 0.04;
+        // Subtle rhythmic floating
+        aircraftRef.current.position.y = Math.sin(elapsedTime * 1.5) * 0.2;
+        aircraftRef.current.rotation.z = Math.sin(elapsedTime * 1.1) * 0.03;
 
+        // Base hover rotation tracking
         const baseRotX = -Math.PI * 0.05 + (mouseY * 0.4);
-        const baseRotY = persistentRotationOffsetRef.current + (mouseX * 0.6);
-        let targetRotY = baseRotY;
-
-        if (isRollingRef.current) {
-          const elapsedRoll = time - rollStartTimeRef.current;
-          const progress = Math.min(elapsedRoll / rollDurationRef.current, 1);
+        const baseRotY = mouseX * 0.6;
+        
+        if (isSpinningRef.current) {
+          const elapsedSpin = time - spinStartTimeRef.current;
+          const progress = Math.min(elapsedSpin / spinDurationRef.current, 1);
           
-          // Smooth quintic in-out easing for "butter" feel
-          const p = progress < 0.5 
+          // Smooth rhythmic quintic easing for perfect landing
+          const easedProgress = progress < 0.5 
             ? 16 * Math.pow(progress, 5) 
             : 1 - Math.pow(-2 * progress + 2, 5) / 2;
 
-          targetRotY = rollStartRotYRef.current + (p * Math.PI * 2 * rollRotationsRef.current);
-          
+          // Interpolate only the spin component
+          const currentSpin = lastBaseRotationRef.current + (easedProgress * (targetRotationRef.current - lastBaseRotationRef.current));
+          aircraftRef.current.rotation.y = currentSpin + baseRotY;
+
           if (progress >= 1) {
-            isRollingRef.current = false;
-            persistentRotationOffsetRef.current += Math.PI * 2 * rollRotationsRef.current;
-            rollRotationsRef.current = 1;
+            isSpinningRef.current = false;
+            lastBaseRotationRef.current = targetRotationRef.current;
           }
+        } else {
+          // Normal state: lerp base rotation for zero jitter
+          aircraftRef.current.rotation.y = THREE.MathUtils.lerp(aircraftRef.current.rotation.y, lastBaseRotationRef.current + baseRotY, 0.08);
         }
 
-        // Industry standard fluent lerp factors for zero-lag interaction
         aircraftRef.current.rotation.x = THREE.MathUtils.lerp(aircraftRef.current.rotation.x, baseRotX, 0.08);
-        const lerpSpeed = isRollingRef.current ? 1 : 0.05;
-        aircraftRef.current.rotation.y = THREE.MathUtils.lerp(aircraftRef.current.rotation.y, targetRotY, lerpSpeed);
       }
 
       if (rendererRef.current && sceneRef.current && cameraRef.current) {
@@ -217,7 +187,6 @@ export function Aircraft3D() {
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('mousemove', handleMouseMove);
       if (containerRef.current) containerRef.current.removeEventListener('click', handleMouseClick);
-      if (clickTimeoutRef.current) clearTimeout(clickTimeoutRef.current);
       if (requestRef.current) cancelAnimationFrame(requestRef.current);
       
       f22Geom.dispose();
@@ -234,13 +203,12 @@ export function Aircraft3D() {
   return (
     <div 
       className="relative w-full h-full flex items-center justify-center will-change-transform"
-      aria-label="Interactive 3D Stealth Aircraft symbolizing precision engineering"
-      role="img"
+      aria-label="Rhythmic 3D Interactive Aircraft"
     >
       <div ref={containerRef} className="w-full h-full cursor-pointer pointer-events-auto" />
       <div className="absolute inset-0 pointer-events-none border border-primary/5 rounded-[12px]">
         <div className="absolute top-4 left-4 font-mono text-[8px] md:text-[9px] text-primary/60 uppercase tracking-[0.3em]">
-          CORESYS_V5: NEURAL_WAVE_ACTIVE
+          AVIONICS_SYNC: RYTHMIC_V4
         </div>
       </div>
     </div>
