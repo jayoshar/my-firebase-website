@@ -34,22 +34,22 @@ export function InteractiveDemo() {
             <div className="space-y-4">
               <div className="flex items-center gap-3 text-primary">
                 <Activity className="h-4 w-4" />
-                <span className="text-[10px] font-heading font-bold tracking-[0.3em] uppercase">DYNAMIC ANALYTICS</span>
+                <span className="text-[10px] font-mono font-bold tracking-[0.3em] uppercase">DYNAMIC ANALYTICS</span>
               </div>
-              <h2 className="text-4xl md:text-6xl font-heading font-bold tracking-tighter leading-[1.2]">
-                DATA <br /><span className="text-spectrum italic inline-block px-8 pb-4">DYNAMICS</span>
+              <h2 className="h2-section">
+                <span className="inline-block px-8 pb-4">DATA</span> <br /><span className="text-spectrum italic font-light inline-block px-8 pb-4">DYNAMICS</span>
               </h2>
-              <p className="text-muted-foreground font-light leading-[1.2] text-lg max-w-sm">
+              <p className="text-white/40 font-light leading-[1.2] text-lg max-w-sm px-8">
                 High-fidelity volatility modeling. This dashboard demonstrates the bridge between raw telemetry and strategic awareness.
               </p>
             </div>
             
-            <div className="flex gap-2 p-1 bg-background luxury-glass w-fit border border-foreground/5 shadow-xl">
+            <div className="flex gap-2 p-1 bg-background liquid-glass w-fit border border-foreground/5 shadow-xl ml-8">
               <Button 
                 onClick={() => setChartType('bar')}
                 variant={chartType === 'bar' ? 'default' : 'ghost'}
                 size="sm"
-                className="font-heading text-[10px] tracking-[0.2em]"
+                className="font-mono text-[10px] tracking-[0.2em]"
               >
                 DISTRIBUTION
               </Button>
@@ -57,7 +57,7 @@ export function InteractiveDemo() {
                 onClick={() => setChartType('area')}
                 variant={chartType === 'area' ? 'default' : 'ghost'}
                 size="sm"
-                className="font-heading text-[10px] tracking-[0.2em]"
+                className="font-mono text-[10px] tracking-[0.2em]"
               >
                 TRENDLINE
               </Button>
@@ -69,7 +69,7 @@ export function InteractiveDemo() {
             whileInView={{ opacity: 1, scale: 1, y: 0, filter: "blur(0px)" }}
             viewport={{ once: false, amount: 0.3 }}
             transition={{ delay: 0.2, duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-7 luxury-glass p-8 md:p-12 h-[450px] relative overflow-hidden group border border-foreground/10 bg-background/40 shadow-2xl backdrop-blur-3xl"
+            className="lg:col-span-7 liquid-glass p-8 md:p-12 h-[450px] relative overflow-hidden group border border-foreground/10 bg-background/40 shadow-2xl backdrop-blur-3xl"
           >
             <div className="absolute inset-0 bg-[linear-gradient(to_right,#8881_1px,transparent_1px),linear-gradient(to_bottom,#8881_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none opacity-20" />
             
@@ -92,7 +92,7 @@ export function InteractiveDemo() {
                         content={({ active, payload }) => {
                           if (active && payload && payload.length) {
                             return (
-                              <div className="bg-background border border-foreground/10 p-4 shadow-2xl rounded-[8px] font-heading text-[10px]">
+                              <div className="bg-background border border-foreground/10 p-4 shadow-2xl rounded-[8px] font-mono text-[10px]">
                                 <p className="text-primary mb-1 tracking-widest">{payload[0].payload.name}</p>
                                 <p className="text-2xl font-black tracking-tighter">{payload[0].value}</p>
                               </div>
@@ -126,7 +126,7 @@ export function InteractiveDemo() {
                         content={({ active, payload }) => {
                           if (active && payload && payload.length) {
                             return (
-                              <div className="bg-background border border-foreground/10 p-4 shadow-2xl rounded-[8px] font-heading text-[10px]">
+                              <div className="bg-background border border-foreground/10 p-4 shadow-2xl rounded-[8px] font-mono text-[10px]">
                                 <p className="text-primary mb-1 tracking-widest">{payload[0].payload.name}</p>
                                 <p className="text-2xl font-black tracking-tighter">{payload[0].value}</p>
                               </div>

@@ -195,7 +195,7 @@ export function AircraftDesegmentation() {
             Stealth Analytics // Technical_Desegmentation
           </div>
           <h2 className="h2-section text-center">
-            <span className="inline-block px-4 md:px-8 pb-4">STEALTH</span> <br /><span className="text-spectrum italic font-light inline-block px-4 md:px-8 pb-4">ANALYTICS</span>
+            <span className="inline-block px-8 pb-4">STEALTH</span> <br /><span className="text-spectrum italic font-light inline-block px-8 pb-4">ANALYTICS</span>
           </h2>
           <p className="text-white/40 max-w-2xl mx-auto text-sm md:text-lg font-light leading-relaxed text-center px-4">
             Technical competencies orbit the core analytical field. Click any node to initiate a deep-dive data extraction.
@@ -262,7 +262,7 @@ export function AircraftDesegmentation() {
           </DialogHeader>
           
           <div className="pt-6 space-y-4">
-            <p className="font-mono text-[9px] text-primary/40 tracking-[0.3em] uppercase px-4 md:px-8 pb-4">Core Competencies</p>
+            <p className="font-mono text-[9px] text-primary/40 tracking-[0.3em] uppercase px-8 pb-4">Core Competencies</p>
             <div className="grid gap-2">
               {selectedSkill?.details.map((detail, idx) => (
                 <div 

@@ -86,13 +86,13 @@ export function StrategicOutput() {
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
           className="mb-12 space-y-6 emerging-section"
         >
-          <p className="tech-label inline-block px-4 md:px-8 pb-4">
+          <p className="tech-label inline-block px-8 pb-4">
             STRATEGIC_OUTPUT // CASE_STUDIES
           </p>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <h2 className="h2-section">
-              <span className="inline-block px-4 md:px-8 pb-4">SELECTED</span> <br />
-              <span className="text-spectrum italic font-light inline-block px-4 md:px-8 pb-4">ANALYSES</span>
+              <span className="inline-block px-8 pb-4">SELECTED</span> <br />
+              <span className="text-spectrum italic font-light inline-block px-8 pb-4">ANALYSES</span>
             </h2>
 
             <div className="flex items-center gap-4">

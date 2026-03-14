@@ -44,7 +44,7 @@ export function SkillsDashboard() {
           <p className="tech-label inline-block px-8 pb-4">Core Stack</p>
           <h2 className="h2-section">
             <span className="inline-block px-8 pb-4">The Foundation:</span> <br />
-            <span className="text-spectrum inline-block px-8 pb-4 italic font-light">Analytical Precision</span>
+            <span className="text-spectrum italic font-light inline-block px-8 pb-4">Analytical Precision</span>
           </h2>
         </motion.div>
 

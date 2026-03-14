@@ -94,7 +94,7 @@
 
   /* High-Precision Typographic Stabilization */
   .text-spectrum {
-    @apply inline-block bg-clip-text text-transparent bg-gradient-to-r from-[#3b82f6] via-[#06b6d4] via-[#8b5cf6] to-[#3b82f6] italic;
+    @apply inline-block bg-clip-text text-transparent bg-gradient-to-r from-[#3b82f6] via-[#06b6d4] via-[#8b5cf6] to-[#3b82f6];
     background-size: 200% auto;
     animation: text-shine 5s linear infinite;
   }
@@ -104,9 +104,9 @@
   }
 
   .h2-section {
-    @apply text-[clamp(2.5rem,8vw,5rem)] font-black uppercase text-white inline-block px-8 pb-4;
-    line-height: 1;
-    letter-spacing: -0.04em;
+    @apply font-headline text-[clamp(2.2rem,7vw,4.5rem)] font-black uppercase text-white;
+    line-height: 0.9;
+    letter-spacing: -0.05em;
   }
 
   .tech-label {
