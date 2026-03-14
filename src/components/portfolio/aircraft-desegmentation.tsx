@@ -27,6 +27,11 @@ import {
 } from "lucide-react";
 import { Aircraft3D } from "./aircraft-3d";
 
+/**
+ * @fileOverview Technical Desegmentation section.
+ * Standardized layout: section-padding (80px), section-container (1200px).
+ */
+
 const SKILL_BADGES = [
   { 
     name: "Python", 
@@ -128,7 +133,6 @@ export function AircraftDesegmentation() {
     setMounted(true);
 
     const animate = () => {
-      // PERFORMANCE OPTIMIZATION: Pause animation loop when section is not in view
       if (!isInView) {
         requestRef.current = requestAnimationFrame(animate);
         return;
@@ -207,7 +211,7 @@ export function AircraftDesegmentation() {
           whileInView={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
           viewport={{ once: false, amount: 0.3 }}
           transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
-          className="relative aspect-square lg:aspect-[16/7] w-full overflow-hidden flex items-center justify-center p-4 md:p-8 will-change-transform"
+          className="relative aspect-square lg:aspect-[16/7] w-full overflow-hidden flex items-center justify-center p-8 will-change-transform"
         >
           <div className="absolute inset-0 z-10 flex items-center justify-center opacity-40">
             <div className="w-full h-full max-w-2xl">
@@ -229,8 +233,8 @@ export function AircraftDesegmentation() {
                   willChange: 'transform, opacity'
                 }}
               >
-                <div className="dark-glass-badge px-4 md:px-6 py-2 md:py-2.5 rounded-full whitespace-nowrap hover:border-primary/60 transition-colors group">
-                  <span className="font-mono text-[8px] md:text-[10px] font-bold text-white tracking-[0.2em] md:tracking-[0.3em] uppercase group-hover:text-primary transition-colors block text-shadow-sm">
+                <div className="dark-glass-badge px-6 py-2.5 rounded-full whitespace-nowrap hover:border-primary/60 transition-colors group">
+                  <span className="font-mono text-[8px] md:text-[10px] font-bold text-white tracking-[0.3em] uppercase group-hover:text-primary transition-colors block text-shadow-sm">
                     {skill.name}
                   </span>
                 </div>
@@ -249,7 +253,7 @@ export function AircraftDesegmentation() {
               </div>
               <div>
                 <DialogTitle className="text-xl md:text-2xl font-black tracking-tighter uppercase text-white">
-                  <span className="inline-block px-4 md:px-8 pb-4">{selectedSkill?.name}</span>
+                  <span className="inline-block px-8 pb-4">{selectedSkill?.name}</span>
                 </DialogTitle>
                 <Badge variant="outline" className="border-primary/20 text-primary text-[8px] md:text-[9px] font-mono tracking-widest uppercase mt-1">
                   Core Technical Stack

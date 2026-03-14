@@ -4,6 +4,11 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Haptics } from "@/lib/haptics";
 import { useEffect, useState } from "react";
 
+/**
+ * @fileOverview Standardized Navbar.
+ * Container locked to max-w-[1200px] for consistent alignment with page sections.
+ */
+
 const TELEMETRY_STREAM = [
   "ALT: 32,000 FT",
   "MACH: 1.82",

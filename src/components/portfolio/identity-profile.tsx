@@ -4,14 +4,14 @@ import { motion } from "framer-motion";
 
 /**
  * @fileOverview Identity Profile section with high-fidelity typographic stabilization.
- * Ensures zero clipping for high-slant glyphs like 'N' and 'Y'.
+ * Standardized spacing: section-padding (80px), section-container (1200px).
  */
 
 export function IdentityProfile() {
   return (
     <section id="identity" className="section-padding bg-[#050505] relative overflow-hidden border-y border-white/[0.03]">
       <div className="section-container">
-        <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-12">
           <motion.div
             initial={{ opacity: 0, y: 50, filter: "blur(20px)" }}
             whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}

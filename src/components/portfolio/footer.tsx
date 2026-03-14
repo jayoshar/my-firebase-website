@@ -4,6 +4,11 @@ import { motion } from "framer-motion";
 import { ChevronUp } from "lucide-react";
 import { Haptics } from "@/lib/haptics";
 
+/**
+ * @fileOverview Standardized Footer.
+ * Standardized layout: section-container (1200px), py-20 padding top.
+ */
+
 export function Footer() {
   const currentYear = new Date().getFullYear();
 
@@ -19,7 +24,7 @@ export function Footer() {
   return (
     <footer id="legal" className="bg-[#050505] border-t border-white/5 pt-20 pb-12 relative overflow-hidden">
       <div className="section-container flex flex-col items-center gap-12">
-        {/* Kinetic Return to Apex Indicator - Robust Flex Centering */}
+        {/* Kinetic Return to Apex Indicator */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}

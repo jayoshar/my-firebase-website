@@ -8,7 +8,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Send, CheckCircle2, Mail, MapPin } from "lucide-react";
 
 /**
- * @fileOverview High-fidelity Contact Panel with GPU-accelerated materialization.
+ * @fileOverview High-fidelity Contact Panel.
+ * Standardized layout: section-padding (80px), section-container (1200px), gap-6 (24px).
  */
 
 export function ContactPanel() {
@@ -18,7 +19,6 @@ export function ContactPanel() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    // VETERAN_LOGIC: Simulate network latency for kinetic feedback
     setTimeout(() => {
       setLoading(false);
       setIsSubmitted(true);

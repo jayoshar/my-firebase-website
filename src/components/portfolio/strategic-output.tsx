@@ -10,6 +10,11 @@ import { Haptics } from "@/lib/haptics";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Target, ShieldCheck, Zap } from "lucide-react";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
+/**
+ * @fileOverview Strategic Output section.
+ * Standardized layout: section-padding (80px), section-container (1200px).
+ */
+
 const PROJECTS = [
   {
     id: "01",
@@ -168,16 +173,16 @@ export function StrategicOutput() {
                         {project.description}
                       </p>
 
-                      <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-6">
-                        <div className="flex flex-wrap gap-2 md:gap-4">
+                      <div className="flex flex-col md:flex-row md:items-center gap-6">
+                        <div className="flex flex-wrap gap-4">
                           {project.tech.map(t => (
-                            <span key={t} className="text-[8px] md:text-[10px] font-mono text-white/30 tracking-[0.2em] md:tracking-[0.3em] uppercase inline-block px-2 md:px-4 pb-1 md:pb-2">
+                            <span key={t} className="text-[8px] md:text-[10px] font-mono text-white/30 tracking-[0.3em] uppercase inline-block px-4 pb-2">
                               [{t}]
                             </span>
                           ))}
                         </div>
                         <Button 
-                          className="h-10 md:h-12 px-6 md:px-8 bg-primary hover:bg-primary/90 text-white font-bold text-[10px] md:text-sm tracking-[0.1em] uppercase group/btn rounded-[12px] shadow-[0_10px_30px_rgba(59,130,246,0.3)] w-full md:w-auto"
+                          className="h-10 md:h-12 px-8 bg-primary hover:bg-primary/90 text-white font-bold text-sm tracking-[0.1em] uppercase group/btn rounded-[12px] shadow-[0_10px_30px_rgba(59,130,246,0.3)] w-full md:w-auto"
                         >
                           DEPLOY_FRAMEWORK <ArrowUpRight className="ml-2 h-4 w-4 transition-transform group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1" />
                         </Button>
@@ -195,7 +200,7 @@ export function StrategicOutput() {
             <button
               key={idx}
               onClick={() => scrollTo(idx)}
-              className={`h-1 md:h-1.5 transition-all duration-700 rounded-full ${selectedIndex === idx ? 'w-8 md:w-12 bg-primary shadow-[0_0_15px_rgba(59,130,246,0.8)]' : 'w-2 md:w-3 bg-white/10'}`}
+              className={`h-1 md:h-1.5 transition-all duration-700 rounded-full ${selectedIndex === idx ? 'w-12 bg-primary shadow-[0_0_15px_rgba(59,130,246,0.8)]' : 'w-3 bg-white/10'}`}
               aria-label={`Go to slide ${idx + 1}`}
             />
           ))}

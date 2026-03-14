@@ -83,13 +83,13 @@
     text-shadow: 0 2px 4px rgba(0,0,0,0.9);
   }
 
-  /* Standardized Layout System */
+  /* Standardized Layout System - LOCKED TO 1200px / 80px Padding */
   .section-container {
     @apply container mx-auto px-6 max-w-[1200px] w-full;
   }
 
   .section-padding {
-    @apply py-20 md:py-32;
+    @apply py-20; /* Exactly 80px */
   }
 
   /* High-Precision Typographic Stabilization */

@@ -2,13 +2,13 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Gamepad2, Camera, Palette, Cpu, Zap, Activity } from "lucide-react";
+import { Gamepad2, Camera, Palette, Cpu } from "lucide-react";
 import { Haptics } from "@/lib/haptics";
 import { InteractiveCard } from "./interactive-card";
 
 /**
  * @fileOverview High-Fidelity Tactical Hobbies Section.
- * Features 3D Tilt interaction and holographic scanning overlays.
+ * Standardized layout: section-padding (80px), section-container (1200px), gap-6 (24px).
  */
 
 const HOBBIES = [
@@ -111,7 +111,6 @@ function HobbyCard({ hobby, index }: { hobby: typeof HOBBIES[0], index: number }
         onClick={() => Haptics.solidClick()}
         className="h-full relative liquid-glass p-8 group hover:border-primary/40 cursor-pointer overflow-hidden"
       >
-        {/* Holographic Scanning Overlay */}
         <AnimatePresence>
           {isHovered && (
             <>

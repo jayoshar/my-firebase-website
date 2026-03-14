@@ -6,7 +6,8 @@ import { InteractiveCard } from "./interactive-card";
 import { Haptics } from "@/lib/haptics";
 
 /**
- * @fileOverview High-fidelity Skills Dashboard with typographic stabilization.
+ * @fileOverview High-fidelity Skills Dashboard.
+ * Standardized layout: section-padding (80px), section-container (1200px), gap-6 (24px).
  */
 
 const CATEGORIES = [

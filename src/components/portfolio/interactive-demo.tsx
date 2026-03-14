@@ -6,6 +6,11 @@ import { BarChart, Bar, ResponsiveContainer, XAxis, YAxis, Tooltip, AreaChart, A
 import { Button } from "@/components/ui/button";
 import { Activity } from "lucide-react";
 
+/**
+ * @fileOverview Data Dynamics interactive section.
+ * Standardized layout: section-padding (80px), section-container (1200px), gap-6 (24px).
+ */
+
 const DATA = [
   { name: 'JAN', value: 400, trend: 240 },
   { name: 'FEB', value: 300, trend: 139 },
