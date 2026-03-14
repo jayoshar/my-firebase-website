@@ -2,7 +2,7 @@
 
 import { motion, useMotionValue, useSpring, useTransform, AnimatePresence, useInView } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import { Haptics } from "@/lib/haptics";
 import React, { useEffect, useState, useMemo, useRef } from "react";
 
@@ -122,6 +122,14 @@ export function Hero() {
     };
   }, [mouseX, mouseY, characters]);
 
+  const scrollToNext = () => {
+    window.scrollBy({
+      top: window.innerHeight,
+      behavior: 'smooth'
+    });
+    Haptics.solidClick();
+  };
+
   const handleCTA = () => {
     Haptics.solidClick();
   };
@@ -164,7 +172,6 @@ export function Hero() {
                 <span key={wordIdx} className="flex whitespace-nowrap">
                   {word.split("").map((char, charIdx) => {
                     const globalIdx = charStartIndex + charIdx;
-                    // Fallback to stable zero-offset on server to match hydration
                     const offset = randomOffsets.current[globalIdx] || { x: 0, y: 0, rotate: 0 };
 
                     return (
@@ -220,7 +227,6 @@ export function Hero() {
             className="relative mt-12 group min-h-[90px] flex items-center justify-center min-w-[340px] md:min-w-[600px] p-8"
             style={{ transform: "translateZ(80px)" }}
           >
-            {/* HUD Corner Accents */}
             <div className="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-primary/40" />
             <div className="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-primary/40" />
             <div className="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-primary/40" />
@@ -238,7 +244,6 @@ export function Hero() {
               </motion.div>
             </AnimatePresence>
             
-            {/* HIGH-FIDELITY SHIMMER WIPE */}
             <motion.div 
               key={`shimmer-${currentRoleIdx}`}
               initial={{ left: "-150%" }}
@@ -252,7 +257,6 @@ export function Hero() {
 
             <div className="absolute inset-0 bg-primary/5 blur-3xl -z-10 group-hover:bg-primary/10 transition-colors" />
             
-            {/* System Status Readout */}
             <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2">
               <div className="h-1 w-1 rounded-full bg-primary animate-ping" />
               <span className="font-mono text-[8px] text-primary/40 tracking-[0.4em] uppercase">
@@ -299,19 +303,23 @@ export function Hero() {
         </motion.div>
       </motion.div>
 
-      {/* TACTICAL SCROLL PROMPT */}
+      {/* TACTICAL SCROLL PROMPT - Identical to Footer Scroll Up Logic */}
       <motion.div 
-        initial={{ opacity: 0 }}
-        animate={isMounted ? { opacity: 1 } : { opacity: 0 }}
+        initial={{ opacity: 0, y: 20 }}
+        animate={isMounted ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
         transition={{ delay: 2.2, duration: 1.5 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 pointer-events-none"
+        className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 group cursor-pointer z-20"
+        onClick={scrollToNext}
       >
-        <span className="font-mono text-[7px] text-white/20 tracking-[0.5em] uppercase">
-          INITIATE_DESCENT
-        </span>
-        <div className="mouse-icon scale-75 border-primary/20">
-          <div className="mouse-wheel bg-primary/60 shadow-[0_0_10px_rgba(59,130,246,0.4)]" />
+        <p className="font-mono text-[8px] tracking-[0.4em] text-white/20 uppercase transition-colors group-hover:text-primary text-center">
+          INITIATE_DESCENT // MODULE_ENTRY
+        </p>
+        <div className="flex items-center justify-center">
+          <div className="mouse-icon group-hover:border-primary/60 liquid-glass !bg-transparent scale-90 transition-all duration-500 group-hover:scale-100 flex items-center justify-center">
+            <div className="mouse-wheel !top-2 !bottom-auto animate-bounce bg-primary shadow-[0_0_10px_rgba(59,130,246,0.8)]" />
+          </div>
         </div>
+        <ChevronDown className="h-4 w-4 text-white/10 group-hover:text-primary transition-colors duration-300 chevron-bounce mt-1" />
       </motion.div>
 
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff02_1px,transparent_1px),linear-gradient(to_bottom,#ffffff02_1px,transparent_1px)] bg-[size:50px_50px] pointer-events-none opacity-20" />

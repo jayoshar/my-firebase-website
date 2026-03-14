@@ -12,7 +12,6 @@ import { Haptics } from "@/lib/haptics";
 export function ScrollProgress() {
   const { scrollYProgress } = useScroll();
   
-  // High-stiffness spring for instantaneous, jitter-free response
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 100,
     damping: 30,
@@ -20,22 +19,17 @@ export function ScrollProgress() {
   });
 
   const handleProgressClick = (e: React.MouseEvent) => {
-    // Prevent event bubbling to parent layout elements
     e.stopPropagation();
-    
-    // Industry standard: Scroll exactly one viewport height down
     window.scrollBy({
       top: window.innerHeight,
       behavior: 'smooth'
     });
-    
-    // Tactile confirmation
     Haptics.solidClick();
   };
 
   return (
     <div 
-      className="fixed bottom-0 left-0 right-0 z-[200] h-1 md:h-1.5 cursor-pointer group"
+      className="fixed bottom-0 left-0 right-0 z-[200] h-1.5 cursor-pointer group pointer-events-auto"
       onClick={handleProgressClick}
       aria-label="Scroll to next module"
       role="button"
@@ -43,7 +37,7 @@ export function ScrollProgress() {
       {/* 
         EXPANDED HIT AREA: 
         Ensures the thin bar is easily clickable by extending the target 
-        40px upwards invisibly.
+        44px upwards invisibly.
       */}
       <div className="absolute bottom-0 left-0 right-0 h-11 -top-10 z-10" />
 
