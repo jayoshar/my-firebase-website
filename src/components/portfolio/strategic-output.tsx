@@ -91,7 +91,7 @@ export function StrategicOutput() {
           </p>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <h2 className="h2-section">
-              SELECTED <br /><span className="text-white/10 italic font-light inline-block px-4 md:px-8 pb-4">ANALYSES</span>
+              SELECTED <br /><span className="text-spectrum italic font-light inline-block px-4 md:px-8 pb-4">ANALYSES</span>
             </h2>
 
             <div className="flex items-center gap-4">
