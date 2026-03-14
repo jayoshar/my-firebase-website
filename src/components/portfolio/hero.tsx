@@ -299,6 +299,21 @@ export function Hero() {
         </motion.div>
       </motion.div>
 
+      {/* TACTICAL SCROLL PROMPT */}
+      <motion.div 
+        initial={{ opacity: 0 }}
+        animate={isMounted ? { opacity: 1 } : { opacity: 0 }}
+        transition={{ delay: 2.2, duration: 1.5 }}
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 pointer-events-none"
+      >
+        <span className="font-mono text-[7px] text-white/20 tracking-[0.5em] uppercase">
+          INITIATE_DESCENT
+        </span>
+        <div className="mouse-icon scale-75 border-primary/20">
+          <div className="mouse-wheel bg-primary/60 shadow-[0_0_10px_rgba(59,130,246,0.4)]" />
+        </div>
+      </motion.div>
+
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff02_1px,transparent_1px),linear-gradient(to_bottom,#ffffff02_1px,transparent_1px)] bg-[size:50px_50px] pointer-events-none opacity-20" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(59,130,246,0.03)_0%,transparent_70%)] pointer-events-none" />
     </section>

@@ -12,6 +12,7 @@ import { HobbiesSection } from "@/components/portfolio/hobbies-section";
 import { ContactPanel } from "@/components/portfolio/contact-panel";
 import { Footer } from "@/components/portfolio/footer";
 import { CustomCursor } from "@/components/portfolio/custom-cursor";
+import { ScrollProgress } from "@/components/portfolio/scroll-progress";
 
 export default function Home() {
   useEffect(() => {
@@ -24,8 +25,8 @@ export default function Home() {
   return (
     <main className="relative min-h-screen bg-[#080808] text-white overflow-x-hidden selection:bg-primary selection:text-white">
       <CustomCursor />
+      <ScrollProgress />
       
-      {/* VETERAN FIX: Remove particles for pristine dark void backdrop */}
       <Navbar />
       
       <div className="relative z-10">
