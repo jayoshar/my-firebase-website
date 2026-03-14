@@ -24,6 +24,12 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  experimental: {
+    allowedDevOrigins: [
+      '9000-firebase-studio-1773023590127.cluster-cbeiita7rbe7iuwhvjs5zww2i4.cloudworkstations.dev',
+      '9002-firebase-studio-1773023590127.cluster-cbeiita7rbe7iuwhvjs5zww2i4.cloudworkstations.dev'
+    ],
+  },
   async headers() {
     return [
       {
