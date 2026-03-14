@@ -308,7 +308,7 @@ export function Hero() {
         initial={{ opacity: 0, y: 20 }}
         animate={isMounted ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
         transition={{ delay: 2.2, duration: 1.5 }}
-        className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 group cursor-pointer z-20"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 group cursor-pointer z-20"
         onClick={scrollToNext}
       >
         <p className="font-mono text-[8px] tracking-[0.4em] text-white/20 uppercase transition-colors group-hover:text-primary text-center">
