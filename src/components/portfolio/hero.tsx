@@ -8,7 +8,7 @@ import React, { useEffect, useState, useMemo, useRef } from "react";
 
 /**
  * @fileOverview High-Fidelity "Holographic Synthesis" Hero Section.
- * Color Theme: Cybernetic Cobalt (Electric Blue & Cyan Gradients).
+ * Features a centralized Action Cluster with CTAs and an Integrated Scroll Indicator.
  */
 
 const ROLES = [
@@ -21,10 +21,6 @@ const ROLES = [
 
 const GLYPHS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ$%&*@#";
 
-/**
- * @component RoleDecipher
- * @description Advanced kinetic text component that "deciphers" glyphs into a target role.
- */
 function RoleDecipher({ text }: { text: string }) {
   const [displayText, setDisplayText] = useState("");
   const [isDeciphered, setIsDeciphered] = useState(false);
@@ -48,7 +44,7 @@ function RoleDecipher({ text }: { text: string }) {
         setIsDeciphered(true);
       }
 
-      iterations += 1/3; // Controls speed of lock-on
+      iterations += 1/3;
     }, 35);
 
     return () => clearInterval(interval);
@@ -95,7 +91,6 @@ export function Hero() {
   const characters = useMemo(() => name.split(""), [name]);
 
   useEffect(() => {
-    // Generate random offsets ONLY on the client to avoid hydration mismatch
     randomOffsets.current = characters.map(() => ({
       x: Math.random() * 400 - 200, 
       y: Math.random() * 400 - 200,
@@ -130,10 +125,6 @@ export function Hero() {
     Haptics.solidClick();
   };
 
-  const handleCTA = () => {
-    Haptics.solidClick();
-  };
-
   return (
     <section 
       ref={sectionRef}
@@ -148,7 +139,7 @@ export function Hero() {
           rotateY, 
           transformStyle: "preserve-3d" 
         }}
-        className="relative z-10 flex flex-col items-center text-center max-w-5xl pt-16 will-change-transform"
+        className="relative z-10 flex flex-col items-center text-center max-w-6xl pt-16 will-change-transform"
       >
         <div className="flex flex-col items-center gap-2 mb-6">
           <motion.span 
@@ -219,7 +210,6 @@ export function Hero() {
             })}
           </h1>
 
-          {/* ADVANCED NEURAL DECIPHERING HUD */}
           <motion.div 
             initial={{ opacity: 0, scale: 0.95 }}
             animate={isMounted && isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.95 }}
@@ -248,10 +238,7 @@ export function Hero() {
               key={`shimmer-${currentRoleIdx}`}
               initial={{ left: "-150%" }}
               animate={{ left: "250%" }}
-              transition={{ 
-                duration: 2.5, 
-                ease: [0.22, 1, 0.36, 1]
-              }}
+              transition={{ duration: 2.5, ease: [0.22, 1, 0.36, 1] }}
               className="absolute top-0 bottom-0 w-48 bg-gradient-to-r from-transparent via-primary/30 to-transparent skew-x-[45deg] z-20 pointer-events-none"
             />
 
@@ -276,50 +263,46 @@ export function Hero() {
           Turning complexity into clarity through rigorous statistical modeling and editorial precision.
         </motion.p>
 
+        {/* UNIFIED ACTION CLUSTER: Explore Work | Scroll Indicator | View Stack */}
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           animate={isMounted && isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ delay: 1.2, duration: 0.8 }}
-          className="grid grid-cols-2 gap-4 w-full max-w-md pointer-events-auto"
+          className="flex flex-col md:flex-row items-center justify-center gap-6 w-full pointer-events-auto"
           style={{ transform: "translateZ(100px)" }}
         >
           <Button 
             size="lg" 
-            onClick={handleCTA}
-            className="w-full h-[60px] bg-primary hover:bg-primary/90 text-white font-bold tracking-[0.2em] uppercase rounded-[12px] shadow-[0_10px_30px_rgba(59,130,246,0.3)] active:scale-[0.98] transition-all"
+            className="w-full md:w-[220px] h-[60px] bg-primary hover:bg-primary/90 text-white font-bold tracking-[0.2em] uppercase rounded-[12px] shadow-[0_10px_30px_rgba(59,130,246,0.3)] active:scale-[0.98] transition-all"
             asChild
           >
             <a href="#analyses">Explore Work <ArrowRight className="ml-2 h-4 w-4" /></a>
           </Button>
+
+          {/* CENTRAL TACTICAL SCROLL PROMPT */}
+          <motion.div 
+            onClick={scrollToNext}
+            onMouseEnter={() => Haptics.lightTap()}
+            className="flex flex-col items-center gap-2 group cursor-pointer py-4"
+          >
+            <p className="font-mono text-[7px] tracking-[0.4em] text-white/20 uppercase transition-colors group-hover:text-primary">
+              INITIATE
+            </p>
+            <div className="mouse-icon group-hover:border-primary/60 liquid-glass !bg-transparent scale-75 transition-all duration-500 group-hover:scale-90 flex items-center justify-center">
+              <div className="mouse-wheel !top-2 !bottom-auto animate-bounce bg-primary shadow-[0_0_10px_rgba(59,130,246,0.8)]" />
+            </div>
+            <ChevronDown className="h-3 w-3 text-white/10 group-hover:text-primary transition-colors duration-300 chevron-bounce" />
+          </motion.div>
+
           <Button 
             variant="outline" 
             size="lg" 
-            onClick={() => Haptics.lightTap()}
-            className="w-full h-[60px] border-white/10 hover:bg-white/[0.05] text-white font-bold tracking-[0.2em] uppercase rounded-[12px] active:scale-[0.98] transition-all"
+            className="w-full md:w-[220px] h-[60px] border-white/10 hover:bg-white/[0.05] text-white font-bold tracking-[0.2em] uppercase rounded-[12px] active:scale-[0.98] transition-all"
             asChild
           >
             <a href="#engineering">View Stack</a>
           </Button>
         </motion.div>
-      </motion.div>
-
-      {/* TACTICAL SCROLL PROMPT - Identical to Footer Scroll Up Logic */}
-      <motion.div 
-        initial={{ opacity: 0, y: 20 }}
-        animate={isMounted ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-        transition={{ delay: 2.2, duration: 1.5 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 group cursor-pointer z-20"
-        onClick={scrollToNext}
-      >
-        <p className="font-mono text-[8px] tracking-[0.4em] text-white/20 uppercase transition-colors group-hover:text-primary text-center">
-          INITIATE_DESCENT // MODULE_ENTRY
-        </p>
-        <div className="flex items-center justify-center">
-          <div className="mouse-icon group-hover:border-primary/60 liquid-glass !bg-transparent scale-90 transition-all duration-500 group-hover:scale-100 flex items-center justify-center">
-            <div className="mouse-wheel !top-2 !bottom-auto animate-bounce bg-primary shadow-[0_0_10px_rgba(59,130,246,0.8)]" />
-          </div>
-        </div>
-        <ChevronDown className="h-4 w-4 text-white/10 group-hover:text-primary transition-colors duration-300 chevron-bounce mt-1" />
       </motion.div>
 
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff02_1px,transparent_1px),linear-gradient(to_bottom,#ffffff02_1px,transparent_1px)] bg-[size:50px_50px] pointer-events-none opacity-20" />
