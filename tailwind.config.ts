@@ -12,7 +12,7 @@ export default {
       fontFamily: {
         body: ['var(--font-inter)', 'sans-serif'],
         headline: ['var(--font-space-grotesk)', 'sans-serif'],
-        mono: ['JetBrains Mono', 'monospace'],
+        mono: ['var(--font-mono)', 'monospace'],
       },
       fontSize: {
         'display-1': ['clamp(4rem, 12vw, 10rem)', { lineHeight: '1.2', letterSpacing: '-0.05em', fontWeight: '900' }],

@@ -76,7 +76,7 @@ function RoleDecipher({ text }: { text: string }) {
 
 export function Hero() {
   const [isMounted, setIsMounted] = useState(false);
-  const [randomOffsets, setRandomOffsets] = useState<{ x: number; y: number; rotate: number }[]>([]);
+  const randomOffsets = useRef<{ x: number; y: number; rotate: number }[]>([]);
   const [currentRoleIdx, setCurrentRoleIdx] = useState(0);
   
   const sectionRef = useRef<HTMLElement>(null);
@@ -95,15 +95,14 @@ export function Hero() {
   const characters = useMemo(() => name.split(""), [name]);
 
   useEffect(() => {
-    setIsMounted(true);
-    
-    // Generate random offsets for the "Synthesis" effect safely on client
-    const offsets = characters.map(() => ({
+    // Generate random offsets ONLY on the client to avoid hydration mismatch
+    randomOffsets.current = characters.map(() => ({
       x: Math.random() * 400 - 200, 
       y: Math.random() * 400 - 200,
       rotate: Math.random() * 360 - 180,
     }));
-    setRandomOffsets(offsets);
+    
+    setIsMounted(true);
 
     const roleInterval = setInterval(() => {
       setCurrentRoleIdx((prev) => (prev + 1) % ROLES.length);
@@ -146,7 +145,7 @@ export function Hero() {
         <div className="flex flex-col items-center gap-2 mb-6">
           <motion.span 
             initial={{ opacity: 0, y: 10 }}
-            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+            animate={isMounted && isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
             transition={{ duration: 1, delay: 0.2 }}
             className="font-mono text-[10px] tracking-[0.5em] text-white/30 uppercase inline-block px-8 pb-4"
           >
@@ -165,7 +164,8 @@ export function Hero() {
                 <span key={wordIdx} className="flex whitespace-nowrap">
                   {word.split("").map((char, charIdx) => {
                     const globalIdx = charStartIndex + charIdx;
-                    const offset = randomOffsets[globalIdx] || { x: 0, y: 0, rotate: 0 };
+                    // Fallback to stable zero-offset on server to match hydration
+                    const offset = randomOffsets.current[globalIdx] || { x: 0, y: 0, rotate: 0 };
 
                     return (
                       <motion.span
@@ -215,7 +215,7 @@ export function Hero() {
           {/* ADVANCED NEURAL DECIPHERING HUD */}
           <motion.div 
             initial={{ opacity: 0, scale: 0.95 }}
-            animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.95 }}
+            animate={isMounted && isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.95 }}
             transition={{ delay: 0.8, duration: 1.2 }}
             className="relative mt-12 group min-h-[90px] flex items-center justify-center min-w-[340px] md:min-w-[600px] p-8"
             style={{ transform: "translateZ(80px)" }}
@@ -264,7 +264,7 @@ export function Hero() {
 
         <motion.p 
           initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+          animate={isMounted && isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ delay: 1, duration: 1 }}
           className="text-white/40 text-sm md:text-xl font-light leading-relaxed max-w-[650px] mb-14 inline-block px-8 pb-4 tracking-tight"
           style={{ transform: "translateZ(30px)" }}
@@ -274,7 +274,7 @@ export function Hero() {
 
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+          animate={isMounted && isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ delay: 1.2, duration: 0.8 }}
           className="grid grid-cols-2 gap-4 w-full max-w-md pointer-events-auto"
           style={{ transform: "translateZ(100px)" }}
