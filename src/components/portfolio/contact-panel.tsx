@@ -62,7 +62,7 @@ export function ContactPanel() {
                   </div>
                   <div>
                     <p className="text-[9px] font-mono text-white/30 uppercase tracking-widest">Location</p>
-                    <p className="font-bold text-white text-sm">Mumbai, India</p>
+                    <p className="font-bold text-white text-sm">Dublin, Ireland</p>
                   </div>
                 </div>
               </div>
