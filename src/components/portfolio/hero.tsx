@@ -86,8 +86,8 @@ function InteractiveChar({ char, index }: { char: string; index: number }) {
 
   return (
     <motion.span
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y: 20, filter: "blur(10px)" }}
+      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
       transition={{ 
         duration: 0.8, 
         delay: index * 0.04,
