@@ -1,10 +1,10 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useSpring, useMotionValue, useTransform } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ChevronDown } from "lucide-react";
 import { Haptics } from "@/lib/haptics";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 
 const ROLES = [
   "INSIGHTS STRATEGIST",
@@ -14,6 +14,47 @@ const ROLES = [
 ];
 
 const GLYPHS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ$%&*@#";
+
+function InteractiveLetter({ char, index }: { char: string, index: number }) {
+  const [isHovered, setIsHovered] = useState(false);
+  const [displayText, setDisplayText] = useState(char);
+
+  useEffect(() => {
+    if (isHovered) {
+      let iterations = 0;
+      const interval = setInterval(() => {
+        setDisplayText(GLYPHS[Math.floor(Math.random() * GLYPHS.length)]);
+        if (iterations >= 5) {
+          setDisplayText(char);
+          clearInterval(interval);
+        }
+        iterations += 1;
+      }, 40);
+      return () => clearInterval(interval);
+    } else {
+      setDisplayText(char);
+    }
+  }, [isHovered, char]);
+
+  return (
+    <motion.span
+      onMouseEnter={() => {
+        setIsHovered(true);
+        Haptics.lightTap();
+      }}
+      onMouseLeave={() => setIsHovered(false)}
+      animate={{
+        scale: isHovered ? 1.2 : 1,
+        y: isHovered ? -5 : 0,
+        color: isHovered ? "hsl(var(--primary))" : "inherit",
+        filter: isHovered ? "drop-shadow(0 0 15px rgba(59, 130, 246, 0.8))" : "drop-shadow(0 0 0px transparent)"
+      }}
+      className="inline-block cursor-default transition-all duration-300"
+    >
+      {char === " " ? "\u00A0" : displayText}
+    </motion.span>
+  );
+}
 
 function RoleDecipher({ text }: { text: string }) {
   const [displayText, setDisplayText] = useState(text);
@@ -44,6 +85,7 @@ function RoleDecipher({ text }: { text: string }) {
 export function Hero() {
   const [isMounted, setIsMounted] = useState(false);
   const [currentRoleIdx, setCurrentRoleIdx] = useState(0);
+  const nameRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
     setIsMounted(true);
@@ -54,6 +96,8 @@ export function Hero() {
   }, []);
 
   if (!isMounted) return null;
+
+  const nameArray = "JAY SHARMA".split("");
 
   return (
     <section id="home" className="relative min-h-screen w-full flex flex-col items-center justify-center bg-black overflow-hidden px-4">
@@ -71,29 +115,20 @@ export function Hero() {
           IDENTITY_PROFILE // ALPHA_INTEL
         </motion.span>
 
-        {/* Identity Assembly - Re-engineered for 100% Visibility */}
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.2, ease: "easeOut" }}
           className="mb-8"
         >
-          <h1 className="text-[clamp(2.5rem,12vw,8.5rem)] font-black leading-[0.8] tracking-tighter uppercase mb-6 flex flex-col items-center">
-            <span className="relative inline-block text-white">
-              {/* Stable Base Text */}
-              <span className="absolute inset-0 text-transparent bg-gradient-to-r from-blue-400 via-blue-500 to-purple-500 bg-clip-text">
-                JAY SHARMA
-              </span>
-              <span className="opacity-0">JAY SHARMA</span>
-              
-              {/* Dynamic Glow Overlay */}
-              <motion.span 
-                animate={{ opacity: [0.3, 0.6, 0.3] }}
-                transition={{ duration: 4, repeat: Infinity }}
-                className="absolute inset-0 blur-2xl bg-gradient-to-r from-blue-400 via-blue-500 to-purple-500 bg-clip-text text-transparent pointer-events-none"
-              >
-                JAY SHARMA
-              </motion.span>
+          <h1 
+            ref={nameRef}
+            className="text-[clamp(2.5rem,12vw,8.5rem)] font-black leading-[0.8] tracking-tighter uppercase mb-6"
+          >
+            <span className="text-spectrum">
+              {nameArray.map((char, i) => (
+                <InteractiveLetter key={i} char={char} index={i} />
+              ))}
             </span>
           </h1>
         </motion.div>
@@ -121,8 +156,8 @@ export function Hero() {
           Turning complexity into clarity through rigorous statistical modeling and editorial precision.
         </motion.p>
 
-        {/* Action Cluster - High-Fidelity Symmetric Side-by-Side Layout */}
-        <div className="relative flex flex-row items-center justify-center gap-12 md:gap-24 w-full">
+        {/* Action Cluster - Symmetric side-by-side layout exactly matching screenshot */}
+        <div className="relative flex flex-row items-center justify-center gap-12 md:gap-24 w-full min-h-[100px]">
           {/* Primary Action */}
           <Button 
             size="lg"
@@ -132,11 +167,12 @@ export function Hero() {
             <a href="#projects" onClick={() => Haptics.solidClick()}>EXPLORE WORK</a>
           </Button>
 
-          {/* Centered Scroll Indicator (Mouse Icon) */}
+          {/* Centered Scroll Indicator (Mouse Icon) - Absolute centered between buttons */}
           <div 
             className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-2 group cursor-pointer transition-all hover:scale-110 z-20" 
             onClick={() => {
-              document.getElementById('identity')?.scrollIntoView({ behavior: 'smooth' });
+              const el = document.getElementById('identity');
+              if (el) el.scrollIntoView({ behavior: 'smooth' });
               Haptics.solidClick();
             }}
           >
