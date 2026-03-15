@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { Navbar } from "@/components/portfolio/navbar";
 import { Hero } from "@/components/portfolio/hero";
 import { IdentityProfile } from "@/components/portfolio/identity-profile";
+import { ProjectsGrid } from "@/components/portfolio/projects-grid";
 import { StrategicOutput } from "@/components/portfolio/strategic-output";
 import { AircraftDesegmentation } from "@/components/portfolio/aircraft-desegmentation";
 import { InteractiveDemo } from "@/components/portfolio/interactive-demo";
@@ -32,6 +33,7 @@ export default function Home() {
       <div className="relative z-10">
         <Hero />
         <IdentityProfile />
+        <ProjectsGrid />
         <StrategicOutput />
         <AircraftDesegmentation />
         <InteractiveDemo />

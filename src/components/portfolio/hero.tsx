@@ -153,17 +153,15 @@ export function Hero() {
           Turning complexity into clarity through rigorous statistical modeling and editorial precision.
         </motion.p>
 
-        {/* Symmetric Action Cluster using Grid for Absolute Centering */}
-        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-4 md:gap-12 w-full max-w-4xl px-8">
-          <div className="flex justify-end">
-            <Button 
-              size="lg"
-              className="w-full max-w-[200px] md:max-w-[240px] bg-primary hover:bg-primary/90 text-white font-black rounded-xl h-14 md:h-16 shadow-[0_10px_40px_rgba(59,130,246,0.4)] text-[10px] md:text-[12px] tracking-[0.2em] uppercase transition-all active:scale-95"
-              asChild
-            >
-              <a href="#projects" onClick={() => Haptics.solidClick()}>EXPLORE WORK</a>
-            </Button>
-          </div>
+        {/* Symmetric Action Cluster: Horizontal Side-by-Side Configuration */}
+        <div className="flex flex-row items-center justify-center gap-6 md:gap-12 w-full max-w-4xl px-8">
+          <Button 
+            size="lg"
+            className="flex-1 max-w-[200px] md:max-w-[240px] bg-primary hover:bg-primary/90 text-white font-black rounded-xl h-14 md:h-16 shadow-[0_10px_40px_rgba(59,130,246,0.4)] text-[10px] md:text-[12px] tracking-[0.2em] uppercase transition-all active:scale-95 px-10"
+            asChild
+          >
+            <a href="#projects" onClick={() => Haptics.solidClick()}>EXPLORE WORK</a>
+          </Button>
 
           <div 
             className="flex flex-col items-center gap-2 group cursor-pointer transition-all hover:scale-110 z-20 shrink-0" 
@@ -183,16 +181,14 @@ export function Hero() {
             <ChevronDown className="h-3 w-3 text-white/30 group-hover:text-primary transition-colors animate-bounce mt-1" />
           </div>
 
-          <div className="flex justify-start">
-            <Button 
-              variant="outline"
-              size="lg"
-              className="w-full max-w-[200px] md:max-w-[240px] border-white/10 bg-[#111111]/80 hover:bg-[#111111] text-white font-black rounded-xl h-14 md:h-16 text-[10px] md:text-[12px] tracking-[0.2em] uppercase transition-all active:scale-95 border-2"
-              asChild
-            >
-              <a href="#engineering" onClick={() => Haptics.solidClick()}>VIEW STACK</a>
-            </Button>
-          </div>
+          <Button 
+            variant="outline"
+            size="lg"
+            className="flex-1 max-w-[200px] md:max-w-[240px] border-white/10 bg-[#111111]/80 hover:bg-[#111111] text-white font-black rounded-xl h-14 md:h-16 text-[10px] md:text-[12px] tracking-[0.2em] uppercase transition-all active:scale-95 border-2 px-10"
+            asChild
+          >
+            <a href="#engineering" onClick={() => Haptics.solidClick()}>VIEW STACK</a>
+          </Button>
         </div>
       </div>
     </section>
