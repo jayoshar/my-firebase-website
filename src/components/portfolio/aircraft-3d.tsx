@@ -1,14 +1,7 @@
 "use client";
 
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
-
-/**
- * @fileOverview High-fidelity Realistic Holographic Spectrum F-22 Raptor.
- * Features a Discrete Kinetic Momentum Accumulator:
- * 1 click = 1 roll | 2 clicks = 2 rolls | 3+ clicks = Overdrive mode.
- * Optimized for multi-device 60FPS precision.
- */
 
 export function Aircraft3D() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -18,7 +11,6 @@ export function Aircraft3D() {
   const aircraftRef = useRef<THREE.Group | null>(null);
   const requestRef = useRef<number>(null);
 
-  // Momentum State
   const targetRotationYRef = useRef(0);
   const currentRotationYRef = useRef(0);
   const clickCountRef = useRef(0);
@@ -95,13 +87,12 @@ export function Aircraft3D() {
     const handleMouseClick = () => {
       clickCountRef.current += 1;
       
-      // Momentum Stacking logic
       if (clickCountRef.current === 1) {
         targetRotationYRef.current += Math.PI * 2;
       } else if (clickCountRef.current === 2) {
         targetRotationYRef.current += Math.PI * 2;
       } else {
-        targetRotationYRef.current += Math.PI * 8; // Overdrive
+        targetRotationYRef.current += Math.PI * 6; // Overdrive
       }
 
       if (resetTimeoutRef.current) clearTimeout(resetTimeoutRef.current);
@@ -116,7 +107,6 @@ export function Aircraft3D() {
       if (aircraftRef.current) {
         const gap = targetRotationYRef.current - currentRotationYRef.current;
         if (Math.abs(gap) > 0.001) {
-          // Smooth quintic-style easing for zero-jitter performance
           currentRotationYRef.current += gap * 0.08;
         } else {
           currentRotationYRef.current = targetRotationYRef.current;

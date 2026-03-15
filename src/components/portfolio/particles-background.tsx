@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 interface NexusPoint {
   x: number;
@@ -21,12 +21,14 @@ interface BurstParticle {
 }
 
 export function ParticlesBackground() {
+  const [isMounted, setIsMounted] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const nexusPoints = useRef<NexusPoint[]>([]);
   const burstParticles = useRef<BurstParticle[]>([]);
   const mouseRef = useRef({ x: -1000, y: -1000 });
 
   useEffect(() => {
+    setIsMounted(true);
     const canvas = canvasRef.current;
     if (!canvas) return;
 
@@ -37,7 +39,7 @@ export function ParticlesBackground() {
     let stardust: Particle[] = [];
     let animationFrameId: number;
 
-    const isMobile = typeof window !== 'undefined' && window.innerWidth < 1024;
+    const isMobile = window.innerWidth < 1024;
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.2 : 2);
@@ -137,7 +139,6 @@ export function ParticlesBackground() {
     const init = () => {
       particles = [];
       stardust = [];
-      // VETERAN THROTTLING: 80% reduction for mobile/tablets to ensure 90FPS
       const baseDivisor = isMobile ? 150000 : 18000;
       const numberOfParticles = (window.innerWidth * window.innerHeight) / baseDivisor;
       const numberOfStardust = (window.innerWidth * window.innerHeight) / (baseDivisor * 2);
@@ -232,7 +233,6 @@ export function ParticlesBackground() {
     };
 
     const connect = () => {
-      // PERFORMANCE LOCK: Always disable connections on mobile/tablet
       if (isMobile) return; 
       
       for (let a = 0; a < particles.length; a++) {
@@ -287,6 +287,8 @@ export function ParticlesBackground() {
       cancelAnimationFrame(animationFrameId);
     };
   }, []);
+
+  if (!isMounted) return null;
 
   return (
     <canvas

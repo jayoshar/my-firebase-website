@@ -2,14 +2,10 @@
 
 import { motion, useScroll, useSpring } from "framer-motion";
 import { Haptics } from "@/lib/haptics";
-
-/**
- * @fileOverview High-Fidelity Interactive Scroll Progress Bar.
- * Features an expanded touch target (44px) for perfect hit detection 
- * while maintaining a sleek 4px visual presence.
- */
+import { useState, useEffect } from "react";
 
 export function ScrollProgress() {
+  const [isMounted, setIsMounted] = useState(false);
   const { scrollYProgress } = useScroll();
   
   const scaleX = useSpring(scrollYProgress, {
@@ -18,14 +14,22 @@ export function ScrollProgress() {
     restDelta: 0.001
   });
 
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
   const handleProgressClick = (e: React.MouseEvent) => {
     e.stopPropagation();
-    window.scrollBy({
-      top: window.innerHeight,
-      behavior: 'smooth'
-    });
+    if (typeof window !== 'undefined') {
+      window.scrollBy({
+        top: window.innerHeight,
+        behavior: 'smooth'
+      });
+    }
     Haptics.solidClick();
   };
+
+  if (!isMounted) return null;
 
   return (
     <div 
@@ -34,30 +38,17 @@ export function ScrollProgress() {
       aria-label="Scroll to next module"
       role="button"
     >
-      {/* 
-        EXPANDED HIT AREA: 
-        Ensures the thin bar is easily clickable by extending the target 
-        44px upwards invisibly.
-      */}
       <div className="absolute bottom-0 left-0 right-0 h-11 -top-10 z-10" />
-
-      {/* Progress Bar Track */}
       <div className="absolute inset-0 bg-white/[0.05] backdrop-blur-sm z-20" />
-
-      {/* Primary Progress Fill */}
       <motion.div
         className="absolute inset-0 bg-primary shadow-[0_-2px_15px_rgba(59,130,246,0.6)] origin-left z-30 group-hover:bg-primary/90 transition-colors"
         style={{ scaleX }}
       />
-
-      {/* Micro-Telemetry Hint on Hover */}
       <div className="absolute inset-0 z-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
         <span className="font-mono text-[6px] md:text-[8px] text-white/60 tracking-[0.4em] uppercase font-black drop-shadow-md">
           PROCEED_TO_NEXT_MODULE
         </span>
       </div>
-
-      {/* Active Scan Wipe Animation */}
       <motion.div 
         animate={{ left: ["-100%", "200%"] }}
         transition={{ duration: 4, repeat: Infinity, ease: "linear" }}

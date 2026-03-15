@@ -6,12 +6,6 @@ import { ChevronDown } from "lucide-react";
 import { Haptics } from "@/lib/haptics";
 import React, { useEffect, useState, useRef } from "react";
 
-/**
- * @fileOverview Premium "Spectrum-Fluidity" Hero Section.
- * Optimized for multi-device compatibility (Phones, Tablets, Laptops).
- * Features a symmetric Action Cluster [Work | Indicator | Stack].
- */
-
 const ROLES = [
   "DATA ANALYST",
   "DATA SCIENTIST",
@@ -72,11 +66,11 @@ function InteractiveChar({ char, index }: { char: string; index: number }) {
 
   return (
     <motion.span
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, filter: "blur(20px)" }}
+      animate={{ opacity: 1, filter: "blur(0px)" }}
       transition={{ 
         duration: 0.8, 
-        delay: index * 0.04,
+        delay: index * 0.05,
         ease: [0.22, 1, 0.36, 1] 
       }}
       onMouseEnter={() => {
@@ -89,9 +83,13 @@ function InteractiveChar({ char, index }: { char: string; index: number }) {
       <motion.span
         animate={{
           scale: isHovered ? 1.15 : 1,
-          filter: isHovered ? "brightness(1.5) drop-shadow(0 0 10px rgba(59, 130, 246, 0.5))" : "none",
+          y: isHovered ? -5 : 0
         }}
         className="inline-block transition-all text-spectrum font-black px-0.5 md:px-1"
+        style={{
+          WebkitBackgroundClip: "text",
+          backgroundClip: "text",
+        }}
       >
         {char}
       </motion.span>
@@ -138,6 +136,8 @@ export function Hero() {
     Haptics.solidClick();
   };
 
+  if (!isMounted) return null;
+
   return (
     <section 
       ref={sectionRef}
@@ -150,14 +150,14 @@ export function Hero() {
       >
         <motion.span 
           initial={{ opacity: 0, y: 10 }}
-          animate={isMounted && isInView ? { opacity: 1, y: 0 } : {}}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 1, delay: 0.2 }}
           className="font-mono text-[8px] md:text-[10px] tracking-[0.5em] text-white/30 uppercase inline-block mb-8 px-4"
         >
           IDENTITY_PROFILE // ALPHA_INTEL
         </motion.span>
         
-        <div className="relative group">
+        <div className="relative group mb-12">
           <h1 className="text-[clamp(2.5rem,12vw,8.5rem)] font-black leading-[0.85] tracking-tighter uppercase flex flex-wrap justify-center relative px-2 text-white">
             {name.split(" ").map((word, wordIdx) => (
               <span key={wordIdx} className="flex whitespace-nowrap">
@@ -177,9 +177,9 @@ export function Hero() {
 
         <motion.div 
           initial={{ opacity: 0, scale: 0.95 }}
-          animate={isMounted && isInView ? { opacity: 1, scale: 1 } : {}}
+          animate={isInView ? { opacity: 1, scale: 1 } : {}}
           transition={{ delay: 0.8, duration: 1.2 }}
-          className="relative mt-10 md:mt-16 group p-4 w-full max-w-[90vw] md:min-w-[500px]"
+          className="relative group p-4 w-full max-w-[90vw] md:min-w-[500px]"
         >
           <AnimatePresence mode="wait">
             <motion.div key={currentRoleIdx} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
@@ -190,7 +190,7 @@ export function Hero() {
 
         <motion.p 
           initial={{ opacity: 0, y: 20 }}
-          animate={isMounted && isInView ? { opacity: 1, y: 0 } : {}}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 1, duration: 1 }}
           className="text-white/40 text-[clamp(0.85rem,2.5vw,1.1rem)] font-light leading-relaxed max-w-[90vw] md:max-w-[600px] mb-12 md:mb-20 tracking-tight px-4"
         >
@@ -200,9 +200,9 @@ export function Hero() {
         {/* Symmetric Action Cluster: [Explore] [Indicator] [Stack] */}
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
-          animate={isMounted && isInView ? { opacity: 1, y: 0 } : {}}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 1.2, duration: 0.8 }}
-          className="flex flex-row items-center justify-center gap-4 md:gap-10 w-full max-w-full px-4"
+          className="flex flex-row items-center justify-center gap-4 md:gap-10 w-full max-w-full px-4 relative"
         >
           <Button 
             size="lg" 
@@ -212,6 +212,7 @@ export function Hero() {
             <a href="#projects">Explore Work</a>
           </Button>
 
+          {/* Center Scroll Indicator */}
           <div 
             onClick={scrollToNext}
             onMouseEnter={() => Haptics.lightTap()}

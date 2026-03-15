@@ -4,8 +4,10 @@ import { useEffect, useState } from "react";
 import { motion, useSpring, useMotionValue, AnimatePresence } from "framer-motion";
 
 export function CustomCursor() {
+  const [isMounted, setIsMounted] = useState(false);
   const [isHovering, setIsHovering] = useState(false);
   const [targetType, setTargetType] = useState<string | null>(null);
+  
   const cursorX = useMotionValue(-100);
   const cursorY = useMotionValue(-100);
 
@@ -14,6 +16,8 @@ export function CustomCursor() {
   const cursorYSpring = useSpring(cursorY, springConfig);
 
   useEffect(() => {
+    setIsMounted(true);
+    
     const moveCursor = (e: MouseEvent) => {
       cursorX.set(e.clientX);
       cursorY.set(e.clientY);
@@ -22,7 +26,6 @@ export function CustomCursor() {
     const handleHoverStart = (e: Event) => {
       const target = e.currentTarget as HTMLElement;
       setIsHovering(true);
-      // Identify target type for telemetry readout
       if (target.tagName === 'BUTTON') setTargetType('CMD_SYSTEM');
       else if (target.tagName === 'A') setTargetType('LINK_ARCHIVE');
       else setTargetType('DATA_UNIT');
@@ -35,12 +38,10 @@ export function CustomCursor() {
 
     window.addEventListener("mousemove", moveCursor);
     
-    // Select all interactive targets
     const interactables = document.querySelectorAll("button, a, .interactive-target, [role='button']");
     interactables.forEach((el) => {
       el.addEventListener("mouseenter", handleHoverStart);
       el.addEventListener("mouseleave", handleHoverEnd);
-      // Add radar ping class for consistent visual language
       el.classList.add('radar-ping-effect', 'relative');
     });
 
@@ -53,9 +54,10 @@ export function CustomCursor() {
     };
   }, [cursorX, cursorY]);
 
+  if (!isMounted) return null;
+
   return (
     <>
-      {/* Primary Precision Point */}
       <motion.div
         className="fixed top-0 left-0 w-1.5 h-1.5 bg-primary rounded-full pointer-events-none z-[10000] hidden lg:block"
         style={{
@@ -66,7 +68,6 @@ export function CustomCursor() {
         }}
       />
       
-      {/* Tactical Radar Ring */}
       <motion.div
         className="fixed top-0 left-0 rounded-full border border-primary/30 pointer-events-none z-[9999] hidden lg:block flex items-center justify-center"
         style={{
@@ -84,7 +85,6 @@ export function CustomCursor() {
         }}
         transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
       >
-        {/* Radar Sweep Line */}
         <AnimatePresence>
           {isHovering && (
             <motion.div
@@ -100,7 +100,6 @@ export function CustomCursor() {
           )}
         </AnimatePresence>
 
-        {/* Crosshair Elements */}
         <div className="absolute inset-0 flex items-center justify-center">
           <motion.div 
             animate={{ 
@@ -132,7 +131,6 @@ export function CustomCursor() {
           />
         </div>
 
-        {/* Telemetry Readout */}
         <AnimatePresence>
           {isHovering && (
             <motion.div
@@ -154,7 +152,6 @@ export function CustomCursor() {
         </AnimatePresence>
       </motion.div>
 
-      {/* Trailing Glow */}
       <motion.div
         className="fixed top-0 left-0 w-40 h-40 bg-primary/5 rounded-full blur-[40px] pointer-events-none z-[9998] hidden lg:block"
         style={{
