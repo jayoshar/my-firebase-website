@@ -18,8 +18,10 @@ const GLYPHS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ$%&*@#";
 function InteractiveLetter({ char }: { char: string }) {
   const [isHovered, setIsHovered] = useState(false);
   const [displayText, setDisplayText] = useState(char);
+  const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
+    setIsMounted(true);
     if (isHovered) {
       let iterations = 0;
       const interval = setInterval(() => {
@@ -36,6 +38,8 @@ function InteractiveLetter({ char }: { char: string }) {
     }
   }, [isHovered, char]);
 
+  if (!isMounted) return <span className="opacity-0">{char}</span>;
+
   return (
     <motion.span
       onMouseEnter={() => {
@@ -44,12 +48,14 @@ function InteractiveLetter({ char }: { char: string }) {
       }}
       onMouseLeave={() => setIsHovered(false)}
       animate={{
-        scale: isHovered ? 1.15 : 1,
-        y: isHovered ? -5 : 0,
+        scale: isHovered ? 1.1 : 1,
+        y: isHovered ? -2 : 0,
       }}
-      className="inline-block cursor-default transition-all duration-300 relative z-20 text-spectrum"
+      className="inline-block cursor-default relative z-50 text-white"
     >
-      {char === " " ? "\u00A0" : displayText}
+      <span className="text-spectrum">
+        {char === " " ? "\u00A0" : displayText}
+      </span>
     </motion.span>
   );
 }
@@ -74,7 +80,7 @@ function RoleDecipher({ text }: { text: string }) {
   }, [text]);
 
   return (
-    <div className="font-headline text-[clamp(1.5rem,5vw,3rem)] font-black tracking-[0.2em] uppercase text-primary mb-4 drop-shadow-[0_0_15px_rgba(59,130,246,0.5)]">
+    <div className="font-headline text-[clamp(1.2rem,4vw,2.5rem)] font-black tracking-[0.2em] uppercase text-primary mb-4 drop-shadow-[0_0_15px_rgba(59,130,246,0.5)]">
       {displayText}
     </div>
   );
@@ -148,16 +154,18 @@ export function Hero() {
           Turning complexity into clarity through rigorous statistical modeling and editorial precision.
         </motion.p>
 
-        {/* Symmetric Action Cluster */}
-        <div className="relative flex flex-row items-center justify-center gap-6 md:gap-12 w-full max-w-3xl px-8">
+        {/* Symmetric Action Cluster - Side-by-Side with Centered Mouse */}
+        <div className="relative flex flex-row items-center justify-center gap-6 md:gap-12 w-full max-w-4xl px-8">
           {/* Primary Action */}
-          <Button 
-            size="lg"
-            className="flex-1 bg-primary hover:bg-primary/90 text-white font-black rounded-xl h-16 shadow-[0_10px_40px_rgba(59,130,246,0.4)] text-[12px] tracking-[0.2em] uppercase transition-all active:scale-95"
-            asChild
-          >
-            <a href="#projects" onClick={() => Haptics.solidClick()}>EXPLORE WORK</a>
-          </Button>
+          <div className="flex-1 flex justify-end">
+            <Button 
+              size="lg"
+              className="w-full max-w-[240px] bg-primary hover:bg-primary/90 text-white font-black rounded-xl h-16 shadow-[0_10px_40px_rgba(59,130,246,0.4)] text-[12px] tracking-[0.2em] uppercase transition-all active:scale-95"
+              asChild
+            >
+              <a href="#projects" onClick={() => Haptics.solidClick()}>EXPLORE WORK</a>
+            </Button>
+          </div>
 
           {/* Centered Scroll Indicator */}
           <div 
@@ -175,18 +183,20 @@ export function Hero() {
                 className="w-2 h-2 bg-primary rounded-full shadow-[0_0_15px_rgba(59,130,246,1)]" 
               />
             </div>
-            <ChevronDown className="h-3 w-3 text-white/30 group-hover:text-primary transition-colors animate-bounce" />
+            <ChevronDown className="h-3 w-3 text-white/30 group-hover:text-primary transition-colors animate-bounce mt-1" />
           </div>
 
           {/* Secondary Action */}
-          <Button 
-            variant="outline"
-            size="lg"
-            className="flex-1 border-white/10 bg-[#111111]/80 hover:bg-[#111111] text-white font-black rounded-xl h-16 text-[12px] tracking-[0.2em] uppercase transition-all active:scale-95 border-2"
-            asChild
-          >
-            <a href="#engineering" onClick={() => Haptics.solidClick()}>VIEW STACK</a>
-          </Button>
+          <div className="flex-1 flex justify-start">
+            <Button 
+              variant="outline"
+              size="lg"
+              className="w-full max-w-[240px] border-white/10 bg-[#111111]/80 hover:bg-[#111111] text-white font-black rounded-xl h-16 text-[12px] tracking-[0.2em] uppercase transition-all active:scale-95 border-2"
+              asChild
+            >
+              <a href="#engineering" onClick={() => Haptics.solidClick()}>VIEW STACK</a>
+            </Button>
+          </div>
         </div>
       </div>
     </section>
