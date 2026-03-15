@@ -70,11 +70,9 @@ function RoleDecipher({ text }: { text: string }) {
 interface InteractiveCharProps {
   char: string;
   index: number;
-  totalLength: number;
 }
 
-function InteractiveChar({ char, index, totalLength }: InteractiveCharProps) {
-  const [isDeciphered, setIsDeciphered] = useState(false);
+function InteractiveChar({ char, index }: InteractiveCharProps) {
   const [displayText, setDisplayText] = useState("");
 
   useEffect(() => {
@@ -82,12 +80,11 @@ function InteractiveChar({ char, index, totalLength }: InteractiveCharProps) {
     const interval = setInterval(() => {
       setDisplayText(GLYPHS[Math.floor(Math.random() * GLYPHS.length)]);
       iteration++;
-      if (iteration > 10 + index) {
+      if (iteration > 8 + index) {
         setDisplayText(char);
-        setIsDeciphered(true);
         clearInterval(interval);
       }
-    }, 50);
+    }, 40);
     return () => clearInterval(interval);
   }, [char, index]);
 
@@ -102,18 +99,12 @@ function InteractiveChar({ char, index, totalLength }: InteractiveCharProps) {
       }}
       whileHover={{ 
         scale: 1.2, 
-        color: "hsl(var(--primary))",
-        textShadow: "0 0 20px rgba(59, 130, 246, 0.8)" 
+        textShadow: "0 0 25px rgba(59, 130, 246, 0.8)" 
       }}
       onMouseEnter={() => Haptics.lightTap()}
-      className="inline-block cursor-default select-none px-0.5 md:px-1 transition-all"
+      className="inline-block cursor-default select-none px-0.5 md:px-1 transition-all text-spectrum bg-clip-text text-transparent"
     >
-      <span 
-        className="text-spectrum inline-block"
-        style={{ WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}
-      >
-        {displayText}
-      </span>
+      {displayText}
     </motion.span>
   );
 }
@@ -176,7 +167,7 @@ export function Hero() {
           IDENTITY_PROFILE // ALPHA_INTEL
         </motion.span>
         
-        <h1 className="text-[clamp(2.5rem,11vw,8.5rem)] font-black leading-[0.85] tracking-tight uppercase flex flex-wrap justify-center gap-x-[0.1em] relative px-2">
+        <h1 className="text-[clamp(2.5rem,11vw,8.5rem)] font-black leading-[0.85] tracking-tight uppercase flex flex-wrap justify-center gap-x-[0.1em] relative px-2 text-white">
           {name.split(" ").map((word, wordIdx) => (
             <span key={wordIdx} className="flex whitespace-nowrap">
               {word.split("").map((char, charIdx) => (
@@ -184,7 +175,6 @@ export function Hero() {
                   key={`${wordIdx}-${charIdx}`} 
                   char={char} 
                   index={wordIdx * 4 + charIdx} 
-                  totalLength={name.length} 
                 />
               ))}
             </span>
@@ -214,7 +204,7 @@ export function Hero() {
           Turning complexity into clarity through rigorous statistical modeling and editorial precision.
         </motion.p>
 
-        {/* Action Cluster: Side-by-Side buttons with centered indicator */}
+        {/* Action Cluster: Buttons next to each other with centered indicator */}
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           animate={isMounted && isInView ? { opacity: 1, y: 0 } : {}}

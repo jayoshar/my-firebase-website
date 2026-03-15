@@ -118,7 +118,6 @@ export function Aircraft3D() {
         const gap = targetRotationYRef.current - currentRotationYRef.current;
         if (Math.abs(gap) > 0.0001) {
           // Quintic easing for mathematical precision and zero jitter
-          // Easing value (0.06) determines the "rhythm" of the stop
           currentRotationYRef.current += gap * 0.06;
         } else {
           currentRotationYRef.current = targetRotationYRef.current;
