@@ -5,8 +5,8 @@ import * as THREE from 'three';
 
 /**
  * @fileOverview High-fidelity Realistic Holographic Spectrum F-22 Raptor.
- * Features a Kinetic Momentum Accumulator Logic:
- * 1 click = 1 spin | 2 clicks = 2 spins | 3+ clicks = Overdrive mode.
+ * Features a Rhythmic Kinetic Momentum Accumulator:
+ * 1 click = 1 rhythmic roll | 2 clicks = 2 rolls | 3+ clicks = Overdrive mode.
  * Zero jitter and Zero lag through quintic easing and high-performance power profiles.
  */
 
@@ -95,19 +95,20 @@ export function Aircraft3D() {
     const handleMouseClick = () => {
       clickCountRef.current += 1;
       
-      // Momentum Stacking Logic
+      // Momentum Stacking Logic: Add full rotations (2*PI)
       if (clickCountRef.current === 1) {
         targetRotationYRef.current += Math.PI * 2;
       } else if (clickCountRef.current === 2) {
         targetRotationYRef.current += Math.PI * 2;
       } else {
-        targetRotationYRef.current += Math.PI * 8; // Overdrive mode
+        // 3+ clicks initiates high-velocity overdrive (stack multiple rotations)
+        targetRotationYRef.current += Math.PI * 6; 
       }
 
       if (resetTimeoutRef.current) clearTimeout(resetTimeoutRef.current);
       resetTimeoutRef.current = setTimeout(() => { 
         clickCountRef.current = 0; 
-      }, 2500);
+      }, 3000);
     };
     
     containerRef.current.addEventListener('click', handleMouseClick);
@@ -117,7 +118,8 @@ export function Aircraft3D() {
         const gap = targetRotationYRef.current - currentRotationYRef.current;
         if (Math.abs(gap) > 0.0001) {
           // Quintic easing for mathematical precision and zero jitter
-          currentRotationYRef.current += gap * 0.08;
+          // Easing value (0.06) determines the "rhythm" of the stop
+          currentRotationYRef.current += gap * 0.06;
         } else {
           currentRotationYRef.current = targetRotationYRef.current;
         }

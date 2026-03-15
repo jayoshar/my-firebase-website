@@ -9,7 +9,7 @@ import React, { useEffect, useState, useRef } from "react";
 /**
  * @fileOverview Premium "Spectrum-Fluidity" Hero Section.
  * Optimized for 100% device compatibility. 
- * Features a centralized, responsive Action Cluster.
+ * Features a centralized, responsive Action Cluster (Work | Indicator | Stack).
  */
 
 const ROLES = [
@@ -64,6 +64,57 @@ function RoleDecipher({ text }: { text: string }) {
         </motion.span>
       ))}
     </div>
+  );
+}
+
+interface InteractiveCharProps {
+  char: string;
+  index: number;
+  totalLength: number;
+}
+
+function InteractiveChar({ char, index, totalLength }: InteractiveCharProps) {
+  const [isDeciphered, setIsDeciphered] = useState(false);
+  const [displayText, setDisplayText] = useState("");
+
+  useEffect(() => {
+    let iteration = 0;
+    const interval = setInterval(() => {
+      setDisplayText(GLYPHS[Math.floor(Math.random() * GLYPHS.length)]);
+      iteration++;
+      if (iteration > 10 + index) {
+        setDisplayText(char);
+        setIsDeciphered(true);
+        clearInterval(interval);
+      }
+    }, 50);
+    return () => clearInterval(interval);
+  }, [char, index]);
+
+  return (
+    <motion.span
+      initial={{ opacity: 0, y: 20, filter: "blur(10px)" }}
+      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      transition={{ 
+        duration: 0.8, 
+        delay: index * 0.05,
+        ease: [0.22, 1, 0.36, 1] 
+      }}
+      whileHover={{ 
+        scale: 1.2, 
+        color: "hsl(var(--primary))",
+        textShadow: "0 0 20px rgba(59, 130, 246, 0.8)" 
+      }}
+      onMouseEnter={() => Haptics.lightTap()}
+      className="inline-block cursor-default select-none px-0.5 md:px-1 transition-all"
+    >
+      <span 
+        className="text-spectrum inline-block"
+        style={{ WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}
+      >
+        {displayText}
+      </span>
+    </motion.span>
   );
 }
 
@@ -129,21 +180,12 @@ export function Hero() {
           {name.split(" ").map((word, wordIdx) => (
             <span key={wordIdx} className="flex whitespace-nowrap">
               {word.split("").map((char, charIdx) => (
-                <motion.span
-                  key={charIdx}
-                  initial={{ opacity: 0, y: 20, filter: "blur(10px)" }}
-                  animate={isMounted && isInView ? { opacity: 1, y: 0, filter: "blur(0px)" } : {}}
-                  transition={{ 
-                    duration: 0.8, 
-                    delay: (wordIdx * word.length + charIdx) * 0.05,
-                    ease: [0.22, 1, 0.36, 1] 
-                  }}
-                  whileHover={{ scale: 1.15 }}
-                  onMouseEnter={() => Haptics.lightTap()}
-                  className="inline-block text-spectrum cursor-default select-none transition-all px-0.5 md:px-1"
-                >
-                  {char}
-                </motion.span>
+                <InteractiveChar 
+                  key={`${wordIdx}-${charIdx}`} 
+                  char={char} 
+                  index={wordIdx * 4 + charIdx} 
+                  totalLength={name.length} 
+                />
               ))}
             </span>
           ))}
@@ -172,22 +214,21 @@ export function Hero() {
           Turning complexity into clarity through rigorous statistical modeling and editorial precision.
         </motion.p>
 
-        {/* Action Cluster: Explore | Indicator | View */}
+        {/* Action Cluster: Side-by-Side buttons with centered indicator */}
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           animate={isMounted && isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 1.2, duration: 0.8 }}
-          className="flex flex-row items-center justify-center gap-4 md:gap-8 w-full max-w-full px-4 overflow-hidden"
+          className="flex flex-row items-center justify-center gap-6 md:gap-8 w-full max-w-full px-4"
         >
           <Button 
             size="lg" 
-            className="flex-1 md:flex-none w-auto md:w-[220px] h-12 md:h-[60px] bg-primary hover:bg-primary/90 text-white font-bold text-[10px] md:text-sm tracking-[0.2em] uppercase rounded-[12px] shadow-[0_10px_30px_rgba(59,130,246,0.3)] transition-all"
+            className="flex-1 md:flex-none w-auto md:w-[200px] h-12 md:h-[60px] bg-primary hover:bg-primary/90 text-white font-bold text-[10px] md:text-sm tracking-[0.2em] uppercase rounded-[12px] shadow-[0_10px_30px_rgba(59,130,246,0.3)]"
             asChild
           >
             <a href="#projects">Work</a>
           </Button>
 
-          {/* Centered Scroll Indicator */}
           <div 
             onClick={scrollToNext}
             onMouseEnter={() => Haptics.lightTap()}
@@ -202,7 +243,7 @@ export function Hero() {
           <Button 
             variant="outline" 
             size="lg" 
-            className="flex-1 md:flex-none w-auto md:w-[220px] h-12 md:h-[60px] border-white/10 hover:bg-white/[0.05] text-white font-bold text-[10px] md:text-sm tracking-[0.2em] uppercase rounded-[12px] transition-all"
+            className="flex-1 md:flex-none w-auto md:w-[200px] h-12 md:h-[60px] border-white/10 hover:bg-white/[0.05] text-white font-bold text-[10px] md:text-sm tracking-[0.2em] uppercase rounded-[12px]"
             asChild
           >
             <a href="#engineering">Stack</a>

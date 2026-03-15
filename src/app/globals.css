@@ -116,7 +116,6 @@
     border: 1px solid rgba(59, 130, 246, 0.2);
   }
 
-  /* Utility for shadow on dark elements */
   .text-shadow-sm {
     text-shadow: 0 2px 4px rgba(0,0,0,0.5);
   }
