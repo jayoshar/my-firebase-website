@@ -51,7 +51,7 @@ function InteractiveLetter({ char }: { char: string }) {
         scale: isHovered ? 1.1 : 1,
         y: isHovered ? -2 : 0,
       }}
-      className="inline-block cursor-default relative z-50 text-white"
+      className="inline-block cursor-default relative z-50"
     >
       <span className="text-spectrum">
         {char === " " ? "\u00A0" : displayText}
@@ -104,7 +104,6 @@ export function Hero() {
 
   return (
     <section id="home" className="relative min-h-screen w-full flex flex-col items-center justify-center bg-black overflow-hidden px-4">
-      {/* Tactical Grid Overlay */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(59,130,246,0.1)_0%,transparent_70%)] pointer-events-none" />
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] bg-[size:80px_80px] opacity-20 pointer-events-none" />
       
@@ -154,9 +153,7 @@ export function Hero() {
           Turning complexity into clarity through rigorous statistical modeling and editorial precision.
         </motion.p>
 
-        {/* Symmetric Action Cluster - Side-by-Side with Centered Mouse */}
         <div className="relative flex flex-row items-center justify-center gap-6 md:gap-12 w-full max-w-4xl px-8">
-          {/* Primary Action */}
           <div className="flex-1 flex justify-end">
             <Button 
               size="lg"
@@ -167,7 +164,6 @@ export function Hero() {
             </Button>
           </div>
 
-          {/* Centered Scroll Indicator */}
           <div 
             className="flex flex-col items-center gap-2 group cursor-pointer transition-all hover:scale-110 z-20 shrink-0" 
             onClick={() => {
@@ -186,7 +182,6 @@ export function Hero() {
             <ChevronDown className="h-3 w-3 text-white/30 group-hover:text-primary transition-colors animate-bounce mt-1" />
           </div>
 
-          {/* Secondary Action */}
           <div className="flex-1 flex justify-start">
             <Button 
               variant="outline"

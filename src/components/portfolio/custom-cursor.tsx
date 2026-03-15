@@ -42,7 +42,6 @@ export function CustomCursor() {
     interactables.forEach((el) => {
       el.addEventListener("mouseenter", handleHoverStart);
       el.addEventListener("mouseleave", handleHoverEnd);
-      el.classList.add('radar-ping-effect', 'relative');
     });
 
     return () => {
@@ -81,7 +80,7 @@ export function CustomCursor() {
         animate={{
           scale: isHovering ? 1.2 : 1,
           borderColor: isHovering ? "rgba(59, 130, 246, 0.8)" : "rgba(59, 130, 246, 0.3)",
-          backgroundColor: isHovering ? "rgba(59, 130, 246, 0.03)" : "transparent",
+          backgroundColor: isHovering ? "rgba(59, 130, 246, 0.03)" : "rgba(59, 130, 246, 0)",
         }}
         transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
       >

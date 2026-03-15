@@ -87,20 +87,14 @@ export function Aircraft3D() {
     const handleMouseClick = () => {
       clickCountRef.current += 1;
       
-      // Momentum Stacking logic: 
-      // 1 click = 1 spin (PI * 2)
-      // 2 clicks = total 2 spins
-      // 3+ clicks = "Overdrive" (extended rotation)
-      
       if (clickCountRef.current === 1) {
         targetRotationYRef.current += Math.PI * 2;
       } else if (clickCountRef.current === 2) {
         targetRotationYRef.current += Math.PI * 2;
       } else if (clickCountRef.current >= 3) {
-        targetRotationYRef.current += Math.PI * 10; // Overdrive mode
+        targetRotationYRef.current += Math.PI * 10;
       }
 
-      // Reset sequence after 3 seconds of inactivity
       if (resetTimeoutRef.current) clearTimeout(resetTimeoutRef.current);
       resetTimeoutRef.current = setTimeout(() => { 
         clickCountRef.current = 0; 
@@ -111,7 +105,6 @@ export function Aircraft3D() {
 
     const animate = () => {
       if (aircraftRef.current) {
-        // High-stiffness spring interpolation for rhythmic momentum
         const gap = targetRotationYRef.current - currentRotationYRef.current;
         if (Math.abs(gap) > 0.0001) {
           const step = gap * 0.1;
