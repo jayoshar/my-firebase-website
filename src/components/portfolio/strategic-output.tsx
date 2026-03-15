@@ -13,6 +13,7 @@ import { PlaceHolderImages } from "@/lib/placeholder-images";
 /**
  * @fileOverview Strategic Output section.
  * Standardized layout: section-padding (80px), section-container (1200px).
+ * Optimized for multi-device touch interaction.
  */
 
 const PROJECTS = [
@@ -91,13 +92,13 @@ export function StrategicOutput() {
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
           className="mb-12 space-y-6 emerging-section"
         >
-          <p className="tech-label inline-block px-8 pb-4">
+          <p className="tech-label inline-block px-4 pb-2">
             STRATEGIC_OUTPUT // CASE_STUDIES
           </p>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <h2 className="h2-section">
-              <span className="inline-block px-8 pb-4">SELECTED</span> <br />
-              <span className="text-spectrum italic font-light inline-block px-8 pb-4">ANALYSES</span>
+              <span className="inline-block px-4 pb-2">SELECTED</span> <br />
+              <span className="text-spectrum italic font-light inline-block px-4 pb-2">ANALYSES</span>
             </h2>
 
             <div className="flex items-center gap-4">
@@ -154,13 +155,13 @@ export function StrategicOutput() {
                   </div>
 
                   <div className="absolute inset-0 p-6 md:p-12 flex flex-col justify-end">
-                    <div className="max-w-3xl space-y-6 md:space-y-8 relative z-10">
+                    <div className="max-w-3xl space-y-4 md:space-y-8 relative z-10">
                       <div className="flex items-start gap-4 md:gap-6">
                         <div className="h-10 w-10 md:h-14 md:w-14 rounded-xl md:rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary flex-shrink-0">
                           <project.icon className="h-5 w-5 md:h-7 md:w-7" />
                         </div>
-                        <div className="space-y-2">
-                          <Badge variant="outline" className="border-primary/20 bg-primary/10 text-primary font-mono text-[8px] md:text-[10px] tracking-[0.2em] px-3 md:px-4 py-1 md:py-1.5 rounded-none uppercase font-black">
+                        <div className="space-y-1 md:space-y-2">
+                          <Badge variant="outline" className="border-primary/20 bg-primary/10 text-primary font-mono text-[8px] md:text-[10px] tracking-[0.2em] px-2 md:px-4 py-1 rounded-none uppercase font-black">
                             {project.metric}
                           </Badge>
                           <h3 className="text-xl md:text-5xl font-black text-white tracking-tighter uppercase leading-[1.2]">
@@ -169,22 +170,22 @@ export function StrategicOutput() {
                         </div>
                       </div>
 
-                      <p className="text-white/60 font-light text-sm md:text-xl leading-relaxed md:leading-[1.3] max-w-2xl">
+                      <p className="text-white/60 font-light text-[12px] md:text-xl leading-relaxed md:leading-[1.3] max-w-2xl line-clamp-3 md:line-clamp-none">
                         {project.description}
                       </p>
 
-                      <div className="flex flex-col md:flex-row md:items-center gap-6">
-                        <div className="flex flex-wrap gap-4">
+                      <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-6">
+                        <div className="flex flex-wrap gap-2 md:gap-4">
                           {project.tech.map(t => (
-                            <span key={t} className="text-[8px] md:text-[10px] font-mono text-white/30 tracking-[0.3em] uppercase inline-block px-4 pb-2">
+                            <span key={t} className="text-[7px] md:text-[10px] font-mono text-white/30 tracking-[0.3em] uppercase inline-block px-2 md:px-4 pb-1">
                               [{t}]
                             </span>
                           ))}
                         </div>
                         <Button 
-                          className="h-10 md:h-12 px-8 bg-primary hover:bg-primary/90 text-white font-bold text-sm tracking-[0.1em] uppercase group/btn rounded-[12px] shadow-[0_10px_30px_rgba(59,130,246,0.3)] w-full md:w-auto"
+                          className="h-10 md:h-12 px-6 md:px-8 bg-primary hover:bg-primary/90 text-white font-bold text-[10px] md:text-sm tracking-[0.1em] uppercase group/btn rounded-[12px] shadow-[0_10px_30px_rgba(59,130,246,0.3)] w-full md:w-auto transition-all"
                         >
-                          DEPLOY_FRAMEWORK <ArrowUpRight className="ml-2 h-4 w-4 transition-transform group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1" />
+                          DEPLOY <ArrowUpRight className="ml-2 h-3 w-3 md:h-4 md:w-4 transition-transform group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1" />
                         </Button>
                       </div>
                     </div>

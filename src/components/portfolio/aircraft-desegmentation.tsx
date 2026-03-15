@@ -29,7 +29,7 @@ import { Aircraft3D } from "./aircraft-3d";
 
 /**
  * @fileOverview Technical Desegmentation section.
- * Standardized layout: section-padding (80px), section-container (1200px).
+ * Optimized for multi-device compatibility with adaptive orbit logic.
  */
 
 const SKILL_BADGES = [
@@ -142,16 +142,19 @@ export function AircraftDesegmentation() {
       globalRotationRef.current += BASE_SPEED;
 
       const screenWidth = typeof window !== 'undefined' ? window.innerWidth : 1200;
-      const isMobile = screenWidth < 1024;
+      const isMobile = screenWidth < 768;
+      const isTablet = screenWidth >= 768 && screenWidth < 1024;
       
-      const distanceX = isMobile ? (screenWidth * 0.42) : 460;
-      const distanceY = isMobile ? (screenWidth * 0.18) : 220;
+      // Adaptive Orbit Logic to prevent cropping
+      const distanceX = isMobile ? (screenWidth * 0.45) : isTablet ? 380 : 460;
+      const distanceY = isMobile ? (screenWidth * 0.18) : isTablet ? 180 : 220;
 
       badgeRefs.current.forEach((badge, index) => {
         if (!badge) return;
         const skill = SKILL_BADGES[index];
         if (!skill) return;
 
+        // Simplify for mobile to avoid visual clutter
         if (isMobile && index % 2 !== 0) {
           badge.style.display = 'none';
           return;
@@ -199,7 +202,7 @@ export function AircraftDesegmentation() {
             Stealth Analytics // Technical_Desegmentation
           </div>
           <h2 className="h2-section text-center">
-            <span className="inline-block px-8 pb-4">STEALTH</span> <br /><span className="text-spectrum italic font-light inline-block px-8 pb-4">ANALYTICS</span>
+            <span className="inline-block px-4 pb-2">STEALTH</span> <br /><span className="text-spectrum italic font-light inline-block px-4 pb-2">ANALYTICS</span>
           </h2>
           <p className="text-white/40 max-w-2xl mx-auto text-sm md:text-lg font-light leading-relaxed text-center px-4">
             Technical competencies orbit the core analytical field. Click any node to initiate a deep-dive data extraction.
@@ -211,7 +214,7 @@ export function AircraftDesegmentation() {
           whileInView={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
           viewport={{ once: false, amount: 0.3 }}
           transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
-          className="relative aspect-square lg:aspect-[16/7] w-full overflow-hidden flex items-center justify-center p-8 will-change-transform"
+          className="relative aspect-square lg:aspect-[16/7] w-full overflow-hidden flex items-center justify-center p-4 md:p-8 will-change-transform"
         >
           <div className="absolute inset-0 z-10 flex items-center justify-center opacity-40">
             <div className="w-full h-full max-w-2xl">
@@ -233,8 +236,8 @@ export function AircraftDesegmentation() {
                   willChange: 'transform, opacity'
                 }}
               >
-                <div className="dark-glass-badge px-6 py-2.5 rounded-full whitespace-nowrap hover:border-primary/60 transition-colors group">
-                  <span className="font-mono text-[8px] md:text-[10px] font-bold text-white tracking-[0.3em] uppercase group-hover:text-primary transition-colors block text-shadow-sm">
+                <div className="dark-glass-badge px-4 md:px-6 py-2 md:py-2.5 rounded-full whitespace-nowrap hover:border-primary/60 transition-colors group">
+                  <span className="font-mono text-[8px] md:text-[10px] font-bold text-white tracking-[0.2em] md:tracking-[0.3em] uppercase group-hover:text-primary transition-colors block text-shadow-sm">
                     {skill.name}
                   </span>
                 </div>
@@ -253,7 +256,7 @@ export function AircraftDesegmentation() {
               </div>
               <div>
                 <DialogTitle className="text-xl md:text-2xl font-black tracking-tighter uppercase text-white">
-                  <span className="inline-block px-8 pb-4">{selectedSkill?.name}</span>
+                  <span className="inline-block px-4 pb-1">{selectedSkill?.name}</span>
                 </DialogTitle>
                 <Badge variant="outline" className="border-primary/20 text-primary text-[8px] md:text-[9px] font-mono tracking-widest uppercase mt-1">
                   Core Technical Stack
@@ -266,7 +269,7 @@ export function AircraftDesegmentation() {
           </DialogHeader>
           
           <div className="pt-6 space-y-4">
-            <p className="font-mono text-[9px] text-primary/40 tracking-[0.3em] uppercase px-8 pb-4">Core Competencies</p>
+            <p className="font-mono text-[9px] text-primary/40 tracking-[0.3em] uppercase px-4 pb-1">Core Competencies</p>
             <div className="grid gap-2">
               {selectedSkill?.details.map((detail, idx) => (
                 <div 

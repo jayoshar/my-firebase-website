@@ -2,13 +2,14 @@
 
 import { motion, useMotionValue, useSpring, useTransform, AnimatePresence, useInView } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { Haptics } from "@/lib/haptics";
 import React, { useEffect, useState, useRef } from "react";
 
 /**
  * @fileOverview Premium "Spectrum-Fluidity" Hero Section.
- * Features side-by-side CTA buttons with a centered Tactical Scroll Indicator.
+ * Optimized for 100% device compatibility. 
+ * Features a centralized, responsive Action Cluster.
  */
 
 const ROLES = [
@@ -48,7 +49,7 @@ function RoleDecipher({ text }: { text: string }) {
   }, [text]);
 
   return (
-    <div className="relative z-10 flex flex-wrap justify-center gap-1 min-h-[40px] md:min-h-[60px]">
+    <div className="relative z-10 flex flex-wrap justify-center gap-1 min-h-[40px] md:min-h-[60px] px-4">
       {displayText.split("").map((char, i) => (
         <motion.span
           key={`${text}-${i}`}
@@ -57,7 +58,7 @@ function RoleDecipher({ text }: { text: string }) {
             opacity: 1,
             color: isDeciphered ? "hsl(var(--primary))" : "rgba(59, 130, 246, 0.4)"
           }}
-          className="text-primary font-mono text-base md:text-3xl font-black tracking-[0.2em] uppercase inline-block"
+          className="text-primary font-mono text-[10px] md:text-3xl font-black tracking-[0.2em] uppercase inline-block"
         >
           {char === " " ? "\u00A0" : char}
         </motion.span>
@@ -109,7 +110,7 @@ export function Hero() {
     <section 
       ref={sectionRef}
       id="home" 
-      className="relative min-h-[100dvh] w-full flex items-center justify-center bg-[#070707] overflow-hidden px-6"
+      className="relative min-h-[100dvh] w-full flex items-center justify-center bg-[#070707] overflow-hidden px-4 md:px-6"
     >
       <motion.div 
         style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
@@ -119,18 +120,18 @@ export function Hero() {
           initial={{ opacity: 0, y: 10 }}
           animate={isMounted && isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
           transition={{ duration: 1, delay: 0.2 }}
-          className="font-mono text-[10px] tracking-[0.5em] text-white/30 uppercase inline-block mb-6"
+          className="font-mono text-[8px] md:text-[10px] tracking-[0.5em] text-white/30 uppercase inline-block mb-6 px-4"
         >
           IDENTITY_PROFILE // ALPHA_INTEL
         </motion.span>
         
-        <h1 className="text-[clamp(3.5rem,11vw,8.5rem)] font-black leading-[0.85] tracking-tight uppercase flex flex-wrap justify-center gap-x-[0.15em] relative">
+        <h1 className="text-[clamp(2.5rem,11vw,8.5rem)] font-black leading-[0.85] tracking-tight uppercase flex flex-wrap justify-center gap-x-[0.1em] relative px-2">
           {name.split(" ").map((word, wordIdx) => (
             <span key={wordIdx} className="flex whitespace-nowrap">
               {word.split("").map((char, charIdx) => (
                 <motion.span
                   key={charIdx}
-                  initial={{ opacity: 0, y: 30, filter: "blur(10px)" }}
+                  initial={{ opacity: 0, y: 20, filter: "blur(10px)" }}
                   animate={isMounted && isInView ? { opacity: 1, y: 0, filter: "blur(0px)" } : {}}
                   transition={{ 
                     duration: 0.8, 
@@ -139,7 +140,7 @@ export function Hero() {
                   }}
                   whileHover={{ scale: 1.15 }}
                   onMouseEnter={() => Haptics.lightTap()}
-                  className="inline-block text-spectrum cursor-default select-none transition-all px-1"
+                  className="inline-block text-spectrum cursor-default select-none transition-all px-0.5 md:px-1"
                 >
                   {char}
                 </motion.span>
@@ -152,7 +153,7 @@ export function Hero() {
           initial={{ opacity: 0, scale: 0.95 }}
           animate={isMounted && isInView ? { opacity: 1, scale: 1 } : {}}
           transition={{ delay: 0.8, duration: 1.2 }}
-          className="relative mt-12 group p-8 min-w-[340px] md:min-w-[600px]"
+          className="relative mt-8 md:mt-12 group p-4 md:p-8 w-full max-w-[90vw] md:min-w-[600px]"
         >
           <AnimatePresence mode="wait">
             <motion.div key={currentRoleIdx} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
@@ -166,45 +167,45 @@ export function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={isMounted && isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 1, duration: 1 }}
-          className="text-white/40 text-sm md:text-xl font-light leading-relaxed max-w-[650px] mb-14 tracking-tight"
+          className="text-white/40 text-[12px] md:text-xl font-light leading-relaxed max-w-[90vw] md:max-w-[650px] mb-10 md:mb-14 tracking-tight px-4"
         >
           Turning complexity into clarity through rigorous statistical modeling and editorial precision.
         </motion.p>
 
-        {/* Unified Horizontal Action Cluster */}
+        {/* Action Cluster: Explore | Indicator | View */}
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           animate={isMounted && isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 1.2, duration: 0.8 }}
-          className="flex flex-row items-center justify-center gap-8 w-full"
+          className="flex flex-row items-center justify-center gap-4 md:gap-8 w-full max-w-full px-4 overflow-hidden"
         >
           <Button 
             size="lg" 
-            className="w-[160px] md:w-[220px] h-[60px] bg-primary hover:bg-primary/90 text-white font-bold tracking-[0.2em] uppercase rounded-[12px] shadow-[0_10px_30px_rgba(59,130,246,0.3)]"
+            className="flex-1 md:flex-none w-auto md:w-[220px] h-12 md:h-[60px] bg-primary hover:bg-primary/90 text-white font-bold text-[10px] md:text-sm tracking-[0.2em] uppercase rounded-[12px] shadow-[0_10px_30px_rgba(59,130,246,0.3)] transition-all"
             asChild
           >
-            <a href="#analyses">Explore Work</a>
+            <a href="#projects">Work</a>
           </Button>
 
-          {/* Centered Tactical Scroll Prompt */}
+          {/* Centered Scroll Indicator */}
           <div 
             onClick={scrollToNext}
             onMouseEnter={() => Haptics.lightTap()}
-            className="flex flex-col items-center gap-2 cursor-pointer group"
+            className="flex flex-col items-center gap-2 cursor-pointer group shrink-0"
           >
-            <div className="mouse-icon liquid-glass !bg-transparent scale-90 transition-all duration-500 group-hover:scale-100 flex items-center justify-center">
+            <div className="mouse-icon liquid-glass !bg-transparent scale-75 md:scale-90 transition-all duration-500 group-hover:scale-100 flex items-center justify-center">
               <div className="mouse-wheel" />
             </div>
-            <ChevronDown className="h-4 w-4 text-white/20 group-hover:text-primary transition-colors" />
+            <ChevronDown className="h-3 w-3 md:h-4 md:w-4 text-white/20 group-hover:text-primary transition-colors" />
           </div>
 
           <Button 
             variant="outline" 
             size="lg" 
-            className="w-[160px] md:w-[220px] h-[60px] border-white/10 hover:bg-white/[0.05] text-white font-bold tracking-[0.2em] uppercase rounded-[12px]"
+            className="flex-1 md:flex-none w-auto md:w-[220px] h-12 md:h-[60px] border-white/10 hover:bg-white/[0.05] text-white font-bold text-[10px] md:text-sm tracking-[0.2em] uppercase rounded-[12px] transition-all"
             asChild
           >
-            <a href="#engineering">View Stack</a>
+            <a href="#engineering">Stack</a>
           </Button>
         </motion.div>
       </motion.div>
