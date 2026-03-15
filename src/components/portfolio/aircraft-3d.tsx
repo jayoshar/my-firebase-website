@@ -74,7 +74,7 @@ export function Aircraft3D() {
       geometry.setIndex(indices);
 
       const colors = [];
-      const spectrum = [new THREE.Color(0x3b82f6), new THREE.Color(0x06b6d4), new THREE.Color(0x8b5cf6), new THREE.Color(0x1e3a8a)];
+      const spectrum = [new THREE.Color(0x3b82f6), new THREE.Color(0x06b6d4), new THREE.Color(0x8b5cf6), new THREE.Color(0xd946ef)];
       for (let i = 0; i < vertices.length; i += 3) {
         const t = (vertices[i + 1] + 5.5) / 11.5;
         const mixedColor = new THREE.Color();
@@ -95,14 +95,14 @@ export function Aircraft3D() {
     const handleMouseClick = () => {
       clickCountRef.current += 1;
       
-      // Momentum Stacking Logic: Add exactly 360 degrees (2*PI) per click
+      // Momentum Stacking: Add exactly one full 360 degree (2*PI) rotation per click
       if (clickCountRef.current === 1) {
         targetRotationYRef.current += Math.PI * 2;
       } else if (clickCountRef.current === 2) {
         targetRotationYRef.current += Math.PI * 2;
       } else {
-        // 3+ clicks initiates sustained high-velocity overdrive
-        targetRotationYRef.current += Math.PI * 8; 
+        // 3+ clicks initiates sustained overdrive
+        targetRotationYRef.current += Math.PI * 10; 
       }
 
       if (resetTimeoutRef.current) clearTimeout(resetTimeoutRef.current);
@@ -117,7 +117,7 @@ export function Aircraft3D() {
       if (aircraftRef.current) {
         const gap = targetRotationYRef.current - currentRotationYRef.current;
         if (Math.abs(gap) > 0.0001) {
-          // Quintic easing for mathematical precision and zero jitter
+          // Quintic easing for mathematically precision and zero jitter
           currentRotationYRef.current += gap * 0.06;
         } else {
           currentRotationYRef.current = targetRotationYRef.current;

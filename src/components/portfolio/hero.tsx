@@ -8,8 +8,8 @@ import React, { useEffect, useState, useRef } from "react";
 
 /**
  * @fileOverview Premium "Spectrum-Fluidity" Hero Section.
- * Optimized for 100% device compatibility. 
- * Features a centralized, responsive Action Cluster (Work | Indicator | Stack).
+ * Optimized for multi-device compatibility (Phones, Tablets, Laptops).
+ * Features a symmetric Action Cluster [Work | Indicator | Stack].
  */
 
 const ROLES = [
@@ -86,8 +86,8 @@ function InteractiveChar({ char, index }: { char: string; index: number }) {
 
   return (
     <motion.span
-      initial={{ opacity: 0, scale: 0.8, filter: "blur(12px)" }}
-      animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
       transition={{ 
         duration: 0.8, 
         delay: index * 0.04,
@@ -103,10 +103,9 @@ function InteractiveChar({ char, index }: { char: string; index: number }) {
       <motion.span
         animate={{
           scale: isHovered ? 1.25 : 1,
-          color: isHovered ? "white" : "transparent",
           textShadow: isHovered ? "0 0 20px rgba(59, 130, 246, 0.8)" : "none",
         }}
-        className="inline-block transition-all text-spectrum bg-clip-text text-transparent px-0.5 md:px-1"
+        className="inline-block transition-all text-spectrum bg-clip-text text-transparent px-0.5 md:px-1 font-black"
       >
         {displayText}
       </motion.span>
@@ -172,20 +171,23 @@ export function Hero() {
           IDENTITY_PROFILE // ALPHA_INTEL
         </motion.span>
         
-        <h1 className="text-[clamp(2.2rem,10vw,8rem)] font-black leading-[0.85] tracking-tighter uppercase flex flex-wrap justify-center relative px-2 text-white">
-          {name.split(" ").map((word, wordIdx) => (
-            <span key={wordIdx} className="flex whitespace-nowrap">
-              {word.split("").map((char, charIdx) => (
-                <InteractiveChar 
-                  key={`${wordIdx}-${charIdx}`} 
-                  char={char} 
-                  index={wordIdx * 4 + charIdx} 
-                />
-              ))}
-              {wordIdx < name.split(" ").length - 1 && <span className="w-[0.3em]" />}
-            </span>
-          ))}
-        </h1>
+        <div className="relative group">
+          <h1 className="text-[clamp(2.5rem,12vw,8.5rem)] font-black leading-[0.85] tracking-tighter uppercase flex flex-wrap justify-center relative px-2 text-white">
+            {name.split(" ").map((word, wordIdx) => (
+              <span key={wordIdx} className="flex whitespace-nowrap">
+                {word.split("").map((char, charIdx) => (
+                  <InteractiveChar 
+                    key={`${wordIdx}-${charIdx}`} 
+                    char={char} 
+                    index={wordIdx * 4 + charIdx} 
+                  />
+                ))}
+                {wordIdx < name.split(" ").length - 1 && <span className="w-[0.3em]" />}
+              </span>
+            ))}
+          </h1>
+          <div className="absolute inset-0 bg-primary/5 blur-[120px] -z-10 group-hover:bg-primary/10 transition-colors" />
+        </div>
 
         <motion.div 
           initial={{ opacity: 0, scale: 0.95 }}
@@ -198,7 +200,6 @@ export function Hero() {
               <RoleDecipher text={ROLES[currentRoleIdx]} />
             </motion.div>
           </AnimatePresence>
-          <div className="absolute inset-0 bg-primary/5 blur-[80px] -z-10" />
         </motion.div>
 
         <motion.p 
