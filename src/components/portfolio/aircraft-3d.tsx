@@ -204,10 +204,8 @@ export function Aircraft3D() {
       aria-label="Rhythmic Kinetic 3D Interactive Aircraft"
     >
       <div ref={containerRef} className="w-full h-full cursor-pointer pointer-events-auto" />
-      <div className="absolute inset-0 pointer-events-none border border-primary/5 rounded-[12px]">
-        <div className="absolute top-4 left-4 font-mono text-[8px] md:text-[9px] text-primary/60 uppercase tracking-[0.3em]">
-          AVIONICS_SYNC: KINETIC_MOMENTUM_STABLE
-        </div>
+      <div className="absolute top-4 left-4 font-mono text-[8px] md:text-[9px] text-primary/60 uppercase tracking-[0.3em]">
+        AVIONICS_SYNC: KINETIC_MOMENTUM_STABLE
       </div>
     </div>
   );
