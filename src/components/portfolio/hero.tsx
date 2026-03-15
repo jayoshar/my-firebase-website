@@ -48,8 +48,8 @@ function InteractiveLetter({ char }: { char: string }) {
       }}
       onMouseLeave={() => setIsHovered(false)}
       animate={{
-        scale: isHovered ? 1.1 : 1,
-        y: isHovered ? -2 : 0,
+        scale: isHovered ? 1.15 : 1,
+        y: isHovered ? -4 : 0,
       }}
       className="inline-block cursor-default relative z-50"
     >
@@ -153,11 +153,12 @@ export function Hero() {
           Turning complexity into clarity through rigorous statistical modeling and editorial precision.
         </motion.p>
 
-        <div className="relative flex flex-row items-center justify-center gap-6 md:gap-12 w-full max-w-4xl px-8">
-          <div className="flex-1 flex justify-end">
+        {/* Symmetric Action Cluster using Grid for Absolute Centering */}
+        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-4 md:gap-12 w-full max-w-4xl px-8">
+          <div className="flex justify-end">
             <Button 
               size="lg"
-              className="w-full max-w-[240px] bg-primary hover:bg-primary/90 text-white font-black rounded-xl h-16 shadow-[0_10px_40px_rgba(59,130,246,0.4)] text-[12px] tracking-[0.2em] uppercase transition-all active:scale-95"
+              className="w-full max-w-[200px] md:max-w-[240px] bg-primary hover:bg-primary/90 text-white font-black rounded-xl h-14 md:h-16 shadow-[0_10px_40px_rgba(59,130,246,0.4)] text-[10px] md:text-[12px] tracking-[0.2em] uppercase transition-all active:scale-95"
               asChild
             >
               <a href="#projects" onClick={() => Haptics.solidClick()}>EXPLORE WORK</a>
@@ -172,21 +173,21 @@ export function Hero() {
               Haptics.solidClick();
             }}
           >
-            <div className="w-8 h-12 border-2 border-white/20 rounded-full relative overflow-hidden bg-white/5 backdrop-blur-sm flex items-center justify-center">
+            <div className="w-6 h-10 md:w-8 md:h-12 border-2 border-white/20 rounded-full relative overflow-hidden bg-white/5 backdrop-blur-sm flex items-center justify-center">
               <motion.div 
                 animate={{ y: [-10, 10, -10] }}
                 transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-                className="w-2 h-2 bg-primary rounded-full shadow-[0_0_15px_rgba(59,130,246,1)]" 
+                className="w-1.5 h-1.5 md:w-2 md:h-2 bg-primary rounded-full shadow-[0_0_15px_rgba(59,130,246,1)]" 
               />
             </div>
             <ChevronDown className="h-3 w-3 text-white/30 group-hover:text-primary transition-colors animate-bounce mt-1" />
           </div>
 
-          <div className="flex-1 flex justify-start">
+          <div className="flex justify-start">
             <Button 
               variant="outline"
               size="lg"
-              className="w-full max-w-[240px] border-white/10 bg-[#111111]/80 hover:bg-[#111111] text-white font-black rounded-xl h-16 text-[12px] tracking-[0.2em] uppercase transition-all active:scale-95 border-2"
+              className="w-full max-w-[200px] md:max-w-[240px] border-white/10 bg-[#111111]/80 hover:bg-[#111111] text-white font-black rounded-xl h-14 md:h-16 text-[10px] md:text-[12px] tracking-[0.2em] uppercase transition-all active:scale-95 border-2"
               asChild
             >
               <a href="#engineering" onClick={() => Haptics.solidClick()}>VIEW STACK</a>
