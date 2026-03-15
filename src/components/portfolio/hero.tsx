@@ -44,9 +44,9 @@ function InteractiveLetter({ char }: { char: string }) {
       }}
       onMouseLeave={() => setIsHovered(false)}
       animate={{
-        scale: isHovered ? 1.25 : 1,
-        y: isHovered ? -10 : 0,
-        filter: isHovered ? "drop-shadow(0 0 20px rgba(59, 130, 246, 0.8))" : "none",
+        scale: isHovered ? 1.2 : 1,
+        y: isHovered ? -5 : 0,
+        // REMOVED filter animation to prevent 'invisible text' bug with background-clip: text
       }}
       className="inline-block cursor-default transition-all duration-300 relative z-20"
     >
@@ -119,7 +119,7 @@ export function Hero() {
           transition={{ duration: 1.2, ease: "easeOut" }}
           className="mb-6 relative"
         >
-          {/* Stabilized Name Architecture - Guaranteed Visibility */}
+          {/* Stabilized Name - No parent filters for maximum visibility */}
           <h1 className="text-[clamp(2.5rem,14vw,8.5rem)] font-black leading-[0.8] tracking-tighter uppercase mb-6">
             <span className="text-spectrum">
               {nameArray.map((char, i) => (
@@ -152,18 +152,18 @@ export function Hero() {
           Turning complexity into clarity through rigorous statistical modeling and editorial precision.
         </motion.p>
 
-        {/* Symmetric Action Cluster - Exact Screenshot Fidelity */}
-        <div className="relative flex flex-row items-center justify-center gap-12 md:gap-24 w-full min-h-[120px] px-8">
+        {/* Symmetric side-by-side action buttons with centered scroll indicator */}
+        <div className="relative flex items-center justify-center gap-24 w-full px-8 mt-4 min-h-[100px]">
           {/* Primary Action */}
           <Button 
             size="lg"
-            className="bg-primary hover:bg-primary/90 text-white font-bold rounded-xl h-14 px-10 shadow-[0_10px_40px_rgba(59,130,246,0.4)] text-[11px] md:text-[13px] tracking-[0.2em] uppercase transition-all active:scale-95 flex-shrink-0"
+            className="bg-primary hover:bg-primary/90 text-white font-bold rounded-xl h-14 px-10 shadow-[0_10px_40px_rgba(59,130,246,0.4)] text-[11px] md:text-[13px] tracking-[0.2em] uppercase transition-all active:scale-95"
             asChild
           >
             <a href="#projects" onClick={() => Haptics.solidClick()}>EXPLORE WORK</a>
           </Button>
 
-          {/* Centered Scroll Indicator (Mouse Icon) - Absolute centered for alignment */}
+          {/* Centered Scroll Indicator (Mouse Icon) */}
           <div 
             className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-2 group cursor-pointer transition-all hover:scale-110 z-20" 
             onClick={() => {
@@ -186,7 +186,7 @@ export function Hero() {
           <Button 
             variant="outline"
             size="lg"
-            className="border-white/10 bg-[#111111]/80 hover:bg-[#111111] text-white font-bold rounded-xl h-14 px-10 text-[11px] md:text-[13px] tracking-[0.2em] uppercase transition-all active:scale-95 border-2 flex-shrink-0"
+            className="border-white/10 bg-[#111111]/80 hover:bg-[#111111] text-white font-bold rounded-xl h-14 px-10 text-[11px] md:text-[13px] tracking-[0.2em] uppercase transition-all active:scale-95 border-2"
             asChild
           >
             <a href="#engineering" onClick={() => Haptics.solidClick()}>VIEW STACK</a>

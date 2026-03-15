@@ -71,7 +71,7 @@
 
   /* Robust Spectrum Text Clipping */
   .text-spectrum {
-    @apply text-white; /* Fallback */
+    @apply text-white; /* Robust Fallback */
     background: linear-gradient(to right, #3b82f6, #06b6d4, #8b5cf6, #d946ef, #3b82f6);
     background-size: 200% auto;
     -webkit-background-clip: text;
