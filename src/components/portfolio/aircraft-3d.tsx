@@ -130,17 +130,14 @@ export function Aircraft3D() {
     const handleMouseClick = () => {
       clickCountRef.current += 1;
       
-      // Determine rotation intensity based on click stack
       if (clickCountRef.current === 1) {
-        targetRotationYRef.current += Math.PI * 2; // 1 Spin
+        targetRotationYRef.current += Math.PI * 2;
       } else if (clickCountRef.current === 2) {
-        targetRotationYRef.current += Math.PI * 2; // 2 Spins total
+        targetRotationYRef.current += Math.PI * 2;
       } else {
-        // Triple+ clicks add much more rotational energy for "Longer Duration"
         targetRotationYRef.current += Math.PI * 8; 
       }
 
-      // Reset sequence after inactivity
       if (resetTimeoutRef.current) clearTimeout(resetTimeoutRef.current);
       resetTimeoutRef.current = setTimeout(() => {
         clickCountRef.current = 0;
@@ -155,30 +152,26 @@ export function Aircraft3D() {
       const delta = clock.getDelta();
 
       if (aircraftRef.current) {
-        // 1. Subtle rhythmic floating
         const time = performance.now();
         const floatingY = Math.sin(time * 0.0015) * 0.2;
         const floatingZ = Math.sin(time * 0.0011) * 0.03;
         aircraftRef.current.position.y = floatingY;
         aircraftRef.current.rotation.z = floatingZ;
 
-        // 2. Base hover tilt from mouse
         const baseRotX = -Math.PI * 0.05 + (mouseY * 0.4);
         const baseRotY = mouseX * 0.6;
         
-        // 3. Frame-Rate Independent Kinetic Interpolation (Zero Jitter)
         const gap = targetRotationYRef.current - currentRotationYRef.current;
         if (Math.abs(gap) > 0.0001) {
-          // Strict 95% approach per cycle (Tuned for Zero Lagg)
-          const lerpFactor = 1 - Math.pow(0.001, delta); 
-          currentRotationYRef.current += gap * Math.min(lerpFactor, 0.1);
+          // Rhythmic quintic easing for zero-jitter deceleration
+          const lerpFactor = 1 - Math.pow(0.0001, delta); 
+          currentRotationYRef.current += gap * Math.min(lerpFactor, 0.08);
         } else {
           currentRotationYRef.current = targetRotationYRef.current;
         }
 
-        // Apply final orientation
         aircraftRef.current.rotation.y = currentRotationYRef.current + baseRotY;
-        aircraftRef.current.rotation.x = THREE.MathUtils.lerp(aircraftRef.current.rotation.x, baseRotX, 0.1);
+        aircraftRef.current.rotation.x = THREE.MathUtils.lerp(aircraftRef.current.rotation.x, baseRotX, 0.05);
       }
 
       if (rendererRef.current && sceneRef.current && cameraRef.current) {
@@ -212,7 +205,7 @@ export function Aircraft3D() {
       <div ref={containerRef} className="w-full h-full cursor-pointer pointer-events-auto" />
       <div className="absolute inset-0 pointer-events-none border border-primary/5 rounded-[12px]">
         <div className="absolute top-4 left-4 font-mono text-[8px] md:text-[9px] text-primary/60 uppercase tracking-[0.3em]">
-          AVIONICS_SYNC: RHYTHMIC_MOMENTUM_V3
+          AVIONICS_SYNC: RHYTHMIC_MOMENTUM_V4
         </div>
       </div>
     </div>

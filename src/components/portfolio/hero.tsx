@@ -158,7 +158,7 @@ export function Hero() {
                     const globalIdx = charStartIndex + charIdx;
 
                     return (
-                      <motion.span
+                      <motion.div
                         key={charIdx}
                         initial={{ 
                           opacity: 0, 
@@ -188,10 +188,12 @@ export function Hero() {
                           transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] }
                         }}
                         onMouseEnter={() => Haptics.lightTap()}
-                        className="inline-block cursor-default select-none px-1 transition-all will-change-transform text-spectrum"
+                        className="inline-block cursor-default select-none px-1 transition-all will-change-transform"
                       >
-                        {char}
-                      </motion.span>
+                        <span className="text-spectrum inline-block">
+                          {char}
+                        </span>
+                      </motion.div>
                     );
                   })}
                 </span>
