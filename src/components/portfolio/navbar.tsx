@@ -42,13 +42,13 @@ export function Navbar() {
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-[100] w-full flex justify-center pointer-events-none">
-      <div className="relative w-full h-16 flex items-center justify-center pointer-events-auto overflow-hidden liquid-glass-extensive !rounded-none border-b border-white/5 shadow-[0_15px_40px_rgba(0,0,0,0.6)]">
+      <div className="relative w-full h-16 flex items-center justify-center pointer-events-auto overflow-hidden liquid-glass-extensive !rounded-none border-b border-white/5">
         <div className="container mx-auto max-w-[1200px] flex items-center justify-between h-full px-6">
           <motion.a 
             href="#home"
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
-            className="text-[12px] font-headline font-black tracking-[0.5em] text-white hover:text-primary transition-colors cursor-pointer uppercase inline-flex items-center px-4 md:px-8 pb-4 flex-shrink-0"
+            className="text-[12px] font-headline font-black tracking-[0.5em] text-white hover:text-primary transition-colors cursor-pointer uppercase flex-shrink-0"
             onClick={handleLinkClick}
             aria-label="Home"
           >
@@ -61,7 +61,7 @@ export function Navbar() {
                 <a 
                   key={link.name}
                   href={link.href}
-                  className="font-mono text-[9px] md:text-[10px] uppercase text-white/40 hover:text-white transition-all haptic-hover inline-flex items-center px-4 md:px-8 pb-4 whitespace-nowrap h-full"
+                  className="font-mono text-[9px] md:text-[10px] uppercase text-white/40 hover:text-white transition-all haptic-hover inline-flex items-center px-4 md:px-8 h-full whitespace-nowrap"
                   onClick={handleLinkClick}
                 >
                   {link.name}

@@ -72,8 +72,8 @@ function InteractiveChar({ char, index }: { char: string; index: number }) {
 
   return (
     <motion.span
-      initial={{ opacity: 0, y: 20, filter: "blur(10px)" }}
-      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
       transition={{ 
         duration: 0.8, 
         delay: index * 0.04,
@@ -89,9 +89,9 @@ function InteractiveChar({ char, index }: { char: string; index: number }) {
       <motion.span
         animate={{
           scale: isHovered ? 1.15 : 1,
-          filter: isHovered ? "brightness(1.5) drop-shadow(0 0 10px rgba(59, 130, 246, 0.5))" : "brightness(1) drop-shadow(0 0 0px transparent)",
+          filter: isHovered ? "brightness(1.5) drop-shadow(0 0 10px rgba(59, 130, 246, 0.5))" : "none",
         }}
-        className="inline-block transition-all text-spectrum bg-clip-text text-transparent px-0.5 md:px-1 font-black"
+        className="inline-block transition-all text-spectrum font-black px-0.5 md:px-1"
       >
         {char}
       </motion.span>
@@ -197,16 +197,16 @@ export function Hero() {
           Turning complexity into clarity through rigorous statistical modeling and editorial precision.
         </motion.p>
 
-        {/* Symmetric Action Cluster: [Button] [Indicator] [Button] */}
+        {/* Symmetric Action Cluster: [Explore] [Indicator] [Stack] */}
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           animate={isMounted && isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 1.2, duration: 0.8 }}
-          className="flex flex-row items-center justify-center gap-6 md:gap-10 w-full max-w-full px-4"
+          className="flex flex-row items-center justify-center gap-4 md:gap-10 w-full max-w-full px-4"
         >
           <Button 
             size="lg" 
-            className="flex-1 md:flex-none md:w-[200px] h-12 md:h-[60px] bg-primary hover:bg-primary/90 text-white font-bold text-[9px] md:text-[11px] tracking-[0.2em] uppercase rounded-[12px] shadow-[0_10px_30px_rgba(59,130,246,0.3)] transition-all active:scale-95"
+            className="flex-1 md:flex-none md:w-[220px] h-12 md:h-[64px] bg-primary hover:bg-primary/90 text-white font-bold text-[9px] md:text-[11px] tracking-[0.2em] uppercase rounded-[12px] shadow-[0_10px_30px_rgba(59,130,246,0.3)] transition-all active:scale-95"
             asChild
           >
             <a href="#projects">Explore Work</a>
@@ -226,7 +226,7 @@ export function Hero() {
           <Button 
             variant="outline" 
             size="lg" 
-            className="flex-1 md:flex-none md:w-[200px] h-12 md:h-[60px] border-white/10 hover:bg-white/[0.05] text-white font-bold text-[9px] md:text-[11px] tracking-[0.2em] uppercase rounded-[12px] transition-all active:scale-95"
+            className="flex-1 md:flex-none md:w-[220px] h-12 md:h-[64px] border-white/10 hover:bg-white/[0.05] text-white font-bold text-[9px] md:text-[11px] tracking-[0.2em] uppercase rounded-[12px] transition-all active:scale-95"
             asChild
           >
             <a href="#engineering">View Stack</a>

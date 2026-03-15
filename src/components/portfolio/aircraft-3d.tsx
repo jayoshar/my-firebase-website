@@ -5,8 +5,9 @@ import * as THREE from 'three';
 
 /**
  * @fileOverview High-fidelity Realistic Holographic Spectrum F-22 Raptor.
- * Features a Rhythmic Kinetic Momentum Accumulator:
- * 1 click = 1 rhythmic roll | 2 clicks = 2 rolls | 3+ clicks = Overdrive mode.
+ * Features a Discrete Kinetic Momentum Accumulator:
+ * 1 click = 1 roll | 2 clicks = 2 rolls | 3+ clicks = Overdrive mode.
+ * Optimized for multi-device 60FPS precision.
  */
 
 export function Aircraft3D() {
@@ -17,7 +18,7 @@ export function Aircraft3D() {
   const aircraftRef = useRef<THREE.Group | null>(null);
   const requestRef = useRef<number>(null);
 
-  // Kinetic Momentum State
+  // Momentum State
   const targetRotationYRef = useRef(0);
   const currentRotationYRef = useRef(0);
   const clickCountRef = useRef(0);
@@ -96,11 +97,11 @@ export function Aircraft3D() {
       
       // Momentum Stacking logic
       if (clickCountRef.current === 1) {
-        targetRotationYRef.current += Math.PI * 2; // 1 full roll
+        targetRotationYRef.current += Math.PI * 2;
       } else if (clickCountRef.current === 2) {
-        targetRotationYRef.current += Math.PI * 2; // another roll
+        targetRotationYRef.current += Math.PI * 2;
       } else {
-        targetRotationYRef.current += Math.PI * 8; // overdrive mode
+        targetRotationYRef.current += Math.PI * 8; // Overdrive
       }
 
       if (resetTimeoutRef.current) clearTimeout(resetTimeoutRef.current);
@@ -114,15 +115,13 @@ export function Aircraft3D() {
     const animate = () => {
       if (aircraftRef.current) {
         const gap = targetRotationYRef.current - currentRotationYRef.current;
-        if (Math.abs(gap) > 0.0001) {
-          // Quintic easing for smooth rotation with zero jitter
+        if (Math.abs(gap) > 0.001) {
+          // Smooth quintic-style easing for zero-jitter performance
           currentRotationYRef.current += gap * 0.08;
         } else {
           currentRotationYRef.current = targetRotationYRef.current;
         }
         aircraftRef.current.rotation.y = currentRotationYRef.current;
-        
-        // Stabilized rhythmic hover
         aircraftRef.current.position.y = Math.sin(Date.now() * 0.0015) * 0.15;
       }
       if (rendererRef.current && sceneRef.current && cameraRef.current) {

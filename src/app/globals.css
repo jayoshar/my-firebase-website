@@ -55,6 +55,12 @@
     border: 1px solid rgba(255, 255, 255, 0.08);
   }
 
+  .liquid-glass-extensive {
+    @apply backdrop-blur-[40px] shadow-[0_20px_50px_rgba(0,0,0,0.7)];
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
   .section-container {
     @apply container mx-auto px-6 max-w-[1200px] w-full;
   }
@@ -64,11 +70,12 @@
   }
 
   .text-spectrum {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#3b82f6] via-[#06b6d4] via-[#8b5cf6] via-[#d946ef] to-[#3b82f6];
+    background: linear-gradient(to right, #3b82f6, #06b6d4, #8b5cf6, #d946ef, #3b82f6);
     background-size: 200% auto;
-    animation: text-shine 4s linear infinite;
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
+    animation: text-shine 4s linear infinite;
   }
 
   @keyframes text-shine {
