@@ -33,7 +33,9 @@ export default function Home() {
       <div className="relative z-10">
         <Hero />
         <IdentityProfile />
-        <ProjectsGrid />
+        <div id="projects">
+          <ProjectsGrid />
+        </div>
         <StrategicOutput />
         <AircraftDesegmentation />
         <InteractiveDemo />
@@ -43,7 +45,6 @@ export default function Home() {
         <Footer />
       </div>
 
-      {/* Persistent Status Indicator */}
       <div className="fixed bottom-8 left-8 z-[100] hidden lg:block">
         <div className="h-10 w-10 rounded-full border border-white/10 flex items-center justify-center bg-black/40 backdrop-blur-md">
           <span className="font-headline font-black text-[12px] text-white/40">N</span>

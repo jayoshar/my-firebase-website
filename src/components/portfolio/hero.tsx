@@ -51,11 +51,9 @@ function InteractiveLetter({ char }: { char: string }) {
         scale: isHovered ? 1.15 : 1,
         y: isHovered ? -4 : 0,
       }}
-      className="inline-block cursor-default relative z-50"
+      className="inline-block cursor-default relative z-50 text-spectrum"
     >
-      <span className="text-spectrum">
-        {char === " " ? "\u00A0" : displayText}
-      </span>
+      {char === " " ? "\u00A0" : displayText}
     </motion.span>
   );
 }
@@ -153,7 +151,6 @@ export function Hero() {
           Turning complexity into clarity through rigorous statistical modeling and editorial precision.
         </motion.p>
 
-        {/* Symmetric Action Cluster: Horizontal Side-by-Side Configuration */}
         <div className="flex flex-row items-center justify-center gap-6 md:gap-12 w-full max-w-4xl px-8">
           <Button 
             size="lg"
