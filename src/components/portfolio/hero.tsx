@@ -58,7 +58,7 @@ function RoleDecipher({ text }: { text: string }) {
             opacity: 1,
             color: isDeciphered ? "hsl(var(--primary))" : "rgba(59, 130, 246, 0.4)"
           }}
-          className="text-primary font-mono text-[8px] md:text-2xl font-black tracking-[0.2em] uppercase inline-block"
+          className="text-primary font-mono text-[10px] md:text-2xl font-black tracking-[0.2em] uppercase inline-block"
         >
           {char === " " ? "\u00A0" : char}
         </motion.span>
@@ -68,21 +68,7 @@ function RoleDecipher({ text }: { text: string }) {
 }
 
 function InteractiveChar({ char, index }: { char: string; index: number }) {
-  const [displayText, setDisplayText] = useState(char);
   const [isHovered, setIsHovered] = useState(false);
-
-  useEffect(() => {
-    let iteration = 0;
-    const interval = setInterval(() => {
-      setDisplayText(GLYPHS[Math.floor(Math.random() * GLYPHS.length)]);
-      iteration++;
-      if (iteration > 5 + index) {
-        setDisplayText(char);
-        clearInterval(interval);
-      }
-    }, 30);
-    return () => clearInterval(interval);
-  }, [char, index]);
 
   return (
     <motion.span
@@ -102,12 +88,12 @@ function InteractiveChar({ char, index }: { char: string; index: number }) {
     >
       <motion.span
         animate={{
-          scale: isHovered ? 1.25 : 1,
-          textShadow: isHovered ? "0 0 20px rgba(59, 130, 246, 0.8)" : "none",
+          scale: isHovered ? 1.15 : 1,
+          filter: isHovered ? "brightness(1.5) drop-shadow(0 0 10px rgba(59, 130, 246, 0.5))" : "brightness(1) drop-shadow(0 0 0px transparent)",
         }}
         className="inline-block transition-all text-spectrum bg-clip-text text-transparent px-0.5 md:px-1 font-black"
       >
-        {displayText}
+        {char}
       </motion.span>
     </motion.span>
   );
