@@ -7,7 +7,7 @@ import { Haptics } from "@/lib/haptics";
 import React, { useEffect, useState } from "react";
 
 const ROLES = [
-  "INSIGHTS STRATAQPWS",
+  "INSIGHTS STRATEGIST",
   "DATA ANALYST",
   "STATISTICAL MODELER",
   "ANALYTICS ENGINEER"
@@ -71,15 +71,29 @@ export function Hero() {
           IDENTITY_PROFILE // ALPHA_INTEL
         </motion.span>
 
+        {/* Identity Assembly - Re-engineered for 100% Visibility */}
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.2, ease: "easeOut" }}
           className="mb-8"
         >
-          <h1 className="text-[clamp(3rem,15vw,10rem)] font-black leading-[0.8] tracking-tighter uppercase mb-6">
-            <span className="bg-gradient-to-r from-blue-400 via-blue-500 to-purple-500 bg-clip-text text-transparent">
-              JAY SHARMA
+          <h1 className="text-[clamp(2.5rem,12vw,8.5rem)] font-black leading-[0.8] tracking-tighter uppercase mb-6 flex flex-col items-center">
+            <span className="relative inline-block text-white">
+              {/* Stable Base Text */}
+              <span className="absolute inset-0 text-transparent bg-gradient-to-r from-blue-400 via-blue-500 to-purple-500 bg-clip-text">
+                JAY SHARMA
+              </span>
+              <span className="opacity-0">JAY SHARMA</span>
+              
+              {/* Dynamic Glow Overlay */}
+              <motion.span 
+                animate={{ opacity: [0.3, 0.6, 0.3] }}
+                transition={{ duration: 4, repeat: Infinity }}
+                className="absolute inset-0 blur-2xl bg-gradient-to-r from-blue-400 via-blue-500 to-purple-500 bg-clip-text text-transparent pointer-events-none"
+              >
+                JAY SHARMA
+              </motion.span>
             </span>
           </h1>
         </motion.div>
@@ -102,23 +116,25 @@ export function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.5, duration: 1 }}
-          className="text-white/60 text-[clamp(0.9rem,2.5vw,1.2rem)] font-light leading-relaxed max-w-2xl mb-16 tracking-tight"
+          className="text-white/60 text-[clamp(0.9rem,2vw,1.2rem)] font-light leading-relaxed max-w-2xl mb-16 tracking-tight px-4"
         >
           Turning complexity into clarity through rigorous statistical modeling and editorial precision.
         </motion.p>
 
-        {/* Action Cluster - Re-engineered for perfect symmetry */}
-        <div className="flex flex-row items-center justify-center gap-6 md:gap-14 w-full">
+        {/* Action Cluster - High-Fidelity Symmetric Side-by-Side Layout */}
+        <div className="relative flex flex-row items-center justify-center gap-12 md:gap-24 w-full">
+          {/* Primary Action */}
           <Button 
             size="lg"
             className="bg-primary hover:bg-primary/90 text-white font-bold rounded-xl h-14 px-10 shadow-[0_10px_40px_rgba(59,130,246,0.4)] text-[11px] md:text-[13px] tracking-widest uppercase transition-all active:scale-95"
             asChild
           >
-            <a href="#projects">EXPLORE WORK</a>
+            <a href="#projects" onClick={() => Haptics.solidClick()}>EXPLORE WORK</a>
           </Button>
 
+          {/* Centered Scroll Indicator (Mouse Icon) */}
           <div 
-            className="flex flex-col items-center gap-2 group cursor-pointer transition-all hover:scale-110" 
+            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-2 group cursor-pointer transition-all hover:scale-110 z-20" 
             onClick={() => {
               document.getElementById('identity')?.scrollIntoView({ behavior: 'smooth' });
               Haptics.solidClick();
@@ -134,13 +150,14 @@ export function Hero() {
             <ChevronDown className="h-3 w-3 text-white/30 group-hover:text-primary transition-colors animate-bounce" />
           </div>
 
+          {/* Secondary Action */}
           <Button 
             variant="outline"
             size="lg"
             className="border-white/10 bg-[#111111]/80 hover:bg-[#111111] text-white font-bold rounded-xl h-14 px-10 text-[11px] md:text-[13px] tracking-widest uppercase transition-all active:scale-95 border-2"
             asChild
           >
-            <a href="#engineering">VIEW STACK</a>
+            <a href="#engineering" onClick={() => Haptics.solidClick()}>VIEW STACK</a>
           </Button>
         </div>
       </div>
