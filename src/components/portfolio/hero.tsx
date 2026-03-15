@@ -4,7 +4,7 @@ import { motion, useMotionValue, useSpring, useTransform, AnimatePresence, useIn
 import { Button } from "@/components/ui/button";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { Haptics } from "@/lib/haptics";
-import React, { useEffect, useState, useMemo, useRef } from "react";
+import React, { useEffect, useState, useRef } from "react";
 
 /**
  * @fileOverview Premium "Spectrum-Fluidity" Hero Section.
@@ -144,7 +144,7 @@ export function Hero() {
           </motion.span>
           
           <h1 
-            className="text-[clamp(3.5rem,11vw,8.5rem)] font-black text-white leading-[0.85] tracking-tight uppercase flex flex-wrap justify-center gap-x-[0.15em] relative text-spectrum"
+            className="text-[clamp(3.5rem,11vw,8.5rem)] font-black leading-[0.85] tracking-tight uppercase flex flex-wrap justify-center gap-x-[0.15em] relative text-spectrum"
             style={{ transform: "translateZ(50px)" }}
           >
             {name.split(" ").map((word, wordIdx) => {
@@ -183,8 +183,8 @@ export function Hero() {
                         }}
                         whileHover={{ 
                           scale: 1.15,
-                          filter: "brightness(1.5) drop-shadow(0 0 15px rgba(59, 130, 246, 0.5))",
-                          transition: { duration: 0.3, ease: "easeOut" }
+                          filter: "brightness(1.5) drop-shadow(0 0 25px rgba(59, 130, 246, 0.6))",
+                          transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] }
                         }}
                         onMouseEnter={() => Haptics.lightTap()}
                         className="inline-block cursor-default select-none px-1 transition-all will-change-transform"
@@ -251,23 +251,23 @@ export function Hero() {
           Turning complexity into clarity through rigorous statistical modeling and editorial precision.
         </motion.p>
 
-        {/* UNIFIED ACTION CLUSTER: Explore Work | Scroll Indicator | View Stack */}
+        {/* UNIFIED ACTION CLUSTER: Explore | Indicator | View */}
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           animate={isMounted && isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ delay: 1.2, duration: 0.8 }}
-          className="flex items-center justify-center gap-6 w-full pointer-events-auto"
+          className="flex flex-row items-center justify-center gap-6 w-full pointer-events-auto"
           style={{ transform: "translateZ(100px)" }}
         >
           <Button 
             size="lg" 
-            className="w-[200px] md:w-[220px] h-[60px] bg-primary hover:bg-primary/90 text-white font-bold tracking-[0.2em] uppercase rounded-[12px] shadow-[0_10px_30px_rgba(59,130,246,0.3)] active:scale-[0.98] transition-all"
+            className="w-[180px] md:w-[220px] h-[60px] bg-primary hover:bg-primary/90 text-white font-bold tracking-[0.2em] uppercase rounded-[12px] shadow-[0_10px_30px_rgba(59,130,246,0.3)] active:scale-[0.98] transition-all"
             asChild
           >
             <a href="#analyses">Explore Work <ArrowRight className="ml-2 h-4 w-4" /></a>
           </Button>
 
-          {/* CENTRAL TACTICAL SCROLL PROMPT - Synchronized with Footer */}
+          {/* CENTRAL TACTICAL SCROLL PROMPT */}
           <motion.div 
             onClick={scrollToNext}
             onMouseEnter={() => Haptics.lightTap()}
@@ -285,7 +285,7 @@ export function Hero() {
           <Button 
             variant="outline" 
             size="lg" 
-            className="w-[200px] md:w-[220px] h-[60px] border-white/10 hover:bg-white/[0.05] text-white font-bold tracking-[0.2em] uppercase rounded-[12px] active:scale-[0.98] transition-all"
+            className="w-[180px] md:w-[220px] h-[60px] border-white/10 hover:bg-white/[0.05] text-white font-bold tracking-[0.2em] uppercase rounded-[12px] active:scale-[0.98] transition-all"
             asChild
           >
             <a href="#engineering">View Stack</a>
