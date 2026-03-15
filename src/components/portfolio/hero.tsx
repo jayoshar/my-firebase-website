@@ -7,11 +7,11 @@ import { Haptics } from "@/lib/haptics";
 import React, { useEffect, useState, useRef } from "react";
 
 const ROLES = [
+  "INSIGHTS STRATAQ PWS",
   "DATA ANALYST",
-  "DATA SCIENTIST",
-  "ANALYTICS ENGINEER",
   "STATISTICAL MODELER",
-  "INSIGHTS STRATEGIST"
+  "ANALYTICS ENGINEER",
+  "DATA SCIENTIST"
 ];
 
 const GLYPHS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ$%&*@#";
@@ -43,16 +43,16 @@ function RoleDecipher({ text }: { text: string }) {
   }, [text]);
 
   return (
-    <div className="relative z-10 flex flex-wrap justify-center gap-1 min-h-[30px] md:min-h-[50px] px-4">
+    <div className="relative z-10 flex flex-wrap justify-center gap-4 min-h-[30px] md:min-h-[60px] px-4">
       {displayText.split("").map((char, i) => (
         <motion.span
           key={`${text}-${i}`}
           initial={{ opacity: 0 }}
           animate={{ 
             opacity: 1,
-            color: isDeciphered ? "hsl(var(--primary))" : "rgba(59, 130, 246, 0.4)"
+            color: isDeciphered ? "rgba(59, 130, 246, 0.8)" : "rgba(59, 130, 246, 0.3)"
           }}
-          className="text-primary font-mono text-[10px] md:text-2xl font-black tracking-[0.2em] uppercase inline-block"
+          className="font-mono text-[12px] md:text-3xl font-black tracking-[0.4em] uppercase inline-block"
         >
           {char === " " ? "\u00A0" : char}
         </motion.span>
@@ -116,7 +116,7 @@ export function Hero() {
     setIsMounted(true);
     const roleInterval = setInterval(() => {
       setCurrentRoleIdx((prev) => (prev + 1) % ROLES.length);
-    }, 4000);
+    }, 4500);
 
     const handleMouseMove = (e: MouseEvent) => {
       mouseX.set(e.clientX / window.innerWidth - 0.5);
@@ -152,11 +152,12 @@ export function Hero() {
           initial={{ opacity: 0, y: 10 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 1, delay: 0.2 }}
-          className="font-mono text-[8px] md:text-[10px] tracking-[0.5em] text-white/30 uppercase inline-block mb-8 px-4"
+          className="font-mono text-[8px] md:text-[10px] tracking-[0.5em] text-white/20 uppercase inline-block mb-8 px-4"
         >
           IDENTITY_PROFILE // ALPHA_INTEL
         </motion.span>
         
+        {/* Name Area - NO CHANGES MADE AS REQUESTED */}
         <div className="relative group mb-12 w-full">
           <h1 className="text-[clamp(2.5rem,12vw,8.5rem)] font-black leading-[0.85] tracking-tighter uppercase flex flex-wrap justify-center relative px-2 text-white">
             {name.split(" ").map((word, wordIdx) => (
@@ -179,7 +180,7 @@ export function Hero() {
           initial={{ opacity: 0, scale: 0.95 }}
           animate={isInView ? { opacity: 1, scale: 1 } : {}}
           transition={{ delay: 0.8, duration: 1.2 }}
-          className="relative group p-4 w-full max-w-[90vw] md:min-w-[500px]"
+          className="relative group p-4 w-full max-w-[90vw] md:min-w-[600px] mb-8"
         >
           <AnimatePresence mode="wait">
             <motion.div key={currentRoleIdx} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
@@ -197,17 +198,17 @@ export function Hero() {
           Turning complexity into clarity through rigorous statistical modeling and editorial precision.
         </motion.p>
 
-        {/* Symmetric Action Cluster */}
+        {/* Symmetric Action Cluster - Side-by-Side as per Screenshot */}
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 1.2, duration: 0.8 }}
-          className="flex flex-row items-center justify-center gap-4 md:gap-24 w-full max-w-full px-4 relative"
+          className="flex flex-row items-center justify-center gap-6 md:gap-32 w-full max-w-full px-4 relative"
         >
           <div className="flex-1 flex justify-end">
             <Button 
               size="lg" 
-              className="w-[130px] md:w-[220px] h-11 md:h-[64px] bg-primary hover:bg-primary/90 text-white font-bold text-[8px] md:text-[11px] tracking-[0.2em] uppercase rounded-[12px] shadow-[0_10px_30px_rgba(59,130,246,0.3)] transition-all active:scale-95"
+              className="w-[140px] md:w-[240px] h-12 md:h-[64px] bg-primary hover:bg-primary/90 text-white font-bold text-[9px] md:text-[12px] tracking-[0.2em] uppercase rounded-[12px] shadow-[0_15px_35px_rgba(59,130,246,0.3)] transition-all active:scale-95"
               asChild
             >
               <a href="#projects">Explore Work</a>
@@ -220,17 +221,17 @@ export function Hero() {
             onMouseEnter={() => Haptics.lightTap()}
             className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-2 cursor-pointer group shrink-0 transition-transform hover:scale-110 z-20"
           >
-            <div className="mouse-icon liquid-glass !bg-transparent scale-75 md:scale-90 border-white/20 group-hover:border-primary/60 transition-all flex items-center justify-center">
+            <div className="mouse-icon liquid-glass !bg-transparent scale-75 md:scale-90 border-white/10 group-hover:border-primary/60 transition-all flex items-center justify-center">
               <div className="mouse-wheel bg-primary shadow-[0_0_10px_rgba(59,130,246,1)]" />
             </div>
-            <ChevronDown className="h-3 w-3 md:h-4 md:w-4 text-white/20 group-hover:text-primary transition-colors animate-bounce" />
+            <ChevronDown className="h-3 w-3 md:h-4 md:w-4 text-white/10 group-hover:text-primary transition-colors animate-bounce" />
           </div>
 
           <div className="flex-1 flex justify-start">
             <Button 
               variant="outline" 
               size="lg" 
-              className="w-[130px] md:w-[220px] h-11 md:h-[64px] border-white/10 hover:bg-white/[0.05] text-white font-bold text-[8px] md:text-[11px] tracking-[0.2em] uppercase rounded-[12px] transition-all active:scale-95"
+              className="w-[140px] md:w-[240px] h-12 md:h-[64px] border-white/10 bg-white/[0.02] hover:bg-white/[0.05] text-white font-bold text-[9px] md:text-[12px] tracking-[0.2em] uppercase rounded-[12px] transition-all active:scale-95"
               asChild
             >
               <a href="#engineering">View Stack</a>
@@ -239,7 +240,7 @@ export function Hero() {
         </motion.div>
       </motion.div>
 
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff02_1px,transparent_1px),linear-gradient(to_bottom,#ffffff02_1px,transparent_1px)] bg-[size:50px_50px] pointer-events-none opacity-20" />
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff01_1px,transparent_1px),linear-gradient(to_bottom,#ffffff01_1px,transparent_1px)] bg-[size:60px_60px] pointer-events-none opacity-20" />
     </section>
   );
 }
