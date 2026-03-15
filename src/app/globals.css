@@ -94,9 +94,11 @@
 
   /* High-Precision Typographic Stabilization */
   .text-spectrum {
-    @apply inline-block bg-clip-text text-transparent bg-gradient-to-r from-[#3b82f6] via-[#06b6d4] via-[#8b5cf6] via-[#d946ef] to-[#3b82f6];
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#3b82f6] via-[#06b6d4] via-[#8b5cf6] via-[#d946ef] to-[#3b82f6];
     background-size: 200% auto;
     animation: text-shine 4s linear infinite;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
   }
 
   @keyframes text-shine {

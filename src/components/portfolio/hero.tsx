@@ -9,6 +9,7 @@ import React, { useEffect, useState, useRef } from "react";
 /**
  * @fileOverview Premium "Spectrum-Fluidity" Hero Section.
  * Features a perfectly aligned Centralized Action Cluster and a fluid, gradient-mapped name assembly.
+ * Production-ready character clipping and security-hardened interactivity.
  */
 
 const ROLES = [
@@ -144,7 +145,7 @@ export function Hero() {
           </motion.span>
           
           <h1 
-            className="text-[clamp(3.5rem,11vw,8.5rem)] font-black leading-[0.85] tracking-tight uppercase flex flex-wrap justify-center gap-x-[0.15em] relative text-spectrum"
+            className="text-[clamp(3.5rem,11vw,8.5rem)] font-black leading-[0.85] tracking-tight uppercase flex flex-wrap justify-center gap-x-[0.15em] relative"
             style={{ transform: "translateZ(50px)" }}
           >
             {name.split(" ").map((word, wordIdx) => {
@@ -187,7 +188,7 @@ export function Hero() {
                           transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] }
                         }}
                         onMouseEnter={() => Haptics.lightTap()}
-                        className="inline-block cursor-default select-none px-1 transition-all will-change-transform"
+                        className="inline-block cursor-default select-none px-1 transition-all will-change-transform text-spectrum"
                       >
                         {char}
                       </motion.span>
