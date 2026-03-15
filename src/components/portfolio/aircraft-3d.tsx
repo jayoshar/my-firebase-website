@@ -6,7 +6,7 @@ import * as THREE from 'three';
 /**
  * @fileOverview High-fidelity Realistic Holographic Spectrum F-22 Raptor.
  * Features a Kinetic Momentum Stacking System for rhythmic, stacked spinning.
- * click 1 = 1 spin | click 2 = 2 spins | click 3+ = Extended duration.
+ * click 1 = 1 spin | click 2 = 2 spins | click 3+ = Overdrive mode.
  */
 
 export function Aircraft3D() {
@@ -135,13 +135,14 @@ export function Aircraft3D() {
       } else if (clickCountRef.current === 2) {
         targetRotationYRef.current += Math.PI * 2;
       } else {
-        targetRotationYRef.current += Math.PI * 8; 
+        // Extended Overdrive Spin
+        targetRotationYRef.current += Math.PI * 10; 
       }
 
       if (resetTimeoutRef.current) clearTimeout(resetTimeoutRef.current);
       resetTimeoutRef.current = setTimeout(() => {
         clickCountRef.current = 0;
-      }, 1200);
+      }, 1500);
     };
     
     containerRef.current.addEventListener('click', handleMouseClick);
@@ -164,8 +165,8 @@ export function Aircraft3D() {
         const gap = targetRotationYRef.current - currentRotationYRef.current;
         if (Math.abs(gap) > 0.0001) {
           // Rhythmic quintic easing for zero-jitter deceleration
-          const lerpFactor = 1 - Math.pow(0.0001, delta); 
-          currentRotationYRef.current += gap * Math.min(lerpFactor, 0.08);
+          const lerpFactor = 1 - Math.pow(0.00001, delta); 
+          currentRotationYRef.current += gap * Math.min(lerpFactor, 0.1);
         } else {
           currentRotationYRef.current = targetRotationYRef.current;
         }
@@ -205,7 +206,7 @@ export function Aircraft3D() {
       <div ref={containerRef} className="w-full h-full cursor-pointer pointer-events-auto" />
       <div className="absolute inset-0 pointer-events-none border border-primary/5 rounded-[12px]">
         <div className="absolute top-4 left-4 font-mono text-[8px] md:text-[9px] text-primary/60 uppercase tracking-[0.3em]">
-          AVIONICS_SYNC: RHYTHMIC_MOMENTUM_V4
+          AVIONICS_SYNC: KINETIC_MOMENTUM_STABLE
         </div>
       </div>
     </div>

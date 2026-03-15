@@ -9,7 +9,6 @@ import React, { useEffect, useState, useRef } from "react";
 /**
  * @fileOverview Premium "Spectrum-Fluidity" Hero Section.
  * Features a perfectly aligned Centralized Action Cluster and a fluid, gradient-mapped name assembly.
- * Production-ready character clipping and security-hardened interactivity.
  */
 
 const ROLES = [
@@ -160,19 +159,15 @@ export function Hero() {
                     return (
                       <motion.div
                         key={charIdx}
-                        initial={{ 
-                          opacity: 0, 
-                          y: 20,
-                          scale: 0.8
-                        }}
+                        initial={{ opacity: 0, y: 30, filter: "blur(15px)" }}
                         animate={isMounted && isInView ? { 
                           opacity: 1, 
                           y: 0, 
-                          scale: 1
+                          filter: "blur(0px)" 
                         } : { 
                           opacity: 0, 
-                          y: 20,
-                          scale: 0.8
+                          y: 30, 
+                          filter: "blur(15px)" 
                         }}
                         transition={{ 
                           duration: 1.2, 
@@ -180,14 +175,13 @@ export function Hero() {
                           ease: [0.22, 1, 0.36, 1] 
                         }}
                         whileHover={{ 
-                          scale: 1.15,
-                          filter: "brightness(1.5) drop-shadow(0 0 25px rgba(59, 130, 246, 0.6))",
-                          transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] }
+                          scale: 1.2,
+                          filter: "brightness(1.5) drop-shadow(0 0 20px rgba(59, 130, 246, 0.5))",
                         }}
                         onMouseEnter={() => Haptics.lightTap()}
-                        className="inline-block cursor-default select-none px-1 transition-all will-change-transform"
+                        className="inline-block cursor-default select-none transition-all will-change-transform"
                       >
-                        <span className="text-spectrum inline-block">
+                        <span className="text-spectrum block px-1">
                           {char}
                         </span>
                       </motion.div>
@@ -256,7 +250,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={isMounted && isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ delay: 1.2, duration: 0.8 }}
-          className="flex flex-row items-center justify-center gap-6 w-full pointer-events-auto"
+          className="flex flex-row items-center justify-center gap-8 w-full pointer-events-auto"
           style={{ transform: "translateZ(100px)" }}
         >
           <Button 
@@ -273,9 +267,6 @@ export function Hero() {
             onMouseEnter={() => Haptics.lightTap()}
             className="flex flex-col items-center gap-3 group cursor-pointer py-4"
           >
-            <p className="font-mono text-[7px] tracking-[0.4em] text-white/20 uppercase transition-colors group-hover:text-primary text-center">
-              INITIATE
-            </p>
             <div className="mouse-icon group-hover:border-primary/60 liquid-glass !bg-transparent scale-90 transition-all duration-500 group-hover:scale-100 flex items-center justify-center">
               <div className="mouse-wheel !top-2 !bottom-auto animate-bounce bg-primary shadow-[0_0_10px_rgba(59,130,246,0.8)]" />
             </div>
