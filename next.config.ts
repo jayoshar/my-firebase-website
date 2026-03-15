@@ -15,6 +15,12 @@ const nextConfig: NextConfig = {
       { protocol: 'https', hostname: 'lh3.googleusercontent.com' },
     ],
   },
+  experimental: {
+    allowedDevOrigins: [
+      '6000-firebase-studio-1773023590127.cluster-cbeiita7rbe7iuwhvjs5zww2i4.cloudworkstations.dev',
+      '9000-firebase-studio-1773023590127.cluster-cbeiita7rbe7iuwhvjs5zww2i4.cloudworkstations.dev'
+    ]
+  }
 };
 
 export default nextConfig;

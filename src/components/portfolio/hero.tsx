@@ -66,8 +66,8 @@ function InteractiveChar({ char, index }: { char: string; index: number }) {
 
   return (
     <motion.span
-      initial={{ opacity: 0, scale: 0.8 }}
-      animate={{ opacity: 1, scale: 1 }}
+      initial={{ opacity: 0, filter: "blur(20px)", y: 20 }}
+      animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
       transition={{ 
         duration: 0.8, 
         delay: index * 0.04,
@@ -82,10 +82,14 @@ function InteractiveChar({ char, index }: { char: string; index: number }) {
         }}
         onMouseLeave={() => setIsHovered(false)}
         animate={{
-          scale: isHovered ? 1.1 : 1,
-          y: isHovered ? -4 : 0,
+          scale: isHovered ? 1.15 : 1,
+          y: isHovered ? -8 : 0,
         }}
-        className="inline-block transition-all text-spectrum font-black select-none cursor-default px-[0.02em]"
+        className="inline-block transition-all text-spectrum font-black select-none cursor-default px-[0.02em] backface-hidden"
+        style={{
+          WebkitBackgroundClip: 'text',
+          backgroundClip: 'text',
+        }}
       >
         {char}
       </motion.span>
@@ -154,7 +158,7 @@ export function Hero() {
         </motion.span>
         
         <div className="relative group mb-12 w-full">
-          <h1 className="text-[clamp(2.5rem,10vw,8.5rem)] font-black leading-[0.85] tracking-tighter uppercase flex flex-wrap justify-center relative px-2 text-white">
+          <h1 className="text-[clamp(2.5rem,12vw,8.5rem)] font-black leading-[0.85] tracking-tighter uppercase flex flex-wrap justify-center relative px-2 text-white">
             {name.split(" ").map((word, wordIdx) => (
               <span key={wordIdx} className="flex whitespace-nowrap">
                 {word.split("").map((char, charIdx) => (
@@ -193,28 +197,28 @@ export function Hero() {
           Turning complexity into clarity through rigorous statistical modeling and editorial precision.
         </motion.p>
 
-        {/* Symmetric Action Cluster: [Explore] [Indicator] [Stack] */}
+        {/* Symmetric Action Cluster */}
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 1.2, duration: 0.8 }}
-          className="flex flex-row items-center justify-center gap-4 md:gap-16 w-full max-w-full px-4 relative"
+          className="flex flex-row items-center justify-center gap-4 md:gap-24 w-full max-w-full px-4 relative"
         >
           <div className="flex-1 flex justify-end">
             <Button 
               size="lg" 
-              className="w-[140px] md:w-[220px] h-12 md:h-[64px] bg-primary hover:bg-primary/90 text-white font-bold text-[9px] md:text-[11px] tracking-[0.2em] uppercase rounded-[12px] shadow-[0_10px_30px_rgba(59,130,246,0.3)] transition-all active:scale-95"
+              className="w-[130px] md:w-[220px] h-11 md:h-[64px] bg-primary hover:bg-primary/90 text-white font-bold text-[8px] md:text-[11px] tracking-[0.2em] uppercase rounded-[12px] shadow-[0_10px_30px_rgba(59,130,246,0.3)] transition-all active:scale-95"
               asChild
             >
               <a href="#projects">Explore Work</a>
             </Button>
           </div>
 
-          {/* Center Scroll Indicator - Anchor Mathematically */}
+          {/* Center Scroll Indicator - Absolute Centered */}
           <div 
             onClick={scrollToNext}
             onMouseEnter={() => Haptics.lightTap()}
-            className="flex flex-col items-center gap-2 cursor-pointer group shrink-0 transition-transform hover:scale-110 z-20"
+            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-2 cursor-pointer group shrink-0 transition-transform hover:scale-110 z-20"
           >
             <div className="mouse-icon liquid-glass !bg-transparent scale-75 md:scale-90 border-white/20 group-hover:border-primary/60 transition-all flex items-center justify-center">
               <div className="mouse-wheel bg-primary shadow-[0_0_10px_rgba(59,130,246,1)]" />
@@ -226,7 +230,7 @@ export function Hero() {
             <Button 
               variant="outline" 
               size="lg" 
-              className="w-[140px] md:w-[220px] h-12 md:h-[64px] border-white/10 hover:bg-white/[0.05] text-white font-bold text-[9px] md:text-[11px] tracking-[0.2em] uppercase rounded-[12px] transition-all active:scale-95"
+              className="w-[130px] md:w-[220px] h-11 md:h-[64px] border-white/10 hover:bg-white/[0.05] text-white font-bold text-[8px] md:text-[11px] tracking-[0.2em] uppercase rounded-[12px] transition-all active:scale-95"
               asChild
             >
               <a href="#engineering">View Stack</a>

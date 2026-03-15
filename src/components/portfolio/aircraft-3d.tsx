@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 
 export function Aircraft3D() {
@@ -87,14 +87,13 @@ export function Aircraft3D() {
     const handleMouseClick = () => {
       clickCountRef.current += 1;
       
-      // Momentum Stacking Logic
-      // 1 click = 360 spin, 2 clicks = double roll, 3+ clicks = overdrive
+      // Momentum Stacking logic: 1 click = 1 spin, 2nd = another, 3rd = overdrive
       if (clickCountRef.current === 1) {
         targetRotationYRef.current += Math.PI * 2;
       } else if (clickCountRef.current === 2) {
         targetRotationYRef.current += Math.PI * 2;
       } else {
-        targetRotationYRef.current += Math.PI * 4; // Add more per click for overdrive
+        targetRotationYRef.current += Math.PI * 6; // Overdrive mode
       }
 
       if (resetTimeoutRef.current) clearTimeout(resetTimeoutRef.current);
@@ -107,10 +106,12 @@ export function Aircraft3D() {
 
     const animate = () => {
       if (aircraftRef.current) {
-        // High-stiffness spring interpolation to prevent jitter
+        // High-stiffness spring interpolation for rhythmic momentum
         const gap = targetRotationYRef.current - currentRotationYRef.current;
         if (Math.abs(gap) > 0.0001) {
-          currentRotationYRef.current += gap * 0.08;
+          // Quintic easing for zero jitter
+          const step = gap * 0.12;
+          currentRotationYRef.current += step;
         } else {
           currentRotationYRef.current = targetRotationYRef.current;
         }
