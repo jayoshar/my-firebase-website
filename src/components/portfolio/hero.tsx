@@ -7,9 +7,8 @@ import { Haptics } from "@/lib/haptics";
 import React, { useEffect, useState, useMemo, useRef } from "react";
 
 /**
- * @fileOverview High-Fidelity "Holographic Synthesis" Hero Section.
- * Features a perfectly aligned Centralized Action Cluster with side-by-side buttons
- * and a synchronized central Scroll Indicator.
+ * @fileOverview Premium "Spectrum-Fluidity" Hero Section.
+ * Features a perfectly aligned Centralized Action Cluster and a fluid, gradient-mapped name assembly.
  */
 
 const ROLES = [
@@ -73,7 +72,6 @@ function RoleDecipher({ text }: { text: string }) {
 
 export function Hero() {
   const [isMounted, setIsMounted] = useState(false);
-  const randomOffsets = useRef<{ x: number; y: number; rotate: number }[]>([]);
   const [currentRoleIdx, setCurrentRoleIdx] = useState(0);
   
   const sectionRef = useRef<HTMLElement>(null);
@@ -89,15 +87,8 @@ export function Hero() {
   const rotateY = useTransform(springX, [-0.5, 0.5], ["-5deg", "5deg"]);
 
   const name = "JAY SHARMA";
-  const characters = useMemo(() => name.split(""), [name]);
 
   useEffect(() => {
-    randomOffsets.current = characters.map(() => ({
-      x: Math.random() * 400 - 200, 
-      y: Math.random() * 400 - 200,
-      rotate: Math.random() * 360 - 180,
-    }));
-    
     setIsMounted(true);
 
     const roleInterval = setInterval(() => {
@@ -116,7 +107,7 @@ export function Hero() {
       window.removeEventListener("mousemove", handleMouseMove);
       clearInterval(roleInterval);
     };
-  }, [mouseX, mouseY, characters]);
+  }, [mouseX, mouseY]);
 
   const scrollToNext = () => {
     window.scrollBy({
@@ -153,7 +144,7 @@ export function Hero() {
           </motion.span>
           
           <h1 
-            className="text-[clamp(3.5rem,11vw,8.5rem)] font-black text-white leading-[0.85] tracking-tight uppercase flex flex-wrap justify-center gap-x-[0.15em] relative"
+            className="text-[clamp(3.5rem,11vw,8.5rem)] font-black text-white leading-[0.85] tracking-tight uppercase flex flex-wrap justify-center gap-x-[0.15em] relative text-spectrum"
             style={{ transform: "translateZ(50px)" }}
           >
             {name.split(" ").map((word, wordIdx) => {
@@ -164,43 +155,39 @@ export function Hero() {
                 <span key={wordIdx} className="flex whitespace-nowrap">
                   {word.split("").map((char, charIdx) => {
                     const globalIdx = charStartIndex + charIdx;
-                    const offset = randomOffsets.current[globalIdx] || { x: 0, y: 0, rotate: 0 };
 
                     return (
                       <motion.span
                         key={charIdx}
                         initial={{ 
                           opacity: 0, 
-                          y: offset.y, 
-                          x: offset.x, 
-                          rotateZ: offset.rotate,
-                          filter: "blur(40px)"
+                          y: 20,
+                          filter: "blur(20px)",
+                          scale: 0.8
                         }}
                         animate={isMounted && isInView ? { 
                           opacity: 1, 
                           y: 0, 
-                          x: 0, 
-                          rotateZ: 0,
-                          filter: "blur(0px)"
+                          filter: "blur(0px)",
+                          scale: 1
                         } : { 
                           opacity: 0, 
-                          y: offset.y, 
-                          x: offset.x, 
-                          rotateZ: offset.rotate,
-                          filter: "blur(40px)" 
+                          y: 20,
+                          filter: "blur(20px)",
+                          scale: 0.8
                         }}
                         transition={{ 
-                          duration: 1.8, 
-                          delay: (globalIdx) * 0.05,
+                          duration: 1.2, 
+                          delay: (globalIdx) * 0.08,
                           ease: [0.22, 1, 0.36, 1] 
                         }}
                         whileHover={{ 
-                          scale: 1.25,
-                          color: "hsl(var(--primary))",
-                          transition: { duration: 0.2 }
+                          scale: 1.15,
+                          filter: "brightness(1.5) drop-shadow(0 0 15px rgba(59, 130, 246, 0.5))",
+                          transition: { duration: 0.3, ease: "easeOut" }
                         }}
                         onMouseEnter={() => Haptics.lightTap()}
-                        className="inline-block cursor-default select-none px-1 transition-colors will-change-transform"
+                        className="inline-block cursor-default select-none px-1 transition-all will-change-transform"
                       >
                         {char}
                       </motion.span>
