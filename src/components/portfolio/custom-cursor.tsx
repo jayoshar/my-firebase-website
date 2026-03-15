@@ -80,6 +80,7 @@ export function CustomCursor() {
         animate={{
           scale: isHovering ? 1.2 : 1,
           borderColor: isHovering ? "rgba(59, 130, 246, 0.8)" : "rgba(59, 130, 246, 0.3)",
+          // FIXED: Animation cannot interpolate "transparent", using numerical rgba equivalent
           backgroundColor: isHovering ? "rgba(59, 130, 246, 0.03)" : "rgba(59, 130, 246, 0)",
         }}
         transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}

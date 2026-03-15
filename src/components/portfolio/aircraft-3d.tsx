@@ -87,12 +87,13 @@ export function Aircraft3D() {
     const handleMouseClick = () => {
       clickCountRef.current += 1;
       
+      // Momentum Stacking Logic
       if (clickCountRef.current === 1) {
-        targetRotationYRef.current += Math.PI * 2;
+        targetRotationYRef.current += Math.PI * 2; // Rotate once
       } else if (clickCountRef.current === 2) {
-        targetRotationYRef.current += Math.PI * 2;
+        targetRotationYRef.current += Math.PI * 4; // Rotate twice
       } else if (clickCountRef.current >= 3) {
-        targetRotationYRef.current += Math.PI * 10;
+        targetRotationYRef.current += Math.PI * 20; // Extended overdrive rotation
       }
 
       if (resetTimeoutRef.current) clearTimeout(resetTimeoutRef.current);
@@ -107,7 +108,7 @@ export function Aircraft3D() {
       if (aircraftRef.current) {
         const gap = targetRotationYRef.current - currentRotationYRef.current;
         if (Math.abs(gap) > 0.0001) {
-          const step = gap * 0.1;
+          const step = gap * 0.05; // Smooth deceleration
           currentRotationYRef.current += step;
         } else {
           currentRotationYRef.current = targetRotationYRef.current;
