@@ -163,18 +163,15 @@ export function Hero() {
                         initial={{ 
                           opacity: 0, 
                           y: 20,
-                          filter: "blur(20px)",
                           scale: 0.8
                         }}
                         animate={isMounted && isInView ? { 
                           opacity: 1, 
                           y: 0, 
-                          filter: "blur(0px)",
                           scale: 1
                         } : { 
                           opacity: 0, 
                           y: 20,
-                          filter: "blur(20px)",
                           scale: 0.8
                         }}
                         transition={{ 
