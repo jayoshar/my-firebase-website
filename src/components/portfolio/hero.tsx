@@ -1,29 +1,25 @@
 "use client";
 
-import { motion, useMotionValue, useSpring, useTransform, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ChevronDown } from "lucide-react";
 import { Haptics } from "@/lib/haptics";
 import React, { useEffect, useState } from "react";
 
 const ROLES = [
+  "INSIGHTS STRATAQPWS",
   "DATA ANALYST",
   "STATISTICAL MODELER",
-  "ANALYTICS ENGINEER",
-  "DATA SCIENTIST",
-  "INSIGHTS STRATEGIST"
+  "ANALYTICS ENGINEER"
 ];
 
 const GLYPHS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ$%&*@#";
 
 function RoleDecipher({ text }: { text: string }) {
-  const [displayText, setDisplayText] = useState("");
-  const [isDeciphered, setIsDeciphered] = useState(false);
+  const [displayText, setDisplayText] = useState(text);
 
   useEffect(() => {
     let iterations = 0;
-    setIsDeciphered(false);
-    
     const interval = setInterval(() => {
       setDisplayText(
         text.split("").map((char, index) => {
@@ -32,66 +28,16 @@ function RoleDecipher({ text }: { text: string }) {
         }).join("")
       );
 
-      if (iterations >= text.length) {
-        clearInterval(interval);
-        setIsDeciphered(true);
-      }
+      if (iterations >= text.length) clearInterval(interval);
       iterations += 1/3;
     }, 30);
-
     return () => clearInterval(interval);
   }, [text]);
 
   return (
-    <div className="relative z-10 flex flex-wrap justify-center gap-1 md:gap-4 min-h-[30px] md:min-h-[50px] px-4">
-      {displayText.split("").map((char, i) => (
-        <motion.span
-          key={`${text}-${i}`}
-          initial={{ opacity: 0 }}
-          animate={{ 
-            opacity: 1,
-            color: isDeciphered ? "rgba(59, 130, 246, 0.9)" : "rgba(59, 130, 246, 0.4)"
-          }}
-          className="font-mono text-[10px] md:text-2xl font-black tracking-[0.4em] uppercase inline-block"
-        >
-          {char === " " ? "\u00A0" : char}
-        </motion.span>
-      ))}
+    <div className="font-mono text-sm md:text-2xl font-black tracking-[0.4em] uppercase text-primary/80">
+      {displayText}
     </div>
-  );
-}
-
-function InteractiveChar({ char, index }: { char: string; index: number }) {
-  const [isHovered, setIsHovered] = useState(false);
-
-  return (
-    <motion.span
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ 
-        duration: 0.8, 
-        delay: index * 0.05,
-        ease: [0.22, 1, 0.36, 1] 
-      }}
-      className="relative inline-block"
-    >
-      <motion.span
-        onMouseEnter={() => {
-          setIsHovered(true);
-          Haptics.lightTap();
-        }}
-        onMouseLeave={() => setIsHovered(false)}
-        animate={{
-          scale: isHovered ? 1.1 : 1,
-          y: isHovered ? -5 : 0,
-        }}
-        className="inline-block transition-all font-black select-none cursor-default px-[0.02em] backface-hidden"
-      >
-        <span className="text-white hover:text-spectrum transition-colors duration-300">
-          {char}
-        </span>
-      </motion.span>
-    </motion.span>
   );
 }
 
@@ -99,149 +45,105 @@ export function Hero() {
   const [isMounted, setIsMounted] = useState(false);
   const [currentRoleIdx, setCurrentRoleIdx] = useState(0);
 
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const springX = useSpring(mouseX, { damping: 30, stiffness: 100 });
-  const springY = useSpring(mouseY, { damping: 30, stiffness: 100 });
-  const rotateX = useTransform(springY, [-0.5, 0.5], ["5deg", "-5deg"]);
-  const rotateY = useTransform(springX, [-0.5, 0.5], ["-5deg", "5deg"]);
-
-  const name = "JAY SHARMA";
-
   useEffect(() => {
     setIsMounted(true);
-    const roleInterval = setInterval(() => {
-      setCurrentRoleIdx((prev) => (prev + 1) % ROLES.length);
+    const interval = setInterval(() => {
+      setCurrentRoleIdx(prev => (prev + 1) % ROLES.length);
     }, 4000);
-
-    const handleMouseMove = (e: MouseEvent) => {
-      mouseX.set(e.clientX / window.innerWidth - 0.5);
-      mouseY.set(e.clientY / window.innerHeight - 0.5);
-    };
-
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => {
-      window.removeEventListener("mousemove", handleMouseMove);
-      clearInterval(roleInterval);
-    };
-  }, [mouseX, mouseY]);
-
-  const scrollToNext = () => {
-    const nextSection = document.getElementById("identity");
-    if (nextSection) nextSection.scrollIntoView({ behavior: 'smooth' });
-    Haptics.solidClick();
-  };
+    return () => clearInterval(interval);
+  }, []);
 
   if (!isMounted) return null;
 
   return (
-    <section 
-      id="home" 
-      className="relative min-h-[100dvh] w-full flex items-center justify-center bg-[#070707] overflow-hidden"
-    >
-      <motion.div 
-        style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-        className="relative z-10 flex flex-col items-center text-center w-full max-w-6xl py-20 px-4 will-change-transform"
-      >
+    <section id="home" className="relative min-h-screen w-full flex flex-col items-center justify-center bg-black overflow-hidden px-4">
+      {/* Background Decor */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(59,130,246,0.08)_0%,transparent_70%)] pointer-events-none" />
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff02_1px,transparent_1px),linear-gradient(to_bottom,#ffffff02_1px,transparent_1px)] bg-[size:80px_80px] opacity-20 pointer-events-none" />
+      
+      <div className="relative z-10 flex flex-col items-center text-center max-w-6xl w-full">
         <motion.span 
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.2 }}
-          className="font-mono text-[8px] md:text-[10px] tracking-[0.5em] text-white/20 uppercase inline-block mb-8"
+          transition={{ duration: 1 }}
+          className="font-mono text-[9px] md:text-[11px] tracking-[0.5em] text-white/40 uppercase mb-10"
         >
-          IDENTITY_PROFILE // ARCHIVE_CORE
+          IDENTITY_PROFILE // ALPHA_INTEL
         </motion.span>
-        
-        <div className="relative group mb-12 w-full">
-          <h1 className="text-[clamp(2.8rem,14vw,9rem)] font-black leading-[0.85] tracking-tighter uppercase flex flex-wrap justify-center relative px-2">
-            {name.split(" ").map((word, wordIdx) => (
-              <span key={wordIdx} className="flex whitespace-nowrap">
-                {word.split("").map((char, charIdx) => (
-                  <InteractiveChar 
-                    key={`${wordIdx}-${charIdx}`} 
-                    char={char} 
-                    index={wordIdx * 4 + charIdx} 
-                  />
-                ))}
-                {wordIdx < name.split(" ").length - 1 && <span className="w-[0.3em]" />}
-              </span>
-            ))}
-          </h1>
-          <div className="absolute inset-0 bg-primary/5 blur-[120px] -z-10" />
-        </div>
 
-        <motion.div 
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.6, duration: 1 }}
-          className="relative group w-full max-w-[90vw] md:min-w-[600px] mb-8"
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1.2, ease: "easeOut" }}
+          className="mb-8"
         >
+          <h1 className="text-[clamp(3rem,15vw,10rem)] font-black leading-[0.8] tracking-tighter uppercase mb-6">
+            <span className="bg-gradient-to-r from-blue-400 via-blue-500 to-purple-500 bg-clip-text text-transparent">
+              JAY SHARMA
+            </span>
+          </h1>
+        </motion.div>
+
+        <div className="h-16 flex items-center justify-center mb-10">
           <AnimatePresence mode="wait">
-            <motion.div 
-              key={currentRoleIdx} 
-              initial={{ opacity: 0, y: 10 }} 
-              animate={{ opacity: 1, y: 0 }} 
+            <motion.div
+              key={currentRoleIdx}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.5 }}
             >
               <RoleDecipher text={ROLES[currentRoleIdx]} />
             </motion.div>
           </AnimatePresence>
-        </motion.div>
+        </div>
 
         <motion.p 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1, duration: 1 }}
-          className="text-white/40 text-[clamp(0.9rem,2.5vw,1.1rem)] font-light leading-relaxed max-w-[90vw] md:max-w-[600px] mb-12 md:mb-24 tracking-tight"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.5, duration: 1 }}
+          className="text-white/60 text-[clamp(0.9rem,2.5vw,1.2rem)] font-light leading-relaxed max-w-2xl mb-16 tracking-tight"
         >
           Turning complexity into clarity through rigorous statistical modeling and editorial precision.
         </motion.p>
 
-        {/* Hero Action Cluster - Symmetrically Aligned */}
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.2, duration: 0.8 }}
-          className="relative flex items-center justify-center w-full max-w-4xl mx-auto px-4 h-[80px]"
-        >
-          <div className="flex-1 flex justify-end pr-12 md:pr-24">
-            <Button 
-              size="lg" 
-              className="w-[140px] md:w-[220px] h-12 md:h-[60px] bg-primary hover:bg-primary/90 text-white font-bold text-[9px] md:text-[11px] tracking-[0.2em] uppercase rounded-[12px] shadow-[0_15px_30px_rgba(59,130,246,0.25)] transition-all"
-              asChild
-            >
-              <a href="#projects">EXPLORE WORK</a>
-            </Button>
-          </div>
+        {/* Action Cluster - Re-engineered for perfect symmetry */}
+        <div className="flex flex-row items-center justify-center gap-6 md:gap-14 w-full">
+          <Button 
+            size="lg"
+            className="bg-primary hover:bg-primary/90 text-white font-bold rounded-xl h-14 px-10 shadow-[0_10px_40px_rgba(59,130,246,0.4)] text-[11px] md:text-[13px] tracking-widest uppercase transition-all active:scale-95"
+            asChild
+          >
+            <a href="#projects">EXPLORE WORK</a>
+          </Button>
 
           <div 
-            onClick={scrollToNext}
-            onMouseEnter={() => Haptics.lightTap()}
-            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-2 cursor-pointer group z-20"
+            className="flex flex-col items-center gap-2 group cursor-pointer transition-all hover:scale-110" 
+            onClick={() => {
+              document.getElementById('identity')?.scrollIntoView({ behavior: 'smooth' });
+              Haptics.solidClick();
+            }}
           >
-            <div className="mouse-icon liquid-glass !bg-transparent scale-75 md:scale-90 border-white/10 group-hover:border-primary/60 transition-all">
-              <div className="mouse-wheel bg-primary shadow-[0_0_10px_rgba(59,130,246,0.6)]" />
+            <div className="w-6 h-10 border-2 border-white/20 rounded-full relative overflow-hidden bg-white/5 backdrop-blur-sm">
+              <motion.div 
+                animate={{ y: [0, 15, 0] }}
+                transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+                className="w-1.5 h-1.5 bg-primary rounded-full absolute top-2 left-1/2 -translate-x-1/2 shadow-[0_0_10px_rgba(59,130,246,1)]" 
+              />
             </div>
-            <ChevronDown className="h-3 w-3 text-white/10 group-hover:text-primary transition-colors animate-bounce" />
+            <ChevronDown className="h-3 w-3 text-white/30 group-hover:text-primary transition-colors animate-bounce" />
           </div>
 
-          <div className="flex-1 flex justify-start pl-12 md:pl-24">
-            <Button 
-              variant="outline" 
-              size="lg" 
-              className="w-[140px] md:w-[220px] h-12 md:h-[60px] border-white/10 bg-white/[0.02] hover:bg-white/[0.05] text-white font-bold text-[9px] md:text-[11px] tracking-[0.2em] uppercase rounded-[12px] transition-all"
-              asChild
-            >
-              <a href="#engineering">VIEW STACK</a>
-            </Button>
-          </div>
-        </motion.div>
-      </motion.div>
-
-      {/* Background Decor */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff01_1px,transparent_1px),linear-gradient(to_bottom,#ffffff01_1px,transparent_1px)] bg-[size:60px_60px] pointer-events-none opacity-20" />
-      <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_50%_50%,rgba(59,130,246,0.03)_0%,transparent_70%)] pointer-events-none" />
+          <Button 
+            variant="outline"
+            size="lg"
+            className="border-white/10 bg-[#111111]/80 hover:bg-[#111111] text-white font-bold rounded-xl h-14 px-10 text-[11px] md:text-[13px] tracking-widest uppercase transition-all active:scale-95 border-2"
+            asChild
+          >
+            <a href="#engineering">VIEW STACK</a>
+          </Button>
+        </div>
+      </div>
     </section>
   );
 }
