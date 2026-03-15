@@ -66,8 +66,8 @@ function InteractiveChar({ char, index }: { char: string; index: number }) {
 
   return (
     <motion.span
-      initial={{ opacity: 0, filter: "blur(20px)", y: 20 }}
-      animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
+      initial={{ opacity: 0, scale: 0.8 }}
+      animate={{ opacity: 1, scale: 1 }}
       transition={{ 
         duration: 0.8, 
         delay: index * 0.04,
@@ -85,13 +85,11 @@ function InteractiveChar({ char, index }: { char: string; index: number }) {
           scale: isHovered ? 1.15 : 1,
           y: isHovered ? -8 : 0,
         }}
-        className="inline-block transition-all text-spectrum font-black select-none cursor-default px-[0.02em] backface-hidden"
-        style={{
-          WebkitBackgroundClip: 'text',
-          backgroundClip: 'text',
-        }}
+        className="inline-block transition-all font-black select-none cursor-default px-[0.02em] backface-hidden"
       >
-        {char}
+        <span className="text-spectrum bg-clip-text text-transparent">
+          {char}
+        </span>
       </motion.span>
     </motion.span>
   );
@@ -157,9 +155,8 @@ export function Hero() {
           IDENTITY_PROFILE // ALPHA_INTEL
         </motion.span>
         
-        {/* Name Area - NO CHANGES MADE AS REQUESTED */}
         <div className="relative group mb-12 w-full">
-          <h1 className="text-[clamp(2.5rem,12vw,8.5rem)] font-black leading-[0.85] tracking-tighter uppercase flex flex-wrap justify-center relative px-2 text-white">
+          <h1 className="text-[clamp(2.5rem,12vw,8.5rem)] font-black leading-[0.85] tracking-tighter uppercase flex flex-wrap justify-center relative px-2">
             {name.split(" ").map((word, wordIdx) => (
               <span key={wordIdx} className="flex whitespace-nowrap">
                 {word.split("").map((char, charIdx) => (
@@ -198,7 +195,6 @@ export function Hero() {
           Turning complexity into clarity through rigorous statistical modeling and editorial precision.
         </motion.p>
 
-        {/* Symmetric Action Cluster - Side-by-Side as per Screenshot */}
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -211,11 +207,10 @@ export function Hero() {
               className="w-[140px] md:w-[240px] h-12 md:h-[64px] bg-primary hover:bg-primary/90 text-white font-bold text-[9px] md:text-[12px] tracking-[0.2em] uppercase rounded-[12px] shadow-[0_15px_35px_rgba(59,130,246,0.3)] transition-all active:scale-95"
               asChild
             >
-              <a href="#projects">Explore Work</a>
+              <a href="#projects">EXPLORE WORK</a>
             </Button>
           </div>
 
-          {/* Center Scroll Indicator - Absolute Centered */}
           <div 
             onClick={scrollToNext}
             onMouseEnter={() => Haptics.lightTap()}
@@ -234,7 +229,7 @@ export function Hero() {
               className="w-[140px] md:w-[240px] h-12 md:h-[64px] border-white/10 bg-white/[0.02] hover:bg-white/[0.05] text-white font-bold text-[9px] md:text-[12px] tracking-[0.2em] uppercase rounded-[12px] transition-all active:scale-95"
               asChild
             >
-              <a href="#engineering">View Stack</a>
+              <a href="#engineering">VIEW STACK</a>
             </Button>
           </div>
         </motion.div>
