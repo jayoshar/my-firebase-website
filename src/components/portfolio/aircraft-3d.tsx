@@ -5,8 +5,8 @@ import * as THREE from 'three';
 
 /**
  * @fileOverview High-fidelity Realistic Holographic Spectrum F-22 Raptor.
- * Updated with a Kinetic Momentum Accumulator for rhythmic, stacked spinning.
- * Color Theme: Cybernetic Cobalt.
+ * Features a Kinetic Momentum Stacking System for rhythmic, stacked spinning.
+ * click 1 = 1 spin | click 2 = 2 spins | click 3+ = Extended duration.
  */
 
 export function Aircraft3D() {
@@ -20,7 +20,8 @@ export function Aircraft3D() {
   // Kinetic State - Cumulative rotation for stacked rhythmic spinning
   const targetRotationYRef = useRef(0);
   const currentRotationYRef = useRef(0);
-  const lastTimeRef = useRef(0);
+  const clickCountRef = useRef(0);
+  const resetTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -125,50 +126,58 @@ export function Aircraft3D() {
     };
     window.addEventListener('mousemove', handleMouseMove);
 
-    // Multi-click Accumulator Logic
+    // High-Fidelity Kinetic Stacking
     const handleMouseClick = () => {
-      // Stack exactly one full 360 rotation (2*PI) per click
-      targetRotationYRef.current += Math.PI * 2;
+      clickCountRef.current += 1;
+      
+      // Determine rotation intensity based on click stack
+      if (clickCountRef.current === 1) {
+        targetRotationYRef.current += Math.PI * 2; // 1 Spin
+      } else if (clickCountRef.current === 2) {
+        targetRotationYRef.current += Math.PI * 2; // 2 Spins total
+      } else {
+        // Triple+ clicks add much more rotational energy for "Longer Duration"
+        targetRotationYRef.current += Math.PI * 8; 
+      }
+
+      // Reset sequence after inactivity
+      if (resetTimeoutRef.current) clearTimeout(resetTimeoutRef.current);
+      resetTimeoutRef.current = setTimeout(() => {
+        clickCountRef.current = 0;
+      }, 1200);
     };
     
     containerRef.current.addEventListener('click', handleMouseClick);
 
-    const animate = (time: number) => {
-      if (lastTimeRef.current === 0) lastTimeRef.current = time;
-      const deltaTime = (time - lastTimeRef.current) / 1000;
-      lastTimeRef.current = time;
+    const clock = new THREE.Clock();
+
+    const animate = () => {
+      const delta = clock.getDelta();
 
       if (aircraftRef.current) {
-        // 1. Subtle rhythmic floating (always active)
+        // 1. Subtle rhythmic floating
+        const time = performance.now();
         const floatingY = Math.sin(time * 0.0015) * 0.2;
         const floatingZ = Math.sin(time * 0.0011) * 0.03;
         aircraftRef.current.position.y = floatingY;
         aircraftRef.current.rotation.z = floatingZ;
 
-        // 2. Base hover tilt from mouse (always active)
+        // 2. Base hover tilt from mouse
         const baseRotX = -Math.PI * 0.05 + (mouseY * 0.4);
         const baseRotY = mouseX * 0.6;
         
-        // 3. Stacked Rotation Momentum Logic
-        // Calculate the "gap" to our target.
+        // 3. Frame-Rate Independent Kinetic Interpolation (Zero Jitter)
         const gap = targetRotationYRef.current - currentRotationYRef.current;
-        
-        // If there's a gap (spinning requested)
-        if (Math.abs(gap) > 0.001) {
-          // Dynamic speed based on stacked clicks.
-          // If clicked 3+ times, the gap will be > 6*PI, keeping it spinning longer.
-          // Using a high-precision lerp for zero jitter and rhythmic landing.
-          const lerpFactor = 0.08; 
-          currentRotationYRef.current += gap * lerpFactor;
+        if (Math.abs(gap) > 0.0001) {
+          // Strict 95% approach per cycle (Tuned for Zero Lagg)
+          const lerpFactor = 1 - Math.pow(0.001, delta); 
+          currentRotationYRef.current += gap * Math.min(lerpFactor, 0.1);
         } else {
-          // Snap once close enough to zero to prevent microscopic jitter
           currentRotationYRef.current = targetRotationYRef.current;
         }
 
-        // Apply final orientation: Stacked Rotation + Mouse Follow
+        // Apply final orientation
         aircraftRef.current.rotation.y = currentRotationYRef.current + baseRotY;
-        
-        // Smooth tilt interpolation
         aircraftRef.current.rotation.x = THREE.MathUtils.lerp(aircraftRef.current.rotation.x, baseRotX, 0.1);
       }
 
@@ -191,7 +200,6 @@ export function Aircraft3D() {
       
       if (rendererRef.current) {
         rendererRef.current.dispose();
-        rendererRef.current.forceContextLoss();
       }
     };
   }, []);
@@ -199,12 +207,12 @@ export function Aircraft3D() {
   return (
     <div 
       className="relative w-full h-full flex items-center justify-center will-change-transform"
-      aria-label="Stacked Kinetic 3D Interactive Aircraft"
+      aria-label="Rhythmic Kinetic 3D Interactive Aircraft"
     >
       <div ref={containerRef} className="w-full h-full cursor-pointer pointer-events-auto" />
       <div className="absolute inset-0 pointer-events-none border border-primary/5 rounded-[12px]">
         <div className="absolute top-4 left-4 font-mono text-[8px] md:text-[9px] text-primary/60 uppercase tracking-[0.3em]">
-          AVIONICS_SYNC: KINETIC_MOMENTUM_V2
+          AVIONICS_SYNC: RHYTHMIC_MOMENTUM_V3
         </div>
       </div>
     </div>
