@@ -76,7 +76,7 @@ export function Aircraft3D() {
       const colors = [];
       const spectrum = [new THREE.Color(0x3b82f6), new THREE.Color(0x06b6d4), new THREE.Color(0x8b5cf6), new THREE.Color(0x1e3a8a)];
       for (let i = 0; i < vertices.length; i += 3) {
-        const t = THREE.MathUtils.clamp((vertices[i + 1] + 5.5) / 11.5, 0, 1);
+        const t = (vertices[i + 1] + 5.5) / 11.5;
         const mixedColor = new THREE.Color();
         if (t < 0.33) mixedColor.lerpColors(spectrum[3], spectrum[2], t / 0.33);
         else if (t < 0.66) mixedColor.lerpColors(spectrum[2], spectrum[1], (t - 0.33) / 0.33);
@@ -95,20 +95,20 @@ export function Aircraft3D() {
     const handleMouseClick = () => {
       clickCountRef.current += 1;
       
-      // Momentum Stacking Logic: Add full rotations (2*PI)
+      // Momentum Stacking Logic: Add exactly 360 degrees (2*PI) per click
       if (clickCountRef.current === 1) {
         targetRotationYRef.current += Math.PI * 2;
       } else if (clickCountRef.current === 2) {
         targetRotationYRef.current += Math.PI * 2;
       } else {
-        // 3+ clicks initiates high-velocity overdrive (stack multiple rotations)
-        targetRotationYRef.current += Math.PI * 6; 
+        // 3+ clicks initiates sustained high-velocity overdrive
+        targetRotationYRef.current += Math.PI * 8; 
       }
 
       if (resetTimeoutRef.current) clearTimeout(resetTimeoutRef.current);
       resetTimeoutRef.current = setTimeout(() => { 
         clickCountRef.current = 0; 
-      }, 3000);
+      }, 4000);
     };
     
     containerRef.current.addEventListener('click', handleMouseClick);

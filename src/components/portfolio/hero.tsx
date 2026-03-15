@@ -49,7 +49,7 @@ function RoleDecipher({ text }: { text: string }) {
   }, [text]);
 
   return (
-    <div className="relative z-10 flex flex-wrap justify-center gap-1 min-h-[40px] md:min-h-[60px] px-4">
+    <div className="relative z-10 flex flex-wrap justify-center gap-1 min-h-[30px] md:min-h-[50px] px-4">
       {displayText.split("").map((char, i) => (
         <motion.span
           key={`${text}-${i}`}
@@ -58,7 +58,7 @@ function RoleDecipher({ text }: { text: string }) {
             opacity: 1,
             color: isDeciphered ? "hsl(var(--primary))" : "rgba(59, 130, 246, 0.4)"
           }}
-          className="text-primary font-mono text-[10px] md:text-3xl font-black tracking-[0.2em] uppercase inline-block"
+          className="text-primary font-mono text-[8px] md:text-2xl font-black tracking-[0.2em] uppercase inline-block"
         >
           {char === " " ? "\u00A0" : char}
         </motion.span>
@@ -67,44 +67,49 @@ function RoleDecipher({ text }: { text: string }) {
   );
 }
 
-interface InteractiveCharProps {
-  char: string;
-  index: number;
-}
-
-function InteractiveChar({ char, index }: InteractiveCharProps) {
-  const [displayText, setDisplayText] = useState("");
+function InteractiveChar({ char, index }: { char: string; index: number }) {
+  const [displayText, setDisplayText] = useState(char);
+  const [isHovered, setIsHovered] = useState(false);
 
   useEffect(() => {
     let iteration = 0;
     const interval = setInterval(() => {
       setDisplayText(GLYPHS[Math.floor(Math.random() * GLYPHS.length)]);
       iteration++;
-      if (iteration > 8 + index) {
+      if (iteration > 5 + index) {
         setDisplayText(char);
         clearInterval(interval);
       }
-    }, 40);
+    }, 30);
     return () => clearInterval(interval);
   }, [char, index]);
 
   return (
     <motion.span
-      initial={{ opacity: 0, y: 20, filter: "blur(10px)" }}
-      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      initial={{ opacity: 0, scale: 0.8, filter: "blur(12px)" }}
+      animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
       transition={{ 
         duration: 0.8, 
-        delay: index * 0.05,
+        delay: index * 0.04,
         ease: [0.22, 1, 0.36, 1] 
       }}
-      whileHover={{ 
-        scale: 1.2, 
-        textShadow: "0 0 25px rgba(59, 130, 246, 0.8)" 
+      onMouseEnter={() => {
+        setIsHovered(true);
+        Haptics.lightTap();
       }}
-      onMouseEnter={() => Haptics.lightTap()}
-      className="inline-block cursor-default select-none px-0.5 md:px-1 transition-all text-spectrum bg-clip-text text-transparent"
+      onMouseLeave={() => setIsHovered(false)}
+      className="relative inline-block cursor-default select-none"
     >
-      {displayText}
+      <motion.span
+        animate={{
+          scale: isHovered ? 1.25 : 1,
+          color: isHovered ? "white" : "transparent",
+          textShadow: isHovered ? "0 0 20px rgba(59, 130, 246, 0.8)" : "none",
+        }}
+        className="inline-block transition-all text-spectrum bg-clip-text text-transparent px-0.5 md:px-1"
+      >
+        {displayText}
+      </motion.span>
     </motion.span>
   );
 }
@@ -160,14 +165,14 @@ export function Hero() {
       >
         <motion.span 
           initial={{ opacity: 0, y: 10 }}
-          animate={isMounted && isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+          animate={isMounted && isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 1, delay: 0.2 }}
-          className="font-mono text-[8px] md:text-[10px] tracking-[0.5em] text-white/30 uppercase inline-block mb-6 px-4"
+          className="font-mono text-[8px] md:text-[10px] tracking-[0.5em] text-white/30 uppercase inline-block mb-8 px-4"
         >
           IDENTITY_PROFILE // ALPHA_INTEL
         </motion.span>
         
-        <h1 className="text-[clamp(2.5rem,11vw,8.5rem)] font-black leading-[0.85] tracking-tight uppercase flex flex-wrap justify-center gap-x-[0.1em] relative px-2 text-white">
+        <h1 className="text-[clamp(2.2rem,10vw,8rem)] font-black leading-[0.85] tracking-tighter uppercase flex flex-wrap justify-center relative px-2 text-white">
           {name.split(" ").map((word, wordIdx) => (
             <span key={wordIdx} className="flex whitespace-nowrap">
               {word.split("").map((char, charIdx) => (
@@ -177,6 +182,7 @@ export function Hero() {
                   index={wordIdx * 4 + charIdx} 
                 />
               ))}
+              {wordIdx < name.split(" ").length - 1 && <span className="w-[0.3em]" />}
             </span>
           ))}
         </h1>
@@ -185,58 +191,58 @@ export function Hero() {
           initial={{ opacity: 0, scale: 0.95 }}
           animate={isMounted && isInView ? { opacity: 1, scale: 1 } : {}}
           transition={{ delay: 0.8, duration: 1.2 }}
-          className="relative mt-8 md:mt-12 group p-4 md:p-8 w-full max-w-[90vw] md:min-w-[600px]"
+          className="relative mt-10 md:mt-16 group p-4 w-full max-w-[90vw] md:min-w-[500px]"
         >
           <AnimatePresence mode="wait">
             <motion.div key={currentRoleIdx} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
               <RoleDecipher text={ROLES[currentRoleIdx]} />
             </motion.div>
           </AnimatePresence>
-          <div className="absolute inset-0 bg-primary/5 blur-3xl -z-10" />
+          <div className="absolute inset-0 bg-primary/5 blur-[80px] -z-10" />
         </motion.div>
 
         <motion.p 
           initial={{ opacity: 0, y: 20 }}
           animate={isMounted && isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 1, duration: 1 }}
-          className="text-white/40 text-[12px] md:text-xl font-light leading-relaxed max-w-[90vw] md:max-w-[650px] mb-10 md:mb-14 tracking-tight px-4"
+          className="text-white/40 text-[clamp(0.85rem,2.5vw,1.1rem)] font-light leading-relaxed max-w-[90vw] md:max-w-[600px] mb-12 md:mb-20 tracking-tight px-4"
         >
           Turning complexity into clarity through rigorous statistical modeling and editorial precision.
         </motion.p>
 
-        {/* Action Cluster: Buttons next to each other with centered indicator */}
+        {/* Symmetric Action Cluster: [Button] [Indicator] [Button] */}
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           animate={isMounted && isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 1.2, duration: 0.8 }}
-          className="flex flex-row items-center justify-center gap-6 md:gap-8 w-full max-w-full px-4"
+          className="flex flex-row items-center justify-center gap-6 md:gap-10 w-full max-w-full px-4"
         >
           <Button 
             size="lg" 
-            className="flex-1 md:flex-none w-auto md:w-[200px] h-12 md:h-[60px] bg-primary hover:bg-primary/90 text-white font-bold text-[10px] md:text-sm tracking-[0.2em] uppercase rounded-[12px] shadow-[0_10px_30px_rgba(59,130,246,0.3)]"
+            className="flex-1 md:flex-none md:w-[200px] h-12 md:h-[60px] bg-primary hover:bg-primary/90 text-white font-bold text-[9px] md:text-[11px] tracking-[0.2em] uppercase rounded-[12px] shadow-[0_10px_30px_rgba(59,130,246,0.3)] transition-all active:scale-95"
             asChild
           >
-            <a href="#projects">Work</a>
+            <a href="#projects">Explore Work</a>
           </Button>
 
           <div 
             onClick={scrollToNext}
             onMouseEnter={() => Haptics.lightTap()}
-            className="flex flex-col items-center gap-2 cursor-pointer group shrink-0"
+            className="flex flex-col items-center gap-2 cursor-pointer group shrink-0 transition-transform hover:scale-110"
           >
-            <div className="mouse-icon liquid-glass !bg-transparent scale-75 md:scale-90 transition-all duration-500 group-hover:scale-100 flex items-center justify-center">
-              <div className="mouse-wheel" />
+            <div className="mouse-icon liquid-glass !bg-transparent scale-75 md:scale-90 border-white/20 group-hover:border-primary/60 transition-all flex items-center justify-center">
+              <div className="mouse-wheel bg-primary shadow-[0_0_10px_rgba(59,130,246,1)]" />
             </div>
-            <ChevronDown className="h-3 w-3 md:h-4 md:w-4 text-white/20 group-hover:text-primary transition-colors" />
+            <ChevronDown className="h-3 w-3 md:h-4 md:w-4 text-white/20 group-hover:text-primary transition-colors animate-bounce" />
           </div>
 
           <Button 
             variant="outline" 
             size="lg" 
-            className="flex-1 md:flex-none w-auto md:w-[200px] h-12 md:h-[60px] border-white/10 hover:bg-white/[0.05] text-white font-bold text-[10px] md:text-sm tracking-[0.2em] uppercase rounded-[12px]"
+            className="flex-1 md:flex-none md:w-[200px] h-12 md:h-[60px] border-white/10 hover:bg-white/[0.05] text-white font-bold text-[9px] md:text-[11px] tracking-[0.2em] uppercase rounded-[12px] transition-all active:scale-95"
             asChild
           >
-            <a href="#engineering">Stack</a>
+            <a href="#engineering">View Stack</a>
           </Button>
         </motion.div>
       </motion.div>

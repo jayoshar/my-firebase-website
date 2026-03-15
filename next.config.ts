@@ -16,6 +16,7 @@ const nextConfig: NextConfig = {
       { protocol: 'https', hostname: 'lh3.googleusercontent.com' },
     ],
   },
+  // Basic configuration for workstation compatibility without experimental flags that cause loops
 };
 
 export default nextConfig;
