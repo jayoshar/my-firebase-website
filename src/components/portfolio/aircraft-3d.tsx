@@ -89,11 +89,11 @@ export function Aircraft3D() {
       
       // Momentum Stacking Logic
       if (clickCountRef.current === 1) {
-        targetRotationYRef.current += Math.PI * 2; // Rotate once
+        targetRotationYRef.current += Math.PI * 2; 
       } else if (clickCountRef.current === 2) {
-        targetRotationYRef.current += Math.PI * 4; // Rotate twice
+        targetRotationYRef.current += Math.PI * 4; 
       } else if (clickCountRef.current >= 3) {
-        targetRotationYRef.current += Math.PI * 20; // Extended overdrive rotation
+        targetRotationYRef.current += Math.PI * 20; 
       }
 
       if (resetTimeoutRef.current) clearTimeout(resetTimeoutRef.current);
@@ -108,7 +108,7 @@ export function Aircraft3D() {
       if (aircraftRef.current) {
         const gap = targetRotationYRef.current - currentRotationYRef.current;
         if (Math.abs(gap) > 0.0001) {
-          const step = gap * 0.05; // Smooth deceleration
+          const step = gap * 0.05; 
           currentRotationYRef.current += step;
         } else {
           currentRotationYRef.current = targetRotationYRef.current;

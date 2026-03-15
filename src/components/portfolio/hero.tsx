@@ -53,10 +53,7 @@ function InteractiveLetter({ char }: { char: string }) {
         color: isHovered ? "hsl(var(--primary))" : "rgba(255, 255, 255, 1)",
       }}
       transition={{ type: "spring", stiffness: 400, damping: 10 }}
-      className="inline-block cursor-default relative z-50 transition-all duration-300"
-      style={{
-        textShadow: isHovered ? "0 0 20px rgba(59, 130, 246, 0.8)" : "none",
-      }}
+      className="inline-block cursor-default relative z-50 transition-all duration-300 px-[0.02em]"
     >
       <span className={char === " " ? "" : "text-spectrum"}>
         {char === " " ? "\u00A0" : displayText}
@@ -128,7 +125,7 @@ export function Hero() {
           transition={{ duration: 1.2, ease: "easeOut" }}
           className="mb-2"
         >
-          <h1 className="text-[clamp(2.5rem,14vw,8.5rem)] font-black leading-[0.8] tracking-tighter uppercase mb-4 flex flex-wrap justify-center">
+          <h1 className="text-[clamp(2.5rem,14vw,8.5rem)] font-black leading-[0.8] tracking-tighter uppercase mb-4 flex flex-wrap justify-center overflow-visible">
             {nameArray.map((char, i) => (
               <InteractiveLetter key={i} char={char} />
             ))}
@@ -158,8 +155,8 @@ export function Hero() {
           Turning complexity into clarity through rigorous statistical modeling and editorial precision.
         </motion.p>
 
-        {/* Action Cluster: Side-by-Side Horizontal Track */}
-        <div className="flex flex-row items-center justify-center gap-4 md:gap-12 w-full max-w-4xl px-8 relative">
+        {/* Action Cluster: Perfectly Symmetric Horizontal Track */}
+        <div className="flex items-center justify-center gap-4 md:gap-12 w-full max-w-4xl px-8 relative">
           <Button 
             size="lg"
             className="flex-1 max-w-[180px] md:max-w-[240px] bg-primary hover:bg-primary/90 text-white font-black rounded-xl h-14 md:h-16 shadow-[0_10px_40px_rgba(59,130,246,0.4)] text-[10px] md:text-[12px] tracking-[0.2em] uppercase transition-all active:scale-95 px-6 md:px-10"
