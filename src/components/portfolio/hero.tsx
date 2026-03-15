@@ -7,9 +7,9 @@ import { Haptics } from "@/lib/haptics";
 import React, { useEffect, useState } from "react";
 
 const ROLES = [
-  "INSIGHTS STRATEGIST",
-  "DATA ANALYST",
   "STATISTICAL MODELER",
+  "DATA ANALYST",
+  "INSIGHTS STRATEGIST",
   "ANALYTICS ENGINEER"
 ];
 
@@ -44,11 +44,10 @@ function InteractiveLetter({ char }: { char: string }) {
       }}
       onMouseLeave={() => setIsHovered(false)}
       animate={{
-        scale: isHovered ? 1.2 : 1,
+        scale: isHovered ? 1.15 : 1,
         y: isHovered ? -5 : 0,
-        // REMOVED filter animation to prevent 'invisible text' bug with background-clip: text
       }}
-      className="inline-block cursor-default transition-all duration-300 relative z-20"
+      className="inline-block cursor-default transition-all duration-300 relative z-20 text-spectrum"
     >
       {char === " " ? "\u00A0" : displayText}
     </motion.span>
@@ -75,7 +74,7 @@ function RoleDecipher({ text }: { text: string }) {
   }, [text]);
 
   return (
-    <div className="font-mono text-xs md:text-2xl font-black tracking-[0.4em] uppercase text-primary/80">
+    <div className="font-headline text-[clamp(1.5rem,5vw,3rem)] font-black tracking-[0.2em] uppercase text-primary mb-4 drop-shadow-[0_0_15px_rgba(59,130,246,0.5)]">
       {displayText}
     </div>
   );
@@ -108,7 +107,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1 }}
-          className="font-mono text-[10px] md:text-[12px] tracking-[0.6em] text-white/40 uppercase mb-12"
+          className="font-mono text-[10px] md:text-[12px] tracking-[0.6em] text-white/40 uppercase mb-8"
         >
           IDENTITY_PROFILE // ALPHA_INTEL
         </motion.span>
@@ -117,19 +116,16 @@ export function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.2, ease: "easeOut" }}
-          className="mb-6 relative"
+          className="mb-2"
         >
-          {/* Stabilized Name - No parent filters for maximum visibility */}
-          <h1 className="text-[clamp(2.5rem,14vw,8.5rem)] font-black leading-[0.8] tracking-tighter uppercase mb-6">
-            <span className="text-spectrum">
-              {nameArray.map((char, i) => (
-                <InteractiveLetter key={i} char={char} />
-              ))}
-            </span>
+          <h1 className="text-[clamp(2.5rem,14vw,8.5rem)] font-black leading-[0.8] tracking-tighter uppercase mb-4 flex flex-wrap justify-center">
+            {nameArray.map((char, i) => (
+              <InteractiveLetter key={i} char={char} />
+            ))}
           </h1>
         </motion.div>
 
-        <div className="h-16 flex items-center justify-center mb-12">
+        <div className="h-24 flex items-center justify-center mb-8">
           <AnimatePresence mode="wait">
             <motion.div
               key={currentRoleIdx}
@@ -152,31 +148,31 @@ export function Hero() {
           Turning complexity into clarity through rigorous statistical modeling and editorial precision.
         </motion.p>
 
-        {/* Symmetric side-by-side action buttons with centered scroll indicator */}
-        <div className="relative flex items-center justify-center gap-24 w-full px-8 mt-4 min-h-[100px]">
+        {/* Symmetric Action Cluster */}
+        <div className="relative flex flex-row items-center justify-center gap-6 md:gap-12 w-full max-w-3xl px-8">
           {/* Primary Action */}
           <Button 
             size="lg"
-            className="bg-primary hover:bg-primary/90 text-white font-bold rounded-xl h-14 px-10 shadow-[0_10px_40px_rgba(59,130,246,0.4)] text-[11px] md:text-[13px] tracking-[0.2em] uppercase transition-all active:scale-95"
+            className="flex-1 bg-primary hover:bg-primary/90 text-white font-black rounded-xl h-16 shadow-[0_10px_40px_rgba(59,130,246,0.4)] text-[12px] tracking-[0.2em] uppercase transition-all active:scale-95"
             asChild
           >
             <a href="#projects" onClick={() => Haptics.solidClick()}>EXPLORE WORK</a>
           </Button>
 
-          {/* Centered Scroll Indicator (Mouse Icon) */}
+          {/* Centered Scroll Indicator */}
           <div 
-            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-2 group cursor-pointer transition-all hover:scale-110 z-20" 
+            className="flex flex-col items-center gap-2 group cursor-pointer transition-all hover:scale-110 z-20 shrink-0" 
             onClick={() => {
               const el = document.getElementById('identity');
               if (el) el.scrollIntoView({ behavior: 'smooth' });
               Haptics.solidClick();
             }}
           >
-            <div className="w-6 h-10 border-2 border-white/20 rounded-full relative overflow-hidden bg-white/5 backdrop-blur-sm">
+            <div className="w-8 h-12 border-2 border-white/20 rounded-full relative overflow-hidden bg-white/5 backdrop-blur-sm flex items-center justify-center">
               <motion.div 
-                animate={{ y: [0, 15, 0] }}
+                animate={{ y: [-10, 10, -10] }}
                 transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-                className="w-1.5 h-1.5 bg-primary rounded-full absolute top-2 left-1/2 -translate-x-1/2 shadow-[0_0_10px_rgba(59,130,246,1)]" 
+                className="w-2 h-2 bg-primary rounded-full shadow-[0_0_15px_rgba(59,130,246,1)]" 
               />
             </div>
             <ChevronDown className="h-3 w-3 text-white/30 group-hover:text-primary transition-colors animate-bounce" />
@@ -186,7 +182,7 @@ export function Hero() {
           <Button 
             variant="outline"
             size="lg"
-            className="border-white/10 bg-[#111111]/80 hover:bg-[#111111] text-white font-bold rounded-xl h-14 px-10 text-[11px] md:text-[13px] tracking-[0.2em] uppercase transition-all active:scale-95 border-2"
+            className="flex-1 border-white/10 bg-[#111111]/80 hover:bg-[#111111] text-white font-black rounded-xl h-16 text-[12px] tracking-[0.2em] uppercase transition-all active:scale-95 border-2"
             asChild
           >
             <a href="#engineering" onClick={() => Haptics.solidClick()}>VIEW STACK</a>
