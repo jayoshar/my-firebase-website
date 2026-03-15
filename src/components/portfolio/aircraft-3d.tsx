@@ -87,12 +87,14 @@ export function Aircraft3D() {
     const handleMouseClick = () => {
       clickCountRef.current += 1;
       
+      // Momentum Stacking Logic
+      // 1 click = 360 spin, 2 clicks = double roll, 3+ clicks = overdrive
       if (clickCountRef.current === 1) {
         targetRotationYRef.current += Math.PI * 2;
       } else if (clickCountRef.current === 2) {
         targetRotationYRef.current += Math.PI * 2;
       } else {
-        targetRotationYRef.current += Math.PI * 6; // Overdrive
+        targetRotationYRef.current += Math.PI * 4; // Add more per click for overdrive
       }
 
       if (resetTimeoutRef.current) clearTimeout(resetTimeoutRef.current);
@@ -105,8 +107,9 @@ export function Aircraft3D() {
 
     const animate = () => {
       if (aircraftRef.current) {
+        // High-stiffness spring interpolation to prevent jitter
         const gap = targetRotationYRef.current - currentRotationYRef.current;
-        if (Math.abs(gap) > 0.001) {
+        if (Math.abs(gap) > 0.0001) {
           currentRotationYRef.current += gap * 0.08;
         } else {
           currentRotationYRef.current = targetRotationYRef.current;

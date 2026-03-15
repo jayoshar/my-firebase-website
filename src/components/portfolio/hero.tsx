@@ -66,30 +66,26 @@ function InteractiveChar({ char, index }: { char: string; index: number }) {
 
   return (
     <motion.span
-      initial={{ opacity: 0, filter: "blur(20px)" }}
-      animate={{ opacity: 1, filter: "blur(0px)" }}
+      initial={{ opacity: 0, scale: 0.8 }}
+      animate={{ opacity: 1, scale: 1 }}
       transition={{ 
         duration: 0.8, 
-        delay: index * 0.05,
+        delay: index * 0.04,
         ease: [0.22, 1, 0.36, 1] 
       }}
-      onMouseEnter={() => {
-        setIsHovered(true);
-        Haptics.lightTap();
-      }}
-      onMouseLeave={() => setIsHovered(false)}
-      className="relative inline-block cursor-default select-none"
+      className="relative inline-block"
     >
       <motion.span
+        onMouseEnter={() => {
+          setIsHovered(true);
+          Haptics.lightTap();
+        }}
+        onMouseLeave={() => setIsHovered(false)}
         animate={{
-          scale: isHovered ? 1.15 : 1,
-          y: isHovered ? -5 : 0
+          scale: isHovered ? 1.1 : 1,
+          y: isHovered ? -4 : 0,
         }}
-        className="inline-block transition-all text-spectrum font-black px-0.5 md:px-1"
-        style={{
-          WebkitBackgroundClip: "text",
-          backgroundClip: "text",
-        }}
+        className="inline-block transition-all text-spectrum font-black select-none cursor-default px-[0.02em]"
       >
         {char}
       </motion.span>
@@ -146,7 +142,7 @@ export function Hero() {
     >
       <motion.div 
         style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-        className="relative z-10 flex flex-col items-center text-center max-w-6xl pt-16 will-change-transform"
+        className="relative z-10 flex flex-col items-center text-center w-full max-w-6xl pt-16 will-change-transform"
       >
         <motion.span 
           initial={{ opacity: 0, y: 10 }}
@@ -157,8 +153,8 @@ export function Hero() {
           IDENTITY_PROFILE // ALPHA_INTEL
         </motion.span>
         
-        <div className="relative group mb-12">
-          <h1 className="text-[clamp(2.5rem,12vw,8.5rem)] font-black leading-[0.85] tracking-tighter uppercase flex flex-wrap justify-center relative px-2 text-white">
+        <div className="relative group mb-12 w-full">
+          <h1 className="text-[clamp(2.5rem,10vw,8.5rem)] font-black leading-[0.85] tracking-tighter uppercase flex flex-wrap justify-center relative px-2 text-white">
             {name.split(" ").map((word, wordIdx) => (
               <span key={wordIdx} className="flex whitespace-nowrap">
                 {word.split("").map((char, charIdx) => (
@@ -202,21 +198,23 @@ export function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 1.2, duration: 0.8 }}
-          className="flex flex-row items-center justify-center gap-4 md:gap-10 w-full max-w-full px-4 relative"
+          className="flex flex-row items-center justify-center gap-4 md:gap-16 w-full max-w-full px-4 relative"
         >
-          <Button 
-            size="lg" 
-            className="flex-1 md:flex-none md:w-[220px] h-12 md:h-[64px] bg-primary hover:bg-primary/90 text-white font-bold text-[9px] md:text-[11px] tracking-[0.2em] uppercase rounded-[12px] shadow-[0_10px_30px_rgba(59,130,246,0.3)] transition-all active:scale-95"
-            asChild
-          >
-            <a href="#projects">Explore Work</a>
-          </Button>
+          <div className="flex-1 flex justify-end">
+            <Button 
+              size="lg" 
+              className="w-[140px] md:w-[220px] h-12 md:h-[64px] bg-primary hover:bg-primary/90 text-white font-bold text-[9px] md:text-[11px] tracking-[0.2em] uppercase rounded-[12px] shadow-[0_10px_30px_rgba(59,130,246,0.3)] transition-all active:scale-95"
+              asChild
+            >
+              <a href="#projects">Explore Work</a>
+            </Button>
+          </div>
 
-          {/* Center Scroll Indicator */}
+          {/* Center Scroll Indicator - Anchor Mathematically */}
           <div 
             onClick={scrollToNext}
             onMouseEnter={() => Haptics.lightTap()}
-            className="flex flex-col items-center gap-2 cursor-pointer group shrink-0 transition-transform hover:scale-110"
+            className="flex flex-col items-center gap-2 cursor-pointer group shrink-0 transition-transform hover:scale-110 z-20"
           >
             <div className="mouse-icon liquid-glass !bg-transparent scale-75 md:scale-90 border-white/20 group-hover:border-primary/60 transition-all flex items-center justify-center">
               <div className="mouse-wheel bg-primary shadow-[0_0_10px_rgba(59,130,246,1)]" />
@@ -224,14 +222,16 @@ export function Hero() {
             <ChevronDown className="h-3 w-3 md:h-4 md:w-4 text-white/20 group-hover:text-primary transition-colors animate-bounce" />
           </div>
 
-          <Button 
-            variant="outline" 
-            size="lg" 
-            className="flex-1 md:flex-none md:w-[220px] h-12 md:h-[64px] border-white/10 hover:bg-white/[0.05] text-white font-bold text-[9px] md:text-[11px] tracking-[0.2em] uppercase rounded-[12px] transition-all active:scale-95"
-            asChild
-          >
-            <a href="#engineering">View Stack</a>
-          </Button>
+          <div className="flex-1 flex justify-start">
+            <Button 
+              variant="outline" 
+              size="lg" 
+              className="w-[140px] md:w-[220px] h-12 md:h-[64px] border-white/10 hover:bg-white/[0.05] text-white font-bold text-[9px] md:text-[11px] tracking-[0.2em] uppercase rounded-[12px] transition-all active:scale-95"
+              asChild
+            >
+              <a href="#engineering">View Stack</a>
+            </Button>
+          </div>
         </motion.div>
       </motion.div>
 
